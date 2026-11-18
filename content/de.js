@@ -65,85 +65,7 @@ BB.text.de = {
     close: "Schließen",
     oldShot: "Dieser Screenshot stammt aus Version 1.18. Das Fenster hat inzwischen mehr Optionen, siehe unten.",
     clipCaption: "Kurzer Clip aus Revit 2026 mit dem Beispielprojekt Snowdon Towers. Der gelbe Ring zeigt einen Klick. Klick drauf, um ihn in voller Größe zu sehen.",
-    videoCaption: "Bildschirmaufnahme aus Revit 2026. Klick drauf, um sie in voller Größe zu sehen.",
-    // Suche über die ganze Seite (Strg+K)
-    find: {
-      button: "Suchen",
-      label: "Die ganze Seite durchsuchen",
-      placeholder: "Werkzeuge, Schaltflächen, Probleme, Versionen suchen…",
-      hint: "Tipp ein Werkzeug, eine Schaltfläche oder einen Revit-Begriff ein. Beide Sprachen werden durchsucht.",
-      otherLang: "Englisch",
-      kinds: { tool: "Werkzeug", option: "Option", issue: "Bekanntes Problem", install: "Installation", start: "Schnellstart", release: "Version", roadmap: "Roadmap", task: "Aufgabe" },
-      keys: "zum Wechseln, Enter zum Öffnen, Esc zum Schließen"
-    },
-    lost: {
-      title: "Seite nicht gefunden",
-      lead: "Dieser Link führt zu einer Seite, die es nicht gibt oder die umgezogen ist. Such nach dem, was du brauchst, oder fang hier an.",
-      home: "Übersicht",
-      tools: "Alle Werkzeuge",
-      issues: "Bekannte Probleme"
-    },
-    copyLink: "Link zu diesem Abschnitt kopieren",
-    linkCopied: "Link kopiert",
-    newBadge: "Neu",
-    changedBadge: "Aktualisiert",
-    updatedIn: "Zuletzt geändert in",
-    history: "Änderungen an diesem Werkzeug",
-    historyLead: "Aus den Versionshinweisen, das Neueste zuerst.",
-    nextRelease: "In der nächsten Version",
-    feedback: {
-      button: "Problem mit dieser Seite?",
-      title: "Problem melden",
-      lead: "Kopier diese Notiz, füll die Lücken aus und schick sie an {contact}. Ein kurzer Screenshot hilft.",
-      copy: "Notiz kopieren",
-      copied: "Kopiert. Füg sie in Teams oder eine E-Mail ein.",
-      email: "E-Mail schreiben",
-      template: "BusyBee-Problemmeldung\n\nSeite: {url}\nBusyBee-Version (oben im Bereich): \nRevit-Version und -Sprache: \n\nWas ich gemacht habe:\n1. \n\nWas ich erwartet habe:\n\nWas stattdessen passiert ist:\n\nDie heutige Logdatei liegt in %LOCALAPPDATA%\\BusyBee\\logs"
-    }
-  },
-
-  // „Welches Werkzeug brauche ich?“ auf der Werkzeugseite: von der Aufgabe aus, nicht vom Werkzeugnamen
-  finder: {
-    eyebrow: "Von der Aufgabe aus",
-    title: "Welches Werkzeug brauche ich?",
-    lead: "Wähl, was du vorhast. Die passenden Werkzeuge stehen in der Reihenfolge, in der du sie nutzen würdest.",
-    tasks: [
-      { id: "coordination", h: "Vor einer Koordinationsbesprechung", p: "Sauberes Modell, aktuelle Kollisionen, Themen zum Weitergeben.",
-        tools: ["model-health", "clash-detection", "bcf-viewer", "quality-control"] },
-      { id: "handover", h: "Ein Modell übergeben", p: "Jedes Element trägt die Daten, die der Auftraggeber verlangt.",
-        tools: ["delivery-check", "spatial-parameters", "parameter-automation", "loin-check", "schedules-excel"] },
-      { id: "parameters", h: "Parameter ausfüllen", p: "Werte aus Regeln, Räumen, Ebenen oder einer Tabelle statt von Hand.",
-        tools: ["parameter-automation", "spatial-parameters", "schedules-excel", "parameter-manager"] },
-      { id: "missing", h: "In meiner Ansicht fehlt etwas", p: "Ein Element, das zu sehen sein sollte, fehlt oder sieht falsch aus.",
-        tools: ["why-hidden", "reset-overrides", "select-by-id", "who-did-that"] },
-      { id: "connect", h: "Rohre und Kanäle sind nicht verbunden", p: "Kleine Lücken, offene Enden und Leitungen, die um etwas herum müssen.",
-        tools: ["open-ends", "connect-elements", "connect-all", "detour"] },
-      { id: "messy", h: "Das Modell ist langsam oder unaufgeräumt", p: "Warnungen, unbenutzte Familien, doppelte Materialien, verwaiste Parameter.",
-        tools: ["model-health", "parameter-manager", "material-manager", "view-templates", "scope-boxes"] },
-      { id: "drawings", h: "Ansichten, Pläne und Exporte", p: "Ansichten gesammelt anlegen und benennen, dann verschicken.",
-        tools: ["views-sheets", "quick-sections", "copy-crop", "view-templates", "batch-export"] },
-      { id: "glance", h: "Das Modell auf einen Blick lesen", p: "Farben und Umrisse, die zeigen, was was ist.",
-        tools: ["color-by-parameter", "room-outlines", "coloured-tabs", "inspect-categories"] }
-    ],
-    recipesTitle: "Arbeitsabläufe",
-    recipesLead: "Werkzeuge, die am besten nacheinander laufen.",
-    recipes: [
-      { id: "weekly", h: "Wöchentliche Koordination", p: "Etwa eine halbe Stunde, jede Woche vor der Koordinationsbesprechung.",
-        steps: [
-          { tool: "model-health", p: "Behebe zuerst die schlimmsten Warnungen, damit die Kollisionen aus echter Geometrie kommen." },
-          { tool: "clash-detection", p: "Starte deinen gespeicherten Kollisionstest. Kollisionen sind als neu, aktiv oder seit letzter Woche gelöst markiert." },
-          { tool: "clash-detection", p: "Exportier die offenen Kollisionen als BCF für die anderen Gewerke und setz Durchbrüche für die freigegebenen." },
-          { tool: "quality-control", p: "Prüf Kennzeichen und wichtige Parameter, bevor das Modell rausgeht." }
-        ] },
-      { id: "handover", h: "Übergabe an den Auftraggeber", p: "Bevor ein Modell am Ende einer Phase das Büro verlässt.",
-        steps: [
-          { tool: "spatial-parameters", p: "Schreib Raum, Rasterposition und Ebene in jedes Element." },
-          { tool: "parameter-automation", p: "Füll die übrigen Parameter mit deinen Regeln, erst mit Vorschau." },
-          { tool: "loin-check", p: "Prüf den Informationsbedarf gegen die Matrix des Auftraggebers." },
-          { tool: "schedules-excel", p: "Gib die Bauteillisten in Excel weiter, oder lass andere dort Lücken füllen und lies sie zurück." },
-          { tool: "delivery-check", p: "Eine letzte Prüfung: Jede Ampel sollte grün sein, bevor du es verschickst." }
-        ] }
-    ]
+    videoCaption: "Bildschirmaufnahme aus Revit 2026. Klick drauf, um sie in voller Größe zu sehen."
   },
 
   home: {
@@ -183,7 +105,7 @@ BB.text.de = {
     needTitle: "Was du brauchst",
     need: [
       "Windows mit Revit 2025 oder 2026.",
-      "Die BusyBee-ZIP-Datei, zum Beispiel `BusyBee-{version}.zip`. Die aktuelle bekommst du von Sascha.",
+      "Die BusyBee-ZIP-Datei, zum Beispiel `BusyBee-1.30.0.zip`. Die aktuelle bekommst du von Sascha.",
       "Keine Administratorrechte. BusyBee wird in deinen eigenen Benutzerordner installiert und betrifft niemand anderen am PC."
     ],
     sections: [
@@ -193,7 +115,7 @@ BB.text.de = {
           { h: "Die ganze ZIP-Datei entpacken", p: "Rechtsklick auf die ZIP-Datei, Alle extrahieren wählen und den entpackten Ordner öffnen. Direkt aus der ZIP-Datei heraus funktioniert der Installer nicht." },
           { h: "Installer starten", p: "Doppelklick auf `Install BusyBee.cmd`. Ein schwarzes Fenster zeigt, was passiert, und endet mit \"BusyBee … is installed for Revit 2025 and 2026\". Drück eine beliebige Taste, um es zu schließen." },
           { h: "Revit starten und BusyBee laden", p: "Revit fragt einmal, ob BusyBee geladen werden soll, weil das Add-in nicht signiert ist. Wähl [[Immer laden]]. Öffne dann die Registerkarte BusyBee und klick auf [[BusyBee Manager]]." },
-          { h: "Version prüfen", p: "Die Version steht oben im BusyBee-Bereich neben dem Namen, zum Beispiel v{version}." }
+          { h: "Version prüfen", p: "Die Version steht oben im BusyBee-Bereich neben dem Namen, zum Beispiel v1.30.0." }
         ] },
       { id: "update", h: "Auf eine neue Version aktualisieren",
         steps: [
@@ -1006,201 +928,6 @@ BB.text.de = {
         ["In Modell kopieren…", "Vorlagen, deren Name es im anderen Modell schon gibt, werden übersprungen, und die eigenen Typen des anderen Modells gewinnen gegen gleichnamige."]
       ],
       tips: ["Namen und Werte der Einstellungen folgen der Sprache von Revit, wie in seinem eigenen Dialog Ansichtsvorlagen."],
-      issues: [],
-      shots: []
-    },
-
-    "material-manager": {
-      name: "Material-Manager",
-      tagline: "Alle Materialien in einer Tabelle, gesammelt aufgeräumt, und neue aus Texturbildern.",
-      summary: "Listet alle Materialien des Modells mit Farbe, Klasse, Transparenz, Darstellung und ob thermische Daten vorhanden sind. Nutzung zählen zeigt, wie viele platzierte Elemente jedes Material verwenden, in Schichten, Familien oder als Anstrich. Hinweise gibt es für Kopien wie Beton 1 oder Beton - Kopie, unbenutzte Materialien und Materialien ohne Darstellung. Gesammelt umbenennen, Klasse setzen, löschen und nach Excel speichern, oder einen Ordner mit Texturbildern in Materialien verwandeln.",
-      when: [
-        "Ein Modell voller doppelter Materialien aus kopierten Familien.",
-        "Prüfen, welchen Materialien vor einer Energie- oder Heizlastberechnung noch thermische Daten fehlen.",
-        "Heruntergeladene Texturen ins Projekt bringen."
-      ],
-      steps: [
-        "[[Material-Manager]] im Bereich Automatisierung des Panels oder im Menüband öffnen.",
-        "Nach Name, Klasse, Darstellung oder Farbe suchen. [[Nutzung zählen]] füllt die Spalte Verwendet.",
-        "Materialien anhaken und [[Umbenennen…]] (Suchen und Ersetzen mit Vorschau), [[Klasse…]], [[Löschen]] oder [[Excel…]] nutzen.",
-        "[[Aus Bildern…]] nimmt einen Ordner mit Texturbildern. Zusammengehörige Dateien wie Eiche_Dielen_Albedo.jpg und Eiche_Dielen_Normal.jpg werden ein Material Eiche Dielen mit dem Farbbild und, falls vorhanden, dem Höhenbild als Relief."
-      ],
-      settings: [
-        ["Umbenennen…", "Vergebene oder leere Namen werden übersprungen und gezählt."],
-        ["Löschen", "Zeigt die angehakten Materialien vorher und sagt, wie viele benutzt werden."],
-        ["Aus Bildern…", "Materialien, deren Name es im Modell schon gibt, werden ausgelassen."]
-      ],
-      tips: ["Ein Material in ein anderes zusammenführen ist in dieser Version noch nicht dabei."],
-      issues: [],
-      shots: []
-    },
-
-    "views-sheets": {
-      name: "Ansichten & Pläne",
-      tagline: "Ansichten und Pläne gesammelt umbenennen, umnummerieren, duplizieren und kopieren, mit Live-Vorschau.",
-      summary: "Alle Ansichten, Pläne, Bauteillisten, Zeichenansichten und Legenden in einer Tabelle mit Typ, Plannummer und dem Plan, auf dem sie liegen. Die angehakten Zeilen umbenennen mit Suchen und Ersetzen, Regex, Präfix, Suffix, Groß- und Kleinschreibung und laufenden Nummern, und die neuen Namen sehen, bevor sich etwas ändert. Ansichten und Pläne in Mengen duplizieren, und Bauteillisten, Zeichenansichten und Pläne in ein anderes offenes Modell kopieren.",
-      when: [
-        "Die Namenskonvention hat sich geändert und 200 Ansichten brauchen ein neues Präfix.",
-        "Einen Plansatz umnummerieren, auch um eins verschoben.",
-        "Jeder Grundriss wird noch einmal als Elektro-Kopie gebraucht.",
-        "Standard-Bauteillisten oder Details von einem Projekt ins andere bringen."
-      ],
-      steps: [
-        "[[Ansichten & Pläne]] im Bereich Automatisierung des Panels oder im Menüband öffnen. Suchen, nach Art filtern, Doppelklick öffnet die Ansicht in Revit.",
-        "Zeilen anhaken und unter Umbenennen eine Regel eingeben. Die neuen Namen erscheinen beim Tippen. Namen, die kollidieren, leer sind oder Zeichen enthalten, die Revit ablehnt, sind rot und sperren das Umbenennen.",
-        "[[Ändern]] auf [[Plannummer]] stellen, um Pläne umzunummerieren. {n} ist eine laufende Nummer mit eigenem Start und Stellen.",
-        "[[Duplizieren]] macht bis zu 20 Kopien jeder angehakten Ansicht oder jedes Plans, wahlweise mit der Umbenennungsregel benannt statt Kopie 1.",
-        "[[In Modell kopieren…]] kopiert die angehakten Bauteillisten, Zeichenansichten und Pläne in ein anderes offenes Projekt."
-      ],
-      settings: [
-        ["Suchen und Ersetzen", "Normal oder Regex mit $1-Gruppen, mit oder ohne Groß- und Kleinschreibung."],
-        ["Tauschen", "Zwei Namen tauschen oder 101 → 102 → 103 klappt: BusyBee benennt in einer Reihenfolge um, die nie kollidiert."],
-        ["Ansichten duplizieren", "Als Duplikat, mit Detaillierung oder abhängig. Wo Revit nur eine einfache Kopie erlaubt, wird es die."],
-        ["Pläne duplizieren", "Nur Plan, mit Detaillierung, mit Ansichten, mit Ansichten und Detaillierung oder mit abhängigen Ansichten."],
-        ["In Modell kopieren…", "Pläne bekommen dieselbe Nummer, denselben Namen, Plankopf und Beschriftung. Ansichten und Bauteillisten darauf werden wieder platziert, wenn sie mitkopiert werden. Namen, die das andere Modell schon hat, werden übersprungen und genannt."]
-      ],
-      tips: ["Jedes Umbenennen, Duplizieren oder Kopieren ist ein Rückgängig-Schritt."],
-      issues: [],
-      shots: []
-    },
-
-    "heat-load-check": {
-      name: "Heizlast-Check",
-      tagline: "Ist das Modell bereit für eine Heizlastberechnung? Eine Liste, was im Weg steht.",
-      summary: "Prüfen listet, was zwischen dem Modell und einer Heizlastberechnung nach DIN EN 12831 steht, zum Beispiel in liNear: das Schlimmste zuerst, jeweils mit dem, was zu tun ist. Geprüft werden MEP-Räume, Volumen, Nummern und Höhen sowie die thermischen Werte von Wand-, Boden-, Dach-, Fenster- und Türtypen in diesem Modell und in jedem geladenen Link mit Räumen.",
-      when: [
-        "Vor dem Export der MEP-Räume in ein Heizlastprogramm.",
-        "Das Berechnungsprogramm lehnt das Modell ab und man will wissen, warum.",
-        "Einen Architektur-Link auf fehlende U-Werte prüfen."
-      ],
-      steps: [
-        "[[Heizlast-Check]] im Bereich Prüfen des Panels oder im Menüband öffnen und [[Prüfen]] klicken.",
-        "Fehler kommen zuerst: keine MEP-Räume, Volumenberechnung aus (mit einem Knopf, der sie einschaltet), verknüpfte Räume ohne MEP-Raum, MEP-Räume nicht platziert, nicht umschlossen oder ohne Volumen.",
-        "Danach Warnungen und Hinweise: niedrige Räume, fehlende oder doppelte Nummern, Hüllentypen ohne thermische Werte, Fenster und Türen ohne U-Wert, Räume ohne Namen oder unbeheizt.",
-        "Doppelklick auf eine Zeile zoomt zum Raum oder wählt den Typ. [[Excel…]] speichert die Liste."
-      ],
-      settings: [
-        ["Typen", "Gelesen aus diesem Modell und jedem geladenen Link mit Räumen, mit der Anzahl der Platzierungen."],
-        ["Verknüpfte Räume", "Räume ohne MEP-Raum verweisen auf Space Sync, das sie anlegt."]
-      ],
-      tips: ["Die Prüfung ist allgemein. Wenn dein Berechnungsprogramm etwas ablehnt, das sie nicht findet, sag es uns, dann wird es eine Regel."],
-      issues: [],
-      shots: []
-    },
-
-    "delivery-check": {
-      name: "Abgabe-Check",
-      tagline: "Ein Knopf, bevor ein Modell rausgeht: 14 Prüfungen, jede grün, gelb oder rot.",
-      summary: "Prüft das offene Modell so, wie der Empfänger es sieht: Projektinformationen ausgefüllt, Warnungen, Revit-Links geladen, importiertes CAD, Räume und MEP-Räume platziert und umschlossen, projektinterne Familien, leere Pläne, Ansichten auf keinem Plan, unbenutzte Ansichtsvorlagen, Gruppen und Bereichsrahmen, bereinigbare Elemente und die Startansicht. Die oberste Zeile sagt, ob das Modell abgabebereit ist, und der Bericht geht nach Excel. Am Modell wird nichts geändert.",
-      when: [
-        "Vor jeder Modellübergabe oder jedem Hochladen in die gemeinsame Datenumgebung.",
-        "Ein schneller Zustandsbericht für eine Projektbesprechung.",
-        "Bürogrenzen für Abgaben festlegen."
-      ],
-      steps: [
-        "[[Abgabe-Check]] im Bereich Prüfen des Panels oder im Menüband öffnen und [[Modell prüfen]] klicken.",
-        "Jede Prüfung zeigt einen Punkt, ein kurzes Detail und was zu tun ist: OK, Ansehen oder Beheben. Mit der Maus über einer Zeile stehen ihre Grenzen.",
-        "Wo eine Prüfung Elemente hat, etwa Warnungen, CAD-Importe oder nicht umschlossene Räume, wählt [[Auswählen]] sie in Revit aus und zeigt sie.",
-        "[[Excel-Bericht]] speichert die Liste mit dem Ergebnis und der Uhrzeit der Prüfung."
-      ],
-      settings: [
-        ["Bürogrenzen", "Eine Datei delivery_check.json in %APPDATA%\\BusyBee mit Prüfungs-ID und zwei Zahlen, zum Beispiel \"warnings\": [20, 100]: gelb über der ersten, rot über der zweiten."],
-        ["Projektinformationen", "Name, Nummer, Bauherr, Adresse und Ausgabedatum müssen ausgefüllt sein. Revits Platzhalter-Adresse zählt als leer."],
-        ["Bereinigbar", "Gezählt mit Revits eigener Bereinigungsliste, passt also zu Nicht verwendete bereinigen."]
-      ],
-      tips: ["Modellzustand und Qualitätskontrolle gehen tiefer. Der Abgabe-Check ist die kurze Liste für den Moment vor dem Versenden."],
-      issues: [],
-      shots: []
-    },
-
-    "detour": {
-      name: "Umfahren",
-      tagline: "Ein Rohr oder einen Kanal mit zwei Klicks über oder unter ein Hindernis führen.",
-      summary: "Ein waagerechtes Rohr oder einen Kanal anklicken, dann das, was im Weg ist, auch in einem verknüpften Modell, etwa einen Träger. Über oder unter, 45°- oder 90°-Bögen und den Abstand wählen. Der Strang wird vor und hinter dem Hindernis geschnitten, das Mittelstück geht hoch oder runter, und neue Stücke desselben Typs, derselben Größe und desselben Systems verbinden es mit Bögen wieder. Umfahren geht auch direkt aus einem Kollisionspaar in der Kollisionsprüfung.",
-      when: [
-        "Ein Kanal läuft durch einen Träger und muss darunter.",
-        "Ein Rohr kollidiert mit einem Kanal und soll darüber springen.",
-        "Eine Kollisionsliste Paar für Paar abarbeiten."
-      ],
-      steps: [
-        "[[Umfahren]] im Bereich Werkzeuge oder im Menüband klicken.",
-        "Das Rohr oder den Kanal anklicken, dann das Hindernis.",
-        "Über oder unter, 45° oder 90° und den Abstand wählen und [[Umfahren]] klicken.",
-        "Aus der Kollisionsprüfung: ein Kollisionspaar wählen und [[Umfahren]] neben Durchbrüche setzen klicken. Sind beide Rohre oder Kanäle, bewegt sich das primäre Element."
-      ],
-      settings: [
-        ["Abstand", "Wird über oder unter dem Hindernis und auf beiden Seiten entlang des Strangs eingehalten. Ein sehr kleiner Versatz wird vergrößert, bis zwei Bögen passen."],
-        ["Gemerkt", "Die letzte Wahl bleibt für die Revit-Sitzung."],
-        ["Verbindungen", "Was an den beiden Enden des Strangs hängt, bleibt verbunden. Ein Rückgängig-Schritt."]
-      ],
-      tips: ["Geneigte oder senkrechte Stränge, Stränge mit seitlichen Abzweigen und Stränge mit zu wenig gerader Länge neben dem Hindernis werden nicht umfahren. Die Meldung sagt warum und schlägt 90° oder einen kleineren Abstand vor."],
-      issues: [],
-      shots: []
-    },
-
-    "align-elements": {
-      name: "Ausrichten",
-      tagline: "Die gewählten Elemente nach ihren Umrissen in der Ansicht ausrichten, verteilen und reihen.",
-      summary: "Ein kleines Fenster, das mit den in Revit gewählten Elementen arbeitet: links, mittig, rechts, oben, in der Mitte oder unten ausrichten; gleichmäßig zwischen den äußeren zwei verteilen; oder in eine Reihe oder Spalte mit festem Abstand stellen, Kante an Kante oder Mitte zu Mitte.",
-      when: [
-        "Luftauslässe, Leuchten oder Geräte im Grundriss in eine Linie bringen.",
-        "Eine Reihe Elemente auf genau 600 mm Abstand setzen.",
-        "Symbole und Detailelemente auf einer Zeichnung ordnen."
-      ],
-      steps: [
-        "Elemente wählen und [[Ausrichten]] im Bereich Werkzeuge oder im Menüband klicken. Sind zu wenige gewählt, fragt Revit danach.",
-        "Einen der sechs Ausrichten-Knöpfe oder den Verteilen-Knopf klicken, oder unter [[Fester Abstand]] einen Abstand eingeben und [[In einer Reihe →]] oder [[In einer Spalte ↑]] klicken.",
-        "Das Fenster bleibt neben Revit offen, so kann man weiter wählen und ausrichten."
-      ],
-      settings: [
-        ["Abstand", "In Millimetern, Kante an Kante oder Mitte zu Mitte. Das erste Element bleibt, wo es ist."],
-        ["Übersprungen", "Fixierte Elemente, Gruppenmitglieder und gehostete Elemente, die Revit nicht allein bewegt, werden übersprungen und gezählt."]
-      ],
-      tips: ["Jeder Klick ist ein Rückgängig-Schritt."],
-      issues: [],
-      shots: []
-    },
-
-    "scope-boxes": {
-      name: "Bereichsrahmen",
-      tagline: "Sehen, wo jeder Bereichsrahmen benutzt wird, ihn genau den richtigen Ansichten zuweisen, unbenutzte löschen.",
-      summary: "Listet jeden Bereichsrahmen mit der Anzahl der Ansichten, die auf ihn zugeschnitten sind, und der Raster, Ebenen und Referenzebenen, die er begrenzt. Zeigen, umbenennen, genau den angehakten Ansichten zuweisen oder die löschen, die nichts benutzt.",
-      when: [
-        "Niemand weiß mehr, welche Ansicht welchen Bereichsrahmen nutzt.",
-        "Ein neuer Bauteil braucht seinen Bereichsrahmen auf 40 Grundrissen.",
-        "Alte Bereichsrahmen vor einer Übergabe aufräumen."
-      ],
-      steps: [
-        "[[Bereichsrahmen]] im Bereich Werkzeuge oder im Menüband klicken. Mit der Maus über einer Anzahl stehen die Namen.",
-        "[[Zeigen]] wählt den Bereichsrahmen aus und zoomt hin. [[Umbenennen]] gibt ihm einen neuen Namen.",
-        "[[Ansichten zuweisen…]] listet Grundrisse, Schnitte, Ansichten und 3D-Ansichten: angehakte bekommen den Bereichsrahmen, nicht angehakte, die ihn hatten, verlieren ihn.",
-        "[[Unbenutzte anhaken]] und [[Löschen]] entfernen die, die nichts benutzt."
-      ],
-      settings: [["Benutzte löschen", "BusyBee sagt vorher, wie viele Ansichten und Bezugselemente ihn verlieren. Fixierte Bereichsrahmen werden gelöst."]],
-      tips: ["Jede Aktion ist ein Rückgängig-Schritt. CAD-Importe räumt man im Modellzustand auf."],
-      issues: [],
-      shots: []
-    },
-
-    "ai-connector": {
-      name: "KI-Anbindung",
-      tagline: "Einen KI-Assistenten auf deinem Rechner das offene Modell lesen und, mit deinem OK, Werte ändern lassen.",
-      summary: "Startet einen Model-Context-Protocol-Server (MCP) in Revit, damit ein Assistent auf demselben Rechner, etwa Claude Code oder Claude Desktop, mit dem offenen Modell arbeiten kann: Modellinformationen, Kategorien, Elemente und ihre Parameter, die Auswahl und die Warnungen lesen, Elemente auswählen und Parameterwerte schreiben. Jedes Schreiben wird dir vorher in Revit gezeigt und passiert erst nach Schreiben.",
-      when: [
-        "Fragen zu einem Modell in normaler Sprache stellen.",
-        "Einen Assistenten Parameteränderungen in Mengen vorbereiten lassen, die du vor dem Schreiben prüfst."
-      ],
-      steps: [
-        "[[KI-Anbindung]] im Bereich Werkzeuge oder im Menüband klicken, um sie einzuschalten.",
-        "BusyBee zeigt die Adresse und den Befehl, der sie zu Claude Code hinzufügt, und legt den Befehl in die Zwischenablage.",
-        "Den Assistenten zum Modell fragen. Will er Werte ändern, zeigt Revit alt → neu und wartet auf [[Schreiben]].",
-        "[[KI-Anbindung]] noch einmal klicken, um sie auszuschalten."
-      ],
-      settings: [
-        ["Sicherheit", "Lauscht nur auf 127.0.0.1, braucht ein auf diesem Rechner erzeugtes Token und lehnt Anfragen von Webseiten ab. Beim Start von Revit aus."],
-        ["Rückgängig", "Alles, was eine Anfrage schreibt, ist ein Rückgängig-Schritt. Ablehnen wird dem Assistenten gemeldet."]
-      ],
-      tips: ["Über BusyBee verlassen keine Modelldaten den Rechner. Was der Assistent mit dem Gelesenen macht, liegt beim Assistenten, den du verbindest."],
       issues: [],
       shots: []
     },
