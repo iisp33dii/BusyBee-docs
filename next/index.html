@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BusyBee for Revit</title>
+  <meta name="description" content="How to use BusyBee, our Revit add-in: tool guides, known issues, changelog and roadmap. In English and German.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    // Apply the saved theme before the page paints. Dark is the default.
+    try { var t = localStorage.getItem("bb-theme"); if (t === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+  </script>
+  <!-- Fonts and three.js are served from this site: nothing loads from Google or a CDN -->
+  <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-semi-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">Skip to content</a>
+  <!-- Team version or next version: filled from data/edition.js -->
+  <div class="edition" id="edition" hidden></div>
+  <!-- Shared paint for the honeycomb cells -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hx-honey" x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0" stop-color="#ffd978"/><stop offset="0.5" stop-color="#f2b134"/><stop offset="1" stop-color="#cf8a10"/>
+      </linearGradient>
+      <clipPath id="hx-clip"><path d="M0-1L.866-.5V.5L0 1-.866.5V-.5Z"/></clipPath>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#/" id="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 21.5,7 21.5,17 12,22.5 2.5,17 2.5,7" fill="none" stroke="#f2b134" stroke-width="2" stroke-linejoin="round"/><polygon points="12,7.5 16.2,10 16.2,14.6 12,17 7.8,14.6 7.8,10" fill="#f2b134"/></svg>
+        <span>BusyBee</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main"></nav>
+      <div class="controls">
+        <button class="btn-ghost find-btn" id="find-btn" type="button" aria-haspopup="dialog"></button>
+        <a class="btn-ghost lang-btn" id="lang" href="#"></a>
+        <button class="btn-ghost" id="theme" type="button"></button>
+        <button class="btn-ghost menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span class="visually-hidden" id="menu-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-id">
+        <a class="brand" href="#/" id="foot-brand">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 21.5,7 21.5,17 12,22.5 2.5,17 2.5,7" fill="none" stroke="#f2b134" stroke-width="2" stroke-linejoin="round"/><polygon points="12,7.5 16.2,10 16.2,14.6 12,17 7.8,14.6 7.8,10" fill="#f2b134"/></svg>
+          <span>BusyBee</span>
+        </a>
+        <span id="foot-note"></span>
+      </div>
+      <div class="foot-end">
+        <button class="foot-fb" id="fb-open" type="button" aria-haspopup="dialog"></button>
+        <span id="foot-ver"></span>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><p style="padding:24px">This site needs JavaScript to show the docs.</p></noscript>
+
+  <script src="data/edition.js"></script>
+  <script src="data/site.js"></script>
+  <script src="data/releases.js"></script>
+  <script src="data/roadmap.js"></script>
+  <script src="content/en.js"></script>
+  <script src="content/de.js"></script>
+  <script src="assets/model3d.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

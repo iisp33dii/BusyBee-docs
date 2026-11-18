@@ -64,7 +64,85 @@ BB.text.en = {
     close: "Close",
     oldShot: "This screenshot is from version 1.18. The window now has more options, described below.",
     clipCaption: "Short clip from Revit 2026 with the Snowdon Towers sample. The yellow ring marks a click. Click to see it full size.",
-    videoCaption: "Screen recording from Revit 2026. Click to see it full size."
+    videoCaption: "Screen recording from Revit 2026. Click to see it full size.",
+    // Search across the whole site (Ctrl+K)
+    find: {
+      button: "Search",
+      label: "Search the whole site",
+      placeholder: "Search tools, buttons, issues, releases…",
+      hint: "Type a tool, a button or a Revit term. Both languages are searched.",
+      otherLang: "German",
+      kinds: { tool: "Tool", option: "Option", issue: "Known issue", install: "Install", start: "Quick start", release: "Release", roadmap: "Roadmap", task: "Task" },
+      keys: "to move, Enter to open, Esc to close"
+    },
+    lost: {
+      title: "Page not found",
+      lead: "This link points to a page that doesn't exist, or that moved. Search for what you need, or start from one of these.",
+      home: "Overview",
+      tools: "All tools",
+      issues: "Known issues"
+    },
+    copyLink: "Copy link to this section",
+    linkCopied: "Link copied",
+    newBadge: "New",
+    changedBadge: "Updated",
+    updatedIn: "Last updated in",
+    history: "Changes to this tool",
+    historyLead: "From the release notes, newest first.",
+    nextRelease: "In the next release",
+    feedback: {
+      button: "Problem with this page?",
+      title: "Report a problem",
+      lead: "Copy this note, fill in the gaps and send it to {contact}. A short screenshot helps.",
+      copy: "Copy the note",
+      copied: "Copied. Paste it into Teams or an email.",
+      email: "Write an email",
+      template: "BusyBee problem report\n\nPage: {url}\nBusyBee version (top of the panel): \nRevit version and language: \n\nWhat I did:\n1. \n\nWhat I expected:\n\nWhat happened instead:\n\nToday's log file is in %LOCALAPPDATA%\\BusyBee\\logs"
+    }
+  },
+
+  // "Which tool do I need?" on the Tools page: start from the job, not the tool name
+  finder: {
+    eyebrow: "Start from the job",
+    title: "Which tool do I need?",
+    lead: "Pick what you're trying to do. The tools that help are listed in the order you'd use them.",
+    tasks: [
+      { id: "coordination", h: "Before a coordination meeting", p: "Clean model, current clashes, issues ready to share.",
+        tools: ["model-health", "clash-detection", "bcf-viewer", "quality-control"] },
+      { id: "handover", h: "Handing a model over", p: "Every element carries the data the client asked for.",
+        tools: ["delivery-check", "spatial-parameters", "parameter-automation", "loin-check", "schedules-excel"] },
+      { id: "parameters", h: "Filling in parameters", p: "Values from rules, rooms, levels or a spreadsheet instead of by hand.",
+        tools: ["parameter-automation", "spatial-parameters", "schedules-excel", "parameter-manager"] },
+      { id: "missing", h: "Something is missing from my view", p: "An element that should show doesn't, or looks wrong.",
+        tools: ["why-hidden", "reset-overrides", "select-by-id", "who-did-that"] },
+      { id: "connect", h: "Pipes and ducts don't connect", p: "Small gaps, loose ends and runs that need to go around something.",
+        tools: ["open-ends", "connect-elements", "connect-all", "detour"] },
+      { id: "messy", h: "The model feels slow or messy", p: "Warnings, unused families, duplicate materials, stray parameters.",
+        tools: ["model-health", "parameter-manager", "material-manager", "view-templates", "scope-boxes"] },
+      { id: "drawings", h: "Views, sheets and exports", p: "Set up and name views in bulk, then send them out.",
+        tools: ["views-sheets", "quick-sections", "copy-crop", "view-templates", "batch-export"] },
+      { id: "glance", h: "Read the model at a glance", p: "Colours and outlines that show what's what.",
+        tools: ["color-by-parameter", "room-outlines", "coloured-tabs", "inspect-categories"] }
+    ],
+    recipesTitle: "Workflow recipes",
+    recipesLead: "Tools that work best one after the other.",
+    recipes: [
+      { id: "weekly", h: "Weekly coordination run", p: "About half an hour, every week before the coordination meeting.",
+        steps: [
+          { tool: "model-health", p: "Fix the worst warnings first, so the clashes come from real geometry." },
+          { tool: "clash-detection", p: "Run your saved clash test. Clashes are marked new, active or resolved since last week." },
+          { tool: "clash-detection", p: "Export the open clashes as BCF for the other trades, and place openings for the approved ones." },
+          { tool: "quality-control", p: "Check marks and key parameters before the model goes out." }
+        ] },
+      { id: "handover", h: "Handover to the client", p: "Before a model leaves the office at the end of a phase.",
+        steps: [
+          { tool: "spatial-parameters", p: "Write the room, the grid position and the level into every element." },
+          { tool: "parameter-automation", p: "Fill the remaining parameters from your rules, with a preview first." },
+          { tool: "loin-check", p: "Check the level of information against the client's matrix." },
+          { tool: "schedules-excel", p: "Hand over the schedules in Excel, or let others fill gaps there and read them back." },
+          { tool: "delivery-check", p: "One last check: every light should be green before you send it." }
+        ] }
+    ]
   },
 
   home: {
@@ -104,7 +182,7 @@ BB.text.en = {
     needTitle: "What you need",
     need: [
       "Windows with Revit 2025 or 2026.",
-      "The BusyBee ZIP file, for example `BusyBee-1.30.0.zip`. Ask Sascha for the current one.",
+      "The BusyBee ZIP file, for example `BusyBee-{version}.zip`. Ask Sascha for the current one.",
       "No admin rights. BusyBee installs into your own user folder, so it doesn't affect anyone else on the PC."
     ],
     sections: [
@@ -114,7 +192,7 @@ BB.text.en = {
           { h: "Extract the whole ZIP", p: "Right-click the ZIP, choose Extract All, and open the extracted folder. The installer doesn't work from inside the ZIP." },
           { h: "Run the installer", p: "Double-click `Install BusyBee.cmd`. A black window shows what it does and ends with \"BusyBee … is installed for Revit 2025 and 2026\". Press any key to close it." },
           { h: "Start Revit and load BusyBee", p: "Revit asks once whether to load BusyBee, because the add-in isn't signed. Choose [[Always Load]]. Then open the BusyBee tab and click [[BusyBee Manager]]." },
-          { h: "Check the version", p: "The version is shown at the top of the BusyBee panel, next to the name, for example v1.30.0." }
+          { h: "Check the version", p: "The version is shown at the top of the BusyBee panel, next to the name, for example v{version}." }
         ] },
       { id: "update", h: "Update to a new version",
         steps: [
@@ -927,6 +1005,201 @@ BB.text.en = {
         ["Copy to model…", "Templates whose name already exists in the other model are skipped, and the other model's own types win over ones with the same name."]
       ],
       tips: ["Setting names and values follow Revit's language, as in its own View Templates dialog."],
+      issues: [],
+      shots: []
+    },
+
+    "material-manager": {
+      name: "Material Manager",
+      tagline: "Every material in one table, cleaned up in bulk, and new ones from texture pictures.",
+      summary: "Lists every material of the model with its colour, class, transparency, appearance and whether it has thermal data. Count usage shows how many placed elements use each one, in layers, families or as paint. It points out copies such as Concrete 1 or Concrete - Copy, unused materials and materials without an appearance. Rename, reclass, delete and save to Excel in bulk, or turn a folder of texture pictures into materials.",
+      when: [
+        "A model full of duplicated materials from copied families.",
+        "Checking which materials still lack thermal data before an energy or heat load calculation.",
+        "Bringing a set of downloaded textures into the project."
+      ],
+      steps: [
+        "Open [[Material Manager]] from the Automation section of the panel or the ribbon.",
+        "Search by name, class, appearance or colour. Click [[Count usage]] to fill the Used column.",
+        "Tick materials and use [[Rename…]] (find and replace with a preview), [[Class…]], [[Delete]] or [[Excel…]].",
+        "[[From pictures…]] takes a folder of texture pictures. Files that belong together, such as Oak_Planks_Albedo.jpg and Oak_Planks_Normal.jpg, become one material Oak Planks with the colour picture and, if there is one, the height picture as bump."
+      ],
+      settings: [
+        ["Rename…", "Names that are taken or would be empty are skipped and counted."],
+        ["Delete", "Lists the ticked materials first and says how many are in use."],
+        ["From pictures…", "Materials whose name the model already has are left out."]
+      ],
+      tips: ["Merging one material into another is not in this version yet."],
+      issues: [],
+      shots: []
+    },
+
+    "views-sheets": {
+      name: "Views & Sheets",
+      tagline: "Rename, renumber, duplicate and copy views and sheets in bulk, with a live preview.",
+      summary: "Every view, sheet, schedule, drafting view and legend in one table with its type, sheet number and the sheet it is placed on. Rename the ticked rows with find and replace, regex, prefix, suffix, case and running numbers, and see the new names before anything changes. Duplicate views and sheets in bulk, and copy schedules, drafting views and sheets to another open model.",
+      when: [
+        "The office naming changed and 200 views need a new prefix.",
+        "Renumbering a sheet set, including shifting numbers by one.",
+        "Every plan is needed again as an electrical copy.",
+        "Bringing standard schedules or drafting details from one project to another."
+      ],
+      steps: [
+        "Open [[Views & Sheets]] from the Automation section of the panel or the ribbon. Search, filter by kind, double-click a row to open it in Revit.",
+        "Tick rows and type a rule under Rename. The new names show in the table as you type. Names that would clash, are empty or contain characters Revit refuses are red and block the rename.",
+        "Switch [[Change]] to [[Sheet number]] to renumber sheets. Use {n} for a running number with your own start and digits.",
+        "[[Duplicate]] makes up to 20 copies of each ticked view or sheet, optionally named with the rename rule instead of Copy 1.",
+        "[[Copy to model…]] copies the ticked schedules, drafting views and sheets to another open project."
+      ],
+      settings: [
+        ["Find and replace", "Plain or regex with $1 groups, match case or not."],
+        ["Swaps", "Swapping two names, or 101 → 102 → 103, works: BusyBee renames in an order that never clashes."],
+        ["Duplicate views", "As duplicate, with detailing or as dependent. Where Revit allows only a plain copy, it falls back to that."],
+        ["Duplicate sheets", "Sheet only, with detailing, with views, with views and detailing, or with views as dependent."],
+        ["Copy to model…", "Sheets get the same number, name, title block and annotation. Views and schedules placed on them are placed again when they are copied along. Names the other model already has are skipped and listed."]
+      ],
+      tips: ["Each rename, duplicate or copy is one undo step."],
+      issues: [],
+      shots: []
+    },
+
+    "heat-load-check": {
+      name: "Heat Load Check",
+      tagline: "Is the model ready for a heat load calculation? A list of what stands in the way.",
+      summary: "Scan lists what stands between the model and a heat load calculation to DIN EN 12831, for example in liNear: worst first, each with what to do about it. It checks spaces, volumes, numbers and heights, and the thermal values of wall, floor, roof, window and door types in this model and in every loaded link with rooms.",
+      when: [
+        "Before exporting spaces to a heat load program.",
+        "The calculation program rejects the model and you want to know why.",
+        "Checking an architecture link for missing U-values."
+      ],
+      steps: [
+        "Open [[Heat Load Check]] from the Audit section of the panel or the ribbon and click [[Scan]].",
+        "Errors come first: no spaces, volume computation off (with a button that switches it on), linked rooms without a space, spaces not placed, not enclosed or without volume.",
+        "Warnings and notes follow: low spaces, missing or doubled numbers, envelope types without thermal values, windows and doors without a U-value, unnamed or unconditioned spaces.",
+        "Double-click a row to zoom to the space or select the type. [[Excel…]] saves the list."
+      ],
+      settings: [
+        ["Types", "Read from this model and every loaded link that has rooms, with how often each is placed."],
+        ["Linked rooms", "Rooms without a space point to Space Sync, which creates them."]
+      ],
+      tips: ["The check is general. If your calculation program rejects something it doesn't catch, tell us and it becomes a rule."],
+      issues: [],
+      shots: []
+    },
+
+    "delivery-check": {
+      name: "Delivery Check",
+      tagline: "One button before a model goes out: 14 checks, each green, yellow or red.",
+      summary: "Checks the open model the way the receiver will see it: project information filled in, warnings, Revit links loaded, imported CAD, rooms and spaces placed and enclosed, in-place families, empty sheets, views on no sheet, unused view templates, groups and scope boxes, purgeable elements and the starting view. The top line says whether the model is ready to deliver, and the report goes to Excel. Nothing in the model is changed.",
+      when: [
+        "Before every model handover or upload to the common data environment.",
+        "A quick health snapshot for a project meeting.",
+        "Agreeing on office-wide delivery limits."
+      ],
+      steps: [
+        "Open [[Delivery Check]] from the Audit section of the panel or the ribbon and click [[Check model]].",
+        "Each check shows a dot, a short detail and what to do: OK, Look at it or Fix it. Hover a row to see its limits.",
+        "Where a check has elements, such as warnings, CAD imports or unenclosed rooms, [[Select]] picks them in Revit and shows them.",
+        "[[Excel report]] saves the list with the result and the time of the check."
+      ],
+      settings: [
+        ["Office limits", "Put a file delivery_check.json in %APPDATA%\\BusyBee with a check id and two numbers, for example \"warnings\": [20, 100]: yellow above the first, red above the second."],
+        ["Project information", "Name, number, client, address and issue date must be filled in. Revit's placeholder address counts as empty."],
+        ["Purgeable", "Counted with Revit's own purge list, so it matches Purge Unused."]
+      ],
+      tips: ["Model Health and Quality Control go deeper. The Delivery Check is the short list for the moment before sending."],
+      issues: [],
+      shots: []
+    },
+
+    "detour": {
+      name: "Detour",
+      tagline: "Take a pipe or duct over or under an obstacle in two clicks.",
+      summary: "Click a level pipe or duct, then what is in its way, which can also be in a linked model, such as a beam. Choose over or under, 45° or 90° elbows and the clearance. The run is cut before and after the obstacle, the middle moves up or down, and new pieces of the same type, size and system with elbows join it back up. Detour also runs straight from a clash pair in Clash Detection.",
+      when: [
+        "A duct runs through a beam and has to go under it.",
+        "A pipe clashes with a duct and should jump over it.",
+        "Working through a clash list one pair at a time."
+      ],
+      steps: [
+        "Click [[Detour]] in the Utilities section or on the ribbon.",
+        "Click the pipe or duct, then the obstacle.",
+        "Choose over or under, 45° or 90° and the clearance, and click [[Detour]].",
+        "From Clash Detection: select one clash pair and click [[Detour]] next to Place openings. When both are pipes or ducts, the primary element moves."
+      ],
+      settings: [
+        ["Clearance", "Kept above or below the obstacle and on both sides along the run. A very small offset is made bigger until two elbows fit."],
+        ["Remembered", "The last choice is kept for the Revit session."],
+        ["Connections", "Whatever hangs on the run's two ends stays connected. One undo step."]
+      ],
+      tips: ["Sloped or upright runs, runs with taps on their side and runs with too little straight length next to the obstacle are not detoured. The message says why and suggests 90° or a smaller clearance."],
+      issues: [],
+      shots: []
+    },
+
+    "align-elements": {
+      name: "Align",
+      tagline: "Align, distribute and space the selected elements by their outlines in the view.",
+      summary: "A small window that works on the elements selected in Revit: line them up on the left, centre, right, top, middle or bottom; spread them evenly between the outer two; or put them in a row or column a fixed distance apart, edge to edge or centre to centre.",
+      when: [
+        "Lining up air terminals, lights or equipment in a plan.",
+        "Spacing a row of elements at exactly 600 mm.",
+        "Tidying symbols and detail items on a drawing."
+      ],
+      steps: [
+        "Select the elements and click [[Align]] in the Utilities section or on the ribbon. With too few selected, Revit asks you to pick them.",
+        "Click one of the six align buttons or the distribute button, or enter a distance under [[Fixed spacing]] and click [[In a row →]] or [[In a column ↑]].",
+        "The window stays open beside Revit, so you can keep selecting and aligning."
+      ],
+      settings: [
+        ["Distance", "In millimetres, edge to edge or centre to centre. The first element stays where it is."],
+        ["Skipped", "Pinned elements, group members and hosted elements Revit won't move on their own are skipped and counted."]
+      ],
+      tips: ["Each press is one undo step."],
+      issues: [],
+      shots: []
+    },
+
+    "scope-boxes": {
+      name: "Scope boxes",
+      tagline: "See where each scope box is used, assign it to exactly the right views, delete the unused ones.",
+      summary: "Lists every scope box with how many views are cropped to it and how many grids, levels and reference planes it limits. Show it, rename it, assign it to exactly the views you tick, or delete the ones nothing uses.",
+      when: [
+        "Nobody knows which views use which scope box anymore.",
+        "A new building part needs its scope box on 40 plans.",
+        "Cleaning out old scope boxes before a handover."
+      ],
+      steps: [
+        "Click [[Scope boxes]] in the Utilities section or on the ribbon. Hover a count for the names.",
+        "[[Show]] selects the scope box and zooms to it. [[Rename]] gives it a new name.",
+        "[[Assign to views…]] lists plans, sections, elevations and 3D views: ticked ones get the scope box, unticked ones that had it lose it.",
+        "[[Tick unused]] and [[Delete]] remove the ones nothing uses."
+      ],
+      settings: [["Deleting used ones", "BusyBee says first how many views and datums lose it. Pinned scope boxes are unpinned."]],
+      tips: ["Each action is one undo step. CAD imports are cleaned up in Model Health."],
+      issues: [],
+      shots: []
+    },
+
+    "ai-connector": {
+      name: "AI connector",
+      tagline: "Let an AI assistant on your computer read the open model and, with your OK, change values.",
+      summary: "Starts a Model Context Protocol (MCP) server inside Revit, so an assistant on the same computer, such as Claude Code or Claude Desktop, can work with the open model: read model information, categories, elements and their parameters, the selection and the warnings, select elements, and write parameter values. Every write is shown to you in Revit first and only happens after you click Write.",
+      when: [
+        "Asking questions about a model in plain language.",
+        "Letting an assistant prepare bulk parameter changes that you check before they are written."
+      ],
+      steps: [
+        "Click [[AI connector]] in the Utilities section or on the ribbon to switch it on.",
+        "BusyBee shows the address and the command that adds it to Claude Code, and puts the command in the clipboard.",
+        "Ask the assistant about the model. When it wants to change values, Revit shows old → new and waits for [[Write]].",
+        "Click [[AI connector]] again to switch it off."
+      ],
+      settings: [
+        ["Safety", "Listens on 127.0.0.1 only, needs a token made on this computer and refuses requests from web pages. Off when Revit starts."],
+        ["Undo", "Everything one request writes is one undo step. Declining is reported back to the assistant."]
+      ],
+      tips: ["No model data leaves the computer through BusyBee. What the assistant does with what it reads is up to the assistant you connect."],
       issues: [],
       shots: []
     },

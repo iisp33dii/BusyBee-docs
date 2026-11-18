@@ -2,12 +2,12 @@
   BusyBee docs: the animated MEP example on the home page.
   A small ceiling void that starts grey, gets colored system by system (Color by Parameter),
   then shows its clashes (Clash Detection), and loops.
-  three.js is loaded from the CDN only when the viewport scrolls near, so other pages pay nothing.
+  three.js (r149, served from this site) is loaded only when the viewport scrolls near, so other pages pay nothing.
 */
 (function () {
   "use strict";
 
-  var THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js";
+  var THREE_URL = "assets/vendor/three-r149.min.js";
   var LOOP = 17; // seconds
   // Keep these in step with BB.modelColors in app.js (the legend).
   var SYS = { supply: 0x4fa3f7, exhaust: 0xf2b134, heating: 0xf0844b, water: 0x4cc59a, tray: 0xb48cf0 };

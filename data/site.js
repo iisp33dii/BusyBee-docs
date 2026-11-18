@@ -12,7 +12,11 @@ BB.site = {
   // Shown in the footer. Change it if the site moves.
   repoNote: "BusyBee is an internal Revit add-in. Questions and bug reports go to Sascha.",
   contactName: "Sascha",
-  logFolder: "%LOCALAPPDATA%\\BusyBee\\logs"
+  logFolder: "%LOCALAPPDATA%\\BusyBee\\logs",
+  // "Problem with this page?" in the footer. With an address here it also offers a prefilled email;
+  // without one, people copy the note and send it in Teams. Add a backup contact by listing both names.
+  feedbackEmail: "",
+  feedbackContact: { en: "Sascha", de: "Sascha" }
 };
 
 BB.tools = [
@@ -28,12 +32,16 @@ BB.tools = [
   { slug: "space-sync",           group: "automation", status: "beta",   revit: ["2025", "2026"], shot: null },
   { slug: "parameter-manager",    group: "automation", status: "beta",   revit: ["2025", "2026"], shot: null },
   { slug: "view-templates",       group: "automation", status: "beta",   revit: ["2025", "2026"], shot: null },
+  { slug: "material-manager",     group: "automation", status: "beta",   revit: ["2025", "2026"], shot: null },
+  { slug: "views-sheets",         group: "automation", status: "beta",   revit: ["2025", "2026"], shot: null },
   // Audit
   { slug: "clash-detection",      group: "audit",      status: "stable", revit: ["2025", "2026"], shot: "clash.webp" },
   { slug: "model-health",         group: "audit",      status: "beta",   revit: ["2025", "2026"], shot: "health-dashboard.webp" },
   { slug: "quality-control",      group: "audit",      status: "beta",   revit: ["2025", "2026"], shot: "qc-excel.webp" },
   { slug: "loin-check",           group: "audit",      status: "beta",   revit: ["2025", "2026"], shot: "loin-dashboard.webp" },
   { slug: "bcf-viewer",           group: "audit",      status: "beta",   revit: ["2025", "2026"], shot: "bcf-viewer.webp" },
+  { slug: "heat-load-check",      group: "audit",      status: "beta",   revit: ["2025", "2026"], shot: null },
+  { slug: "delivery-check",       group: "audit",      status: "beta",   revit: ["2025", "2026"], shot: null },
   // Utilities: the panel's bottom buttons, then the one-click small tools
   { slug: "select-by-id",         group: "utility",    status: "stable", revit: ["2025", "2026"], shot: "select-id.webp" },
   { slug: "inspect-categories",   group: "utility",    status: "stable", revit: ["2025", "2026"], shot: "object-categories.webp" },
@@ -48,5 +56,9 @@ BB.tools = [
   { slug: "connect-elements",     group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: null, clip: "connect-elements-pipes.mp4#t=22.7" },
   { slug: "connect-all",          group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: null, clip: "connect-elements-flex.mp4#t=4.8" },
   { slug: "open-ends",            group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: null },
-  { slug: "why-hidden",           group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: null }
+  { slug: "why-hidden",           group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: null },
+  { slug: "detour",               group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: null },
+  { slug: "align-elements",       group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: null },
+  { slug: "scope-boxes",          group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: null },
+  { slug: "ai-connector",         group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: null }
 ];
