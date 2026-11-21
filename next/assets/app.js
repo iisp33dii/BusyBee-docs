@@ -989,6 +989,8 @@
 
   function render(keepScroll) {
     var r = parse();
+    // A tool page the team copy doesn't have yet (a ⓘ button in a newer BusyBee) is on the next copy
+    if (TEAM && ED.nextUrl && r.page === "tools" && r.slug && !toolMeta(r.slug)) { location.replace(ED.nextUrl + location.search + location.hash); return; }
     var anchor = location.hash.split("#")[2] || "";
     var changedPage = r.page !== state.page || r.slug !== state.slug;
     if (changedPage) { state.filter = null; state.tool = null; state.task = null; }

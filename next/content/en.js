@@ -634,7 +634,7 @@ BB.text.en = {
       ],
       issues: [],
       shots: [
-        { src: "schedules-excel.webp", alt: "The Schedules tab with two schedules ticked for an editable export" },
+        { src: "schedules-excel.webp", alt: "The Schedules tab with three schedules ticked for an editable export into one workbook" },
         { src: "schedules-params.webp", alt: "The Parameters tab: categories and parameters of the active view go to one workbook" }
       ]
     },
@@ -661,7 +661,7 @@ BB.text.en = {
       ],
       tips: ["IFC exports what the 3D view shows, so hide what shouldn't go out first."],
       issues: [],
-      shots: [{ src: "batch-export.webp", alt: "Batch Export with three sheets for PDF and DWG and one 3D view for IFC" }]
+      shots: [{ src: "batch-export.webp", alt: "Batch Export with four sheets as single PDFs and one 3D view for IFC, the file names previewed below" }]
     },
 
     "tag-tools": {
@@ -687,7 +687,7 @@ BB.text.en = {
       ],
       tips: ["Every button is one undo step.", "Hover a button to see exactly what it moves. Align only moves the tag heads, to the outermost edge (or the centre) of the selected tags; leaders follow and pinned tags stay.", "Orphaned tags are usually tags of elements in a linked model that moved or was unloaded."],
       issues: [],
-      shots: [{ src: "tag-tools.webp", alt: "Tag Tools after Check: 379 untagged elements and 14 overlapping tags. The tooltip says what Align Left moves" }]
+      shots: [{ src: "tag-tools.webp", alt: "Tag Tools after Check: 14 untagged elements, 6 overlapping and 2 empty tags in the active view" }]
     },
 
     "quick-sections": {
@@ -937,7 +937,9 @@ BB.text.en = {
       ],
       tips: ["If nothing explains it, the window lists what it can't read: plan regions, drawn crop shapes, family visibility settings, link display settings and the discipline."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "why-hidden.webp", alt: "Why hidden? for a duct in a heating plan: its category is off and a view filter hides it, both set by the view template" }
+      ]
     },
 
     "space-sync": {
@@ -967,7 +969,9 @@ BB.text.en = {
         "New spaces that end up with no area are counted in the result: check the room bounding of the link and the level heights."
       ],
       issues: [],
-      shots: []
+      shots: [
+        { src: "space-sync.webp", alt: "Space Sync after Scan: new spaces, changed names, numbers and heights, rooms that are up to date and a space without a room" }
+      ]
     },
 
     "parameter-manager": {
@@ -995,7 +999,9 @@ BB.text.en = {
         "With no shared parameter file set in Revit, Add from shared file… says where to set one."
       ],
       issues: [],
-      shots: []
+      shots: [
+        { src: "parameter-manager.webp", alt: "Parameter Manager after Count usage: how much each parameter is filled, with a name used twice, one without categories and two never filled" }
+      ]
     },
 
     "view-templates": {
@@ -1055,7 +1061,9 @@ BB.text.en = {
       ],
       tips: ["Merging one material into another is not in this version yet."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "material-manager.webp", alt: "Material Manager after Count usage: colours, appearance, thermal values and uses, with copies, unused materials and one without appearance" }
+      ]
     },
 
     "views-sheets": {
@@ -1084,7 +1092,9 @@ BB.text.en = {
       ],
       tips: ["Each rename, duplicate or copy is one undo step."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "views-sheets.webp", alt: "Views & Sheets with four floor plans ticked: the rename rule shows their new names before anything changes" }
+      ]
     },
 
     "heat-load-check": {
@@ -1108,7 +1118,9 @@ BB.text.en = {
       ],
       tips: ["The check is general. If your calculation program rejects something it doesn't catch, tell us and it becomes a rule."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "heat-load.webp", alt: "Heat Load Check after Scan: errors first, then warnings and notes, each with what to do" }
+      ]
     },
 
     "delivery-check": {
@@ -1133,7 +1145,9 @@ BB.text.en = {
       ],
       tips: ["Model Health and Quality Control go deeper. The Delivery Check is the short list for the moment before sending."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "delivery-check.webp", alt: "Delivery Check after Check model: green and yellow checks, with Select for the elements behind each" }
+      ]
     },
 
     "detour": {
@@ -1315,7 +1329,7 @@ BB.text.en = {
       settings: [],
       tips: ["The list is a snapshot. Select something else and open it again to refresh it."],
       issues: [],
-      shots: [{ src: "object-categories.webp", alt: "Selected Categories window listing Ducts" }]
+      shots: [{ src: "object-categories.webp", alt: "Selected Categories: 14 elements in five categories" }]
     },
 
     "project-workspace": {

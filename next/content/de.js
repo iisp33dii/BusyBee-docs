@@ -635,7 +635,7 @@ BB.text.de = {
       ],
       issues: [],
       shots: [
-        { src: "schedules-excel.webp", alt: "Der Reiter Bauteillisten mit zwei angehakten Listen für einen bearbeitbaren Export" },
+        { src: "schedules-excel.webp", alt: "Der Reiter Bauteillisten mit drei angehakten Listen für einen bearbeitbaren Export in eine Arbeitsmappe" },
         { src: "schedules-params.webp", alt: "Der Reiter Parameter: Kategorien und Parameter der aktiven Ansicht kommen in eine Arbeitsmappe" }
       ]
     },
@@ -662,7 +662,7 @@ BB.text.de = {
       ],
       tips: ["IFC exportiert, was die 3D-Ansicht zeigt. Blende vorher aus, was nicht raus soll."],
       issues: [],
-      shots: [{ src: "batch-export.webp", alt: "Stapelexport mit drei Plänen für PDF und DWG und einer 3D-Ansicht für IFC" }]
+      shots: [{ src: "batch-export.webp", alt: "Stapelexport mit vier Plänen als einzelne PDFs und einer 3D-Ansicht für IFC, darunter die Dateinamen" }]
     },
 
     "tag-tools": {
@@ -688,7 +688,7 @@ BB.text.de = {
       ],
       tips: ["Jede Schaltfläche ist ein Rückgängig-Schritt.", "Fahr über eine Schaltfläche, um zu sehen, was genau sie verschiebt. Ausrichten bewegt nur die Beschriftungsköpfe, an die äußerste Kante (oder die Mitte) der ausgewählten Beschriftungen; Führungslinien folgen, fixierte Beschriftungen bleiben.","Verwaiste Beschriftungen gehören meist zu Elementen eines verknüpften Modells, das verschoben oder entladen wurde."],
       issues: [],
-      shots: [{ src: "tag-tools.webp", alt: "Beschriftungen nach Prüfen: 379 unbeschriftete Elemente und 14 überlappende Beschriftungen. Der Tooltip sagt, was Links ausrichten verschiebt" }]
+      shots: [{ src: "tag-tools.webp", alt: "Beschriftungen nach Prüfen: 14 unbeschriftete Elemente, 6 überlappende und 2 leere Beschriftungen in der aktiven Ansicht" }]
     },
 
     "quick-sections": {
@@ -938,7 +938,9 @@ BB.text.de = {
       ],
       tips: ["Erklärt nichts das Fehlen, listet das Fenster, was es nicht lesen kann: Planbereiche, gezeichnete Zuschnittformen, Sichtbarkeitseinstellungen von Familien, Anzeigeeinstellungen von Verknüpfungen und die Disziplin."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "why-hidden.webp", alt: "Warum unsichtbar für einen Luftkanal im Heizungsplan: Kategorie aus und ein Ansichtsfilter blendet ihn aus, beides aus der Ansichtsvorlage" }
+      ]
     },
 
     "space-sync": {
@@ -968,7 +970,9 @@ BB.text.de = {
         "Neue MEP-Räume ohne Fläche werden im Ergebnis gezählt: Prüf die Raumbegrenzung der Verknüpfung und die Ebenenhöhen."
       ],
       issues: [],
-      shots: []
+      shots: [
+        { src: "space-sync.webp", alt: "MEP-Räume abgleichen nach dem Scan: neue MEP-Räume, geänderte Namen, Nummern und Höhen, aktuelle Zeilen und ein MEP-Raum ohne Raum" }
+      ]
     },
 
     "parameter-manager": {
@@ -996,7 +1000,9 @@ BB.text.de = {
         "Ist in Revit keine Parameterdatei eingestellt, sagt Aus Parameterdatei hinzufügen…, wo du sie einstellst."
       ],
       issues: [],
-      shots: []
+      shots: [
+        { src: "parameter-manager.webp", alt: "Parameter-Manager nach Nutzung zählen: wie viel jeder Parameter gefüllt ist, mit einem doppelten Namen, einem ohne Kategorien und zwei nie gefüllten" }
+      ]
     },
 
     "view-templates": {
@@ -1056,7 +1062,9 @@ BB.text.de = {
       ],
       tips: ["Ein Material in ein anderes zusammenführen ist in dieser Version noch nicht dabei."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "material-manager.webp", alt: "Material-Manager nach Nutzung zählen: Farben, Darstellung, thermische Werte und Verwendung, mit Kopien, unbenutzten Materialien und einem ohne Darstellung" }
+      ]
     },
 
     "views-sheets": {
@@ -1085,7 +1093,9 @@ BB.text.de = {
       ],
       tips: ["Jedes Umbenennen, Duplizieren oder Kopieren ist ein Rückgängig-Schritt."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "views-sheets.webp", alt: "Ansichten & Pläne mit vier angehakten Grundrissen: die Umbenennungsregel zeigt die neuen Namen, bevor etwas geändert wird" }
+      ]
     },
 
     "heat-load-check": {
@@ -1109,7 +1119,9 @@ BB.text.de = {
       ],
       tips: ["Die Prüfung ist allgemein. Wenn dein Berechnungsprogramm etwas ablehnt, das sie nicht findet, sag es uns, dann wird es eine Regel."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "heat-load.webp", alt: "Heizlast-Check nach dem Scan: zuerst Fehler, dann Warnungen und Hinweise, jeweils mit dem, was zu tun ist" }
+      ]
     },
 
     "delivery-check": {
@@ -1134,7 +1146,9 @@ BB.text.de = {
       ],
       tips: ["Modellzustand und Qualitätskontrolle gehen tiefer. Der Abgabe-Check ist die kurze Liste für den Moment vor dem Versenden."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "delivery-check.webp", alt: "Abgabe-Check nach Modell prüfen: grüne und gelbe Prüfungen, mit Auswählen für die Elemente dahinter" }
+      ]
     },
 
     "detour": {
@@ -1316,7 +1330,7 @@ BB.text.de = {
       settings: [],
       tips: ["Die Liste ist eine Momentaufnahme. Für eine neue Auswahl öffnest du das Fenster einfach neu."],
       issues: [],
-      shots: [{ src: "object-categories.webp", alt: "Fenster mit den ausgewählten Kategorien Luftkanäle und Luftkanalformteile" }]
+      shots: [{ src: "object-categories.webp", alt: "Ausgewählte Kategorien: 14 Elemente in fünf Kategorien" }]
     },
 
     "project-workspace": {
