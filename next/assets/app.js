@@ -283,7 +283,9 @@
     var t = T(), de = state.lang === "de";
     var shots = [
       { cls: "health", img: "health-dashboard.webp", w: 1287, h: 795, link: href("tools", "model-health"), label: toolName("model-health") },
-      { cls: "loin", img: "loin-dashboard.webp", w: 1278, h: 782, link: href("tools", "loin-check"), label: toolName("loin-check") },
+      // The team copy still has LOIN Check; the next copy shows its replacement, Model Check's LOIN matrix
+      TEAM ? { cls: "loin", img: "loin-dashboard.webp", w: 1278, h: 782, link: href("tools", "loin-check"), label: toolName("loin-check") }
+           : { cls: "loin", img: "model-check.webp", w: 1600, h: 900, link: href("tools", "model-check"), label: toolName("model-check") },
       { cls: "clash", img: "clash.webp", w: 1326, h: 787, link: href("tools", "clash-detection"), label: toolName("clash-detection") },
       { cls: "pane", img: de ? "pane-de.webp" : "pane.webp", w: 445, h: 1141, link: href("start"), label: t.home.paneLabel }
     ];
@@ -565,12 +567,17 @@
 
   function pageChangelog() {
     var t = T(), c = t.changes;
-    var rel = releasesSorted().map(function (r, ri) {
+    // The next copy starts with the builds the team doesn't have yet (data/releases.js, BB.upcoming)
+    var list = releasesSorted();
+    if (!TEAM && BB.upcoming) list.unshift({ upcoming: true, version: ED.build || (BB.upcoming.builds[0] || ["next"])[0], title: BB.upcoming.title,
+      summary: BB.upcoming.summary, highlights: BB.upcoming.highlights, builds: BB.upcoming.builds });
+    var rel = list.map(function (r, ri) {
       var groups = ["new", "improved", "fixed"].map(function (type) {
         return r.highlights.filter(function (h) { return h.type === type; }).map(hlItem).join("");
       }).join("");
       var builds = (r.builds || []).map(function (b) { return "<li><b>" + esc(b[0]) + "</b>" + esc(b[1]) + "</li>"; }).join("");
-      return '<article class="release' + (ri ? "" : " latest") + '" id="v' + esc(r.version) + '"><div class="release-side"><span class="node">' + hex(ri ? "ready" : "released", ri ? 20 : 26) + '</span><div class="ver">' + esc(r.version) + "</div><time datetime=\"" + esc(r.date) + '">' + esc(fmtDate(r.date)) + "</time></div>" +
+      return '<article class="release' + (ri ? "" : " latest") + '" id="v' + esc(r.version) + '"><div class="release-side"><span class="node">' + hex(ri || r.upcoming ? "ready" : "released", ri ? 20 : 26) + '</span><div class="ver">' + esc(r.version) + "</div>" +
+        (r.upcoming ? "<time>" + esc(t.ui.nextRelease) + "</time></div>" : "<time datetime=\"" + esc(r.date) + '">' + esc(fmtDate(r.date)) + "</time></div>") +
         "<div><h2>" + esc(L(r.title)) + '</h2><p class="muted">' + esc(L(r.summary)) + '</p><ul class="hl-list">' + groups + "</ul>" +
         (builds ? '<details class="builds"><summary>' + esc(t.ui.builds) + " (" + r.builds.length + ")</summary><ul>" + builds + "</ul></details>" : "") +
         "</div></article>";
