@@ -19,7 +19,7 @@ BB.text.en = {
       beta: "Works, but check the results and report anything odd.",
       experimental: "Try it on a copy of the model first."
     },
-    groups: { basics: "Basics", automation: "Parameter and modelling automation", audit: "Audit and quality checks", utility: "Utilities" },
+    groups: { basics: "Basics", automation: "Parameter and modelling automation", audit: "Audit and quality checks", utility: "Utilities", legacy: "Old tools (hidden by default)" },
     revit: "Revit",
     teamRelease: "Release",
     released: "Released",
@@ -122,19 +122,19 @@ BB.text.en = {
     lead: "Pick what you're trying to do. The tools that help are listed in the order you'd use them.",
     tasks: [
       { id: "coordination", h: "Before a coordination meeting", p: "Clean model, current clashes, issues ready to share.",
-        tools: ["model-health", "clash-detection", "bcf-viewer", "quality-control"] },
+        tools: ["model-health", "clash-detection", "bcf-viewer", "model-check"] },
       { id: "handover", h: "Handing a model over", p: "Every element carries the data the client asked for.",
-        tools: ["delivery-check", "spatial-parameters", "parameter-automation", "loin-check", "schedules-excel"] },
+        tools: ["model-check", "parameter-automation", "schedules-excel", "delivery-check"] },
       { id: "parameters", h: "Filling in parameters", p: "Values from rules, rooms, levels or a spreadsheet instead of by hand.",
-        tools: ["parameter-automation", "spatial-parameters", "schedules-excel", "parameter-manager"] },
+        tools: ["parameter-automation", "room-list", "schedules-excel", "parameter-manager"] },
       { id: "missing", h: "Something is missing from my view", p: "An element that should show doesn't, or looks wrong.",
-        tools: ["why-hidden", "reset-overrides", "select-by-id", "who-did-that"] },
+        tools: ["why-hidden", "reset-overrides", "point-clouds", "select-by-id", "who-did-that"] },
       { id: "connect", h: "Pipes and ducts don't connect", p: "Small gaps, loose ends and runs that need to go around something.",
         tools: ["open-ends", "connect-elements", "connect-all", "detour"] },
       { id: "messy", h: "The model feels slow or messy", p: "Warnings, unused families, duplicate materials, stray parameters.",
-        tools: ["model-health", "parameter-manager", "material-manager", "view-templates", "scope-boxes"] },
+        tools: ["model-health", "wrong-level", "parameter-manager", "material-manager", "view-templates", "scope-boxes"] },
       { id: "drawings", h: "Views, sheets and exports", p: "Set up and name views in bulk, then send them out.",
-        tools: ["views-sheets", "quick-sections", "copy-crop", "view-templates", "batch-export"] },
+        tools: ["views-sheets", "quick-sections", "align-3d", "copy-crop", "view-templates", "batch-export"] },
       { id: "glance", h: "Read the model at a glance", p: "Colours and outlines that show what's what.",
         tools: ["color-by-parameter", "room-outlines", "coloured-tabs", "inspect-categories"] }
     ],
@@ -145,14 +145,14 @@ BB.text.en = {
         steps: [
           { tool: "model-health", p: "Fix the worst warnings first, so the clashes come from real geometry." },
           { tool: "clash-detection", p: "Run your saved clash test. Clashes are marked new, active or resolved since last week." },
-          { tool: "clash-detection", p: "Export the open clashes as BCF for the other trades, and place openings for the approved ones." },
-          { tool: "quality-control", p: "Check marks and key parameters before the model goes out." }
+          { tool: "clash-detection", p: "Set statuses with keys 1 to 4, export the open clashes as BCF for the other trades, and place openings where they belong." },
+          { tool: "model-check", p: "Check names and key parameters before the model goes out." }
         ] },
       { id: "handover", h: "Handover to the client", p: "Before a model leaves the office at the end of a phase.",
         steps: [
-          { tool: "spatial-parameters", p: "Write the room, the grid position and the level into every element." },
-          { tool: "parameter-automation", p: "Fill the remaining parameters from your rules, with a preview first." },
-          { tool: "loin-check", p: "Check the level of information against the client's matrix." },
+          { tool: "model-check", p: "Check the level of information against the client's LOIN and see what's missing." },
+          { tool: "parameter-automation", p: "Fill rooms, levels and the rest from your rules, with a preview and the score after writing." },
+          { tool: "model-check", p: "Fix what's left type by type, and check the IFC property set file." },
           { tool: "schedules-excel", p: "Hand over the schedules in Excel, or let others fill gaps there and read them back." },
           { tool: "delivery-check", p: "One last check: every light should be green before you send it." }
         ] }
@@ -166,7 +166,7 @@ BB.text.en = {
     ctaTools: "Browse the tools",
     current: "Current release",
     toolsTitle: "What BusyBee does",
-    toolsLead: "Every tool and utility, in three groups. Open any of them from the BusyBee panel or the ribbon.",
+    toolsLead: "Every tool and utility, by job. Open any of them from the BusyBee panel or the ribbon.",
     whatsNew: "New in this release",
     allChanges: "Full changelog",
     next: "Coming next",
@@ -240,7 +240,7 @@ BB.text.en = {
     filesHead: ["Folder", "What's in it"],
     files: [
       ["%APPDATA%\\Autodesk\\ApplicationPlugins\\BusyBee.bundle", "The add-in itself, for both Revit versions. Installing replaces it and uninstalling removes it."],
-      ["%APPDATA%\\BusyBee", "Your settings: language, panel layout, clash approvals, LOIN mappings and the Select by ID history."],
+      ["%APPDATA%\\BusyBee", "Your settings: language, panel layout, clash statuses, Model Check sets (in `ModelCheck`), recipes, the room list rules and the Select by ID history."],
       ["%LOCALAPPDATA%\\BusyBee\\logs", "Error logs, one file per day, kept for 14 days. Send today's file with a bug report."]
     ]
   },
@@ -250,13 +250,13 @@ BB.text.en = {
     lead: "Your first ten minutes with BusyBee. You need BusyBee installed in Revit 2025 or 2026; if it isn't yet, start with the Install page.",
     steps: [
       { h: "Open the BusyBee panel",
-        p: "In Revit, open the BusyBee tab and click [[BusyBee Manager]]. The panel docks next to the Project Browser. You can drag it anywhere, like any Revit panel. Each tool also has its own button on the BusyBee tab, so you can open it without the panel." },
+        p: "In Revit, open the BusyBee tab and click [[BusyBee Manager]]. The panel docks next to the Project Browser. You can drag it anywhere, like any Revit panel. Its four tabs, MEP, Parameters, Views and Checks, each hold a few groups for one job, such as Clash or Requirements. Each tool also has its own button on the BusyBee tab, so you can open it without the panel." },
       { h: "Pick your language",
         p: "Click the flag at the bottom right of the panel to switch BusyBee between English and German. It changes straight away and is remembered. Your Revit language doesn't matter: BusyBee works with both." },
       { h: "Open a view that shows what you want to work on",
         p: "Most tools work on the elements visible in the active view. Open a 3D view, plan or section with those elements before you start. Write tools stop and change nothing if the view shows no model elements." },
       { h: "Open a tool and set it up",
-        p: "Click a tool's name in the panel to open its window. Click the arrow on the right to read a short description first. To find a tool fast, type part of its name in the search box at the top of the panel, in English or German. Tool windows stay open while you keep working in Revit." },
+        p: "Pick a tab, open a group and click a tool's name to open its window. Click the arrow on the right to read a short description first. To find a tool fast, type part of its name in the search box at the top of the panel, in English or German. Tool windows stay open while you keep working in Revit." },
       { h: "Click Start",
         p: "Every tool has a yellow [[Start]] button at the bottom right. Long runs show a progress window with [[Cancel]]. Every change is one Revit undo step, so Ctrl+Z takes back a whole run." },
       { h: "Save your setup for the project",
@@ -266,6 +266,8 @@ BB.text.en = {
     notes: [
       "Click the star next to a tool to add it to Favourites at the top of the panel. Your three most recently used tools are listed below them.",
       "Give any tool a keyboard shortcut: in Revit, open View > User Interface > Keyboard Shortcuts and search for BusyBee.",
+      "The sun or moon button at the top of the panel picks a light, dark or Revit-matching theme.",
+      "Some big windows, such as Clash Detection and the BCF Viewer, dock into Revit with the ⇥ button.",
       "Revit asks once whether to load BusyBee because the add-in isn't signed. Choose [[Always Load]].",
       "While a tool runs, Revit itself is busy. The progress window still responds, and Cancel takes effect after the current element.",
       "Problems? Send Sascha a short note and today's log file from `%LOCALAPPDATA%\\BusyBee\\logs`."
@@ -275,6 +277,42 @@ BB.text.en = {
   tools: {
     "parameter-automation": {
       name: "Parameter Automation",
+      tagline: "Fill parameters from rules that read like sentences, with a preview and the Model Check score before anything is written.",
+      summary: "A full-screen tool for filling parameters. A recipe is a list of rules that run from top to bottom. Each rule reads as a sentence, for example \"Fill ALG_Element in the filter sets HVAC_Pipe* with HVAC_Pipe, only where it is empty or invalid\", and is built in four steps: which parameter, which elements, where the value comes from, and what may be overwritten. Values come from a fixed value, a table, another parameter, a formula, the room, the level, the grid, connected elements, a counter or what Revit measures. The preview lists every value with now → new, and the score card shows the Model Check score now and after writing. It replaces the classic Parameter Automation and Spatial Parameters.",
+      when: [
+        "Fill everything the Model Check finds missing, as far as the model can tell.",
+        "Write the room, the storey or the grid position into every element (what Spatial Parameters used to do).",
+        "Let fittings take the system and size of the pipes and ducts around them.",
+        "Write IFC base quantities (length, width, height, diameter, weight) that the LOIN asks for."
+      ],
+      steps: [
+        "Click [[Parameter Automation]] in the Fill parameters group on the Parameters tab or on the ribbon. Pick a [[Recipe]], the [[Check set]] it fills for and the LPH.",
+        "Choose [[Model]], [[View]] or [[Selection]] and click [[Read again]]. The score card shows the Model Check score now and after writing.",
+        "Click a rule to edit it, or [[Add rule]]. Step 1 is the parameter (instance or type), step 2 the elements (filter sets, categories, conditions; the editor counts them), step 3 where the value comes from, step 4 what may be overwritten.",
+        "Open [[Preview]]: every value with now → new, its status (will be written, already right, no value found, not allowed, conflict on the type, read-only) and why. Untick rows, filter, search, show in Revit or send the preview to Excel.",
+        "Click [[Write n values]]. It is one undo step in Revit, and History lists what was written. An open Model Check checks again by itself.",
+        "[[Suggestions]] lists rules learned from the model: where most filled elements of a filter set agree, BusyBee suggests a rule for the empty ones. Nothing is applied until you add it."
+      ],
+      settings: [
+        ["Value sources", "Fixed value; table (value of another parameter → value, with wildcards and Rows from the model); other parameter or part of it; formula with tokens such as `{Family}`, `{Level}`, `{RoomNumber}` or `{Grid}`; room or space, also from linked models; level, with ranges such as \"from U02 up to U01, write U02\"; grid position; connected elements; counter; measured."],
+        ["Measured", "Length, width, height and diameter in mm, or weight in kg, as Revit measures them on the element. Pipes, ducts, trays and beams along their axis, families from their footprint; the pipe diameter is the outer one; weight is each material's volume × density. [[+ IFC base quantities]] adds a group of five rules for the parameters the LOIN exports."],
+        ["What may be overwritten", "Empty and invalid values (the default: empty ones and those the check set doesn't allow), only empty values, or every value."],
+        ["Rule groups", "Rules can sit in named groups that fold open and shut; a group's checkbox turns all its rules on or off. Drag rules between groups."],
+        ["New values in view", "Colours the elements of the selected rule by the value it would write, before anything is written. Elements that keep their value are grey, those that can't be filled red."],
+        ["Recipes", "A standard LOIN fill recipe comes with BusyBee. Make your own, duplicate them, keep them in a team folder, export them, or import the settings of the classic Parameter Automation, Spatial Parameters and Level Mapping."],
+        ["From Model Check", "[[Fill automatically…]] on Model Check's Fix screen opens Parameter Automation with a rule for the parameter and filter set of the selected rows."]
+      ],
+      tips: [
+        "A number parameter filled by Measured gets \"1234 mm\", so Revit reads millimetres whatever the project units are.",
+        "When new values put elements into filter sets, they bring new checks, so the score can fall after writing. The line under the score says when that happens.",
+        "The classic tool is still there: turn on [[Show old tools]] in About BusyBee."
+      ],
+      issues: [],
+      shots: [{ src: "param-automation.webp", alt: "Parameter Automation: a recipe of rules on the left, the rule editor in the middle and the Model Check score now and after writing on the right" }]
+    },
+
+    "parameter-automation-classic": {
+      name: "Parameter Automation (classic)",
       tagline: "Fill parameters with IF and ELIF rules or formulas, and check every change before it's written.",
       summary: "Read a source parameter, check it against one or more conditions and write a value to a target parameter. The value can be fixed text or a formula such as `{Level}-{Mark}`. Rules are organised in category groups, so one setup can cover ducts, pipes and fittings at once. Before anything is written, a preview lists every change.",
       when: [
@@ -302,6 +340,7 @@ BB.text.en = {
         ["Save Config / Load Config", "Store the rules as a file, for reuse in another project."]
       ],
       tips: [
+        "The old tool, hidden by default since 1.98.2: switch on [[Show old tools]] in About BusyBee to see it. New setups belong in the new Parameter Automation, which can import this tool's settings.",
         "Copy a category group with the copy icon to start a similar rule set.",
         "The write uses the rules as they were when you clicked Start, so editing them while the preview is open doesn't change what gets written.",
         "Hover over a value box for a short help text on formulas.",
@@ -342,6 +381,7 @@ BB.text.en = {
         ["Save / Load Config", "One file holds all three tabs, the ticked categories and the open tab. Older files of Spatial Parameters or of the former Level Mapping window still load."]
       ],
       tips: [
+        "An old tool, hidden by default since 1.98.2: switch on [[Show old tools]] in About BusyBee to see it. Parameter Automation now writes rooms, levels and grid positions and can import these settings.",
         "Pipe and duct insulation gets the same value as its pipe or duct, if it has a parameter of that name.",
         "If an element's centre isn't in a room, BusyBee also tries its ends, its connectors and small offsets before giving up.",
         "Rooms are found in the phase of the element.",
@@ -399,7 +439,7 @@ BB.text.en = {
     "clash-detection": {
       name: "Clash Detection",
       tagline: "Find hard clashes and clearance problems, track them between runs, export BCF and cut openings.",
-      summary: "Checks one set of categories against another: inside the main model, against one linked model, against all links at once, or one link against another. It ignores the usual false positives: connected duct and pipe runs, insulation, hosted inserts, nested families and joined geometry. You can save the setup as a named test, see which clashes are new or resolved since the last run, approve clashes, export them as BCF or CSV, and cut openings where ducts and pipes pass walls and floors.",
+      summary: "Checks one set of categories against another: inside the main model, against one linked model, against all links at once, or one link against another. It ignores the usual false positives: connected duct and pipe runs, insulation, hosted inserts, nested families and joined geometry. You can save the setup as a named test, see which clashes are new or resolved since the last run, give each clash a status (Open, In Progress, Resolved, Closed), export them as BCF or CSV, and cut openings where ducts and pipes pass walls and floors. Linked or imported 3D DWGs can be checked too, and the window can dock into Revit like a panel.",
       when: [
         "Check ducts and pipes against slabs and walls before a coordination meeting.",
         "Check the HVAC link against the structural link without opening either model.",
@@ -410,12 +450,12 @@ BB.text.en = {
       steps: [
         "To reuse a saved setup, pick it in [[Test]] at the top left. Otherwise set up the check as below.",
         "Under [[1. Primary Categories In]], choose where the primary elements come from, [[Main Model]] or one link, and tick their categories, for example Ducts and Duct Fittings.",
-        "Under [[2. Clashing Categories In]], choose the model to check against: [[Main Model]], one link or [[All Linked Models]]. Then tick the categories, for example Floors and Walls.",
+        "Under [[2. Clashing Categories In]], choose the model to check against: [[Main Model]], one link or [[All Linked Models]]. Then tick the categories, for example Floors and Walls. Linked or imported 3D DWGs are listed as their own models, \"DWG: name\".",
         "Under [[3. Clash Mode & Tolerance]], pick [[Hard Clash]] or [[Clearance (Soft)]] and set the distance in mm.",
         "Click [[Start]]. The status bar shows how many clashes are new, still there and resolved since the last run with the same settings, and how long the run took.",
         "Click a result to see both elements. Use [[Zoom 3D]], [[Isolate Elements]], [[3D Bounding Box]] or [[Color Elements]] to look at it. New clashes have a blue NEW badge, and [[New only]] shows just those.",
         "Click [[Show in view]] to put a red triangle at every listed clash in the view. Click a triangle to jump to that clash in the list. The triangles follow you into other plans, sections and 3D views until you click [[Hide markers]].",
-        "Press Space or click [[Approve]] for clashes that are fine. Add a note if it helps. [[Hide Approved]] removes them from the list.",
+        "Give clashes a status with the status button, or press 1 to 4 in the list: Open, In Progress, Resolved, Closed. Space closes a clash or opens it again. Add a note if it helps. [[Hide done]] takes resolved and closed clashes out of the list.",
         "Share the result with [[Export BCF]] or [[Export CSV]], or keep it with [[Save Clashes]]. To keep the setup for next time, type a name in [[Test]] and click Save.",
         "To cut openings, filter the list to the clashes you want and click [[Place Openings]]."
       ],
@@ -425,18 +465,22 @@ BB.text.en = {
         ["All Linked Models", "In the clashing model list. Checks the primary elements against every loaded link in one run. The lists include categories that only a link has."],
         ["Test", "Named sets of categories, models, mode, tolerance and scope, saved next to the model in `<Model>.BusyBeeClashTests.json`, so the whole team sees the same tests. They work in English and German Revit."],
         ["NEW, still there, resolved", "Each run is compared with the previous run that used the same settings in the same view. The N resolved link lists the clashes that are gone. Cancelled runs and runs on selected elements only aren't compared."],
-        ["Export BCF", "Writes the clashes the list shows as a BCF 2.1 file, one topic per clash with a camera view and both elements. Search, the category filter, Hide Approved and New only decide what goes in. Approved clashes are Closed, and exporting again updates the same topics instead of adding copies. Open the file in the [[BCF Viewer]] to check it."],
+        ["Export BCF", "Writes the clashes the list shows as a BCF 2.1 file, one topic per clash with a camera view and both elements. Search, the category filter, Hide done and New only decide what goes in. Each clash's status becomes its BCF status, and exporting again updates the same topics instead of adding copies. Open the file in the [[BCF Viewer]] to check it."],
         ["Snapshots in BCF export", "In the settings (gear icon), off by default. Gives every clash in the BCF a close-up picture of just the two elements, in green and red with thin lines, so BIMcollab, Solibri and the BCF Viewer show it. About a second per clash, with a Cancel button that keeps the pictures made so far. The temporary views are removed again and nothing goes into the undo list."],
         ["Show in view", "Red warning triangles on top of everything, in plans, sections and 3D views (not perspective). Hover one to see both elements, click it to select the clash in the list. They hide while you pan, zoom or orbit and come back as soon as the view stands still. They are drawn on screen only, so nothing is added to the model. Clashes hidden by the list's filter get no triangle."],
-        ["Place Openings", "Cuts a rectangular opening for every clash in the list where a duct, pipe, cable tray or conduit passes a wall or floor of the open model. The MEP element can be in a link. The opening is the element's size plus the clearance on each side. Approved clashes are skipped, an opening already there isn't cut twice, new openings note the clash in their Comments, and one Ctrl+Z removes all openings of one click."],
+        ["Place Openings", "Cuts a rectangular opening for every clash in the list where a duct, pipe, cable tray or conduit passes a wall or floor of the open model. The MEP element can be in a link. The opening is the element's size plus the clearance on each side. Resolved and closed clashes are skipped, an opening already there isn't cut twice, new openings note the clash in their Comments, and one Ctrl+Z removes all openings of one click."],
         ["Opening clearance (mm)", "In the settings (gear icon). The space between the element and the edge of the opening, 50 mm by default."],
-        ["Group", "Flat, by primary element, by categories, by level or by system."],
+        ["Group", "Flat, by primary element, by categories, by level, by system or Fix together."],
+        ["Fix together", "Brings together clashes that are best fixed in one go: a pipe and its insulation hitting the same element, connected pieces (pipe, fitting, pipe) hitting the same element, and clashes less than 50 cm apart. The biggest groups come first, and the header names the categories and the level."],
+        ["Statuses", "Open, In Progress, Resolved and Closed, as in BCF. Badges are coloured per status, and a group shows the most open status of its clashes. Approvals from older versions read as Closed."],
+        ["3D DWGs", "Closed DWG bodies are checked as solids, open meshes by their faces. Each clash names the DWG layers that were hit, and zooming goes to the clash point. 2D DWGs and DWGs imported into one view only aren't offered."],
+        ["Dock in Revit", "The ⇥ button in the title bar turns the window into a Revit panel: put it on an edge or in a tab next to the Properties. ⇤ makes it a window again. The settings column can be dragged wider."],
         ["Only check visible objects", "In the settings. Limits both sides to what the active view shows."],
         ["Selected elements only", "In the settings. Checks only what's selected in Revit."]
       ],
       tips: [
         "Primary elements always come from the active view, so a run in a 3D view and one in a floor plan check different elements. Each view keeps its own new/resolved history.",
-        "Approvals, tests and history are stored next to the model, or in your AppData folder for cloud models. Run again later and they're still there.",
+        "Statuses, tests and history are stored next to the model, or in your AppData folder for cloud models. Run again later and they're still there.",
         "Large models run much faster than before: each element's geometry is read once per run.",
         "Each undo button reverses its own action: Unisolate, Reset Section Box, Reset Colors. Closing the window also removes its isolation."
       ],
@@ -523,6 +567,7 @@ BB.text.en = {
         ["Excel…", "Saves the last check as .xlsx: a Summary sheet with one row per rule (issues, elements and a total) and a Findings sheet with one row per finding (category, element ID, element, rule, parameter, value, problem), with filters and a frozen heading. No Excel licence needed."]
       ],
       tips: [
+        "An old tool, hidden by default since 1.98.2: switch on [[Show old tools]] in About BusyBee to see it. Model Check replaces it and can import its rule files.",
         "Pick specific categories. With All Categories, elements that don't have the parameter at all, such as model lines, are reported as missing.",
         "Unique value, Number in range and Allowed values only skip empty values. Add a Value required rule to catch those.",
         "Reset restores the colours elements had before, including your own."
@@ -553,6 +598,7 @@ BB.text.en = {
         ["Import / Export Mappings", "Save the parameter mapping as a file and reuse it in other projects."]
       ],
       tips: [
+        "An old tool, hidden by default since 1.98.2: switch on [[Show old tools]] in About BusyBee to see it. Model Check replaces it and reads the same LOIN workbooks.",
         "Download the sample matrix below to see the format, then replace its element columns with your own.",
         "Yes/No checks accept Ja and Nein, and numbers in German format pass."
       ],
@@ -566,27 +612,32 @@ BB.text.en = {
 
     "bcf-viewer": {
       name: "BCF Viewer",
-      tagline: "Open BCF issues from any program and find their elements in your model.",
-      summary: "Opens BCF files from BusyBee, Solibri, BIMcollab, Navisworks and other programs (BCF 2.0, 2.1 and 3.0). Each issue's elements are found by their IFC GUID in this model and in every loaded link, so it works even when the other company's base points differ. Select, zoom, isolate or box them, or go to the issue's viewpoint: the cameras are aligned to your model automatically.",
+      tagline: "Open BCF issues from any program, find their elements in your model, and change and save them.",
+      summary: "Opens BCF files from BusyBee, Solibri, BIMcollab, Navisworks and other programs (BCF 2.0, 2.1 and 3.0). Each issue's elements are found by their IFC GUID in this model and in every loaded link, so it works even when the other company's base points differ. Select, zoom, isolate or box them, or go to the issue's viewpoint: the cameras are aligned to your model automatically. Change an issue's status, priority, assignee, type, stage or due date, add comments, and save it back into the file for BIMcollab, Solibri or Navisworks.",
       when: [
         "A coordinator sends you issues from Solibri or BIMcollab and you want to fix them in Revit.",
         "You check a clash BCF from Clash Detection before you hand it on.",
-        "You go through the open issues of a coordination meeting one by one."
+        "You go through the open issues of a coordination meeting one by one and set their status as you go."
       ],
       steps: [
         "Open [[BCF Viewer]] from the Clashes group on the MEP tab of the panel or the ribbon.",
-        "Click [[Open BCF...]] or drop a `.bcf` or `.bcfzip` file on the window. The last file opens again next time.",
-        "The list shows each issue's number, title, status, priority, author and date, and how many of its elements were found: green all, orange some, grey none. Search and the [[All]] / [[Open]] / [[Closed]] filter narrow it down.",
-        "Click an issue. Its snapshot, fields, description, elements and comments show on the right, and its elements are selected and zoomed to. Click the snapshot to see it large.",
+        "Click [[Open BCF...]] or drop a `.bcf` or `.bcfzip` file on the window.",
+        "The list shows each issue's number, title, status, priority, author and date, and how many of its elements were found: green all, orange some, grey none. Search, the [[All]] / [[Open]] / [[Closed]] filter and the assignee filter narrow it down; sort by number, status, assignee, priority, due date or last change.",
+        "Click an issue. Its snapshot, fields, description, elements and comments show on the right, and its elements are zoomed to. Click the snapshot to see it large. Linked elements have a coloured dot per model.",
         "Use [[Select]], [[Zoom]], [[Isolate]] or [[3D box]]. They work on the elements you picked in the element list, or else on all elements of the picked issues. [[Reset view]] ends the isolation and gives back the section box the view had.",
-        "Click [[Go to viewpoint]], or double-click the issue, to see it from the issue's camera in your own 3D view, `BusyBee BCF - <your name>`.",
-        "If a viewpoint is still off, select the right element in Revit and click [[Calibrate]]. Every viewpoint of the file moves with it."
+        "Double-click an issue to zoom to it in the current view, 3D or plan. [[Go to viewpoint]] shows it from the issue's camera in your own 3D view, `BusyBee BCF - <your name>`.",
+        "If a viewpoint is still off, select the right element in Revit and click [[Calibrate]]. Every viewpoint of the file moves with it.",
+        "To change issues, use the [[Change]] card: status, priority, assigned to, type, stage and due date, from the file's own lists or typed new. With several issues picked, a value goes into all of them. Write a comment for the picked issues. Changed issues get a •.",
+        "Click [[Save]] to write the changed issues into the file, or [[Save as…]] for a copy. Closing the window with unsaved changes asks first."
       ],
       settings: [
         ["Elements", "Found by IFC GUID in the open model and every loaded link, including IFC links. A linked element is shown with its link's name, selected inside the link, and isolating it isolates the link."],
         ["Coordinates", "Automatic tries the internal origin, the project base point, the survey point and shared coordinates, with and without true north, then fits the remaining shift to the issues whose elements were found. The line under it says which frame was chosen and how well it fits, and turns orange when the fit is rough. You can pick the frame by hand."],
         ["Calibrate / Reset calibration", "Takes the picked issue's camera to look at the selected element and moves all viewpoints of the file with it. Remembered per BCF file until you reset it."],
         ["Zoom to the elements when an issue is clicked", "On by default. Untick it to browse the issues without moving the view."],
+        ["Also select the elements", "Off by default, because selecting thousands of elements takes Revit a long time. Tick it to select the elements when zooming, as before."],
+        ["Save", "Writes only the changed topics; viewpoints, snapshots and everything else stay as they are. BCF 2.1 and 3.0 each keep their own field order and place for comments. New comments carry your Revit user name and the date."],
+        ["Dock in Revit", "The ⇥ button in the title bar turns the window into a Revit panel, ⇤ makes it a window again."],
         ["Search", "Covers title, description, status, labels, people and comments. Status names in English and German both count."]
       ],
       tips: [
@@ -625,6 +676,7 @@ BB.text.en = {
         ["Type parameters", "Written once per type, when all rows of that type agree. If they don't, the preview lists the type as a conflict and leaves it alone."]
       ],
       tips: [
+        "Tick [[One workbook, a tab per schedule]] to put all ticked schedules into `<model> - Schedules.xlsx`. Editable workbooks import back like separate files.",
         "A file exported from another model is skipped on import, so its IDs can't hit the wrong elements. Local copies of a central model count as the same model.",
         "Rows without a Revit ID are skipped: new elements can't be made from Excel.",
         "Columns and rows can be moved in Excel. Deleted sheets and columns are reported and left alone.",
@@ -685,7 +737,10 @@ BB.text.en = {
         ["Tag untagged", "Uses each category's tag and places it where it overlaps no other tag. [[Leader when moved away]] adds a leader when a tag had to move."],
         ["Tag runs", "A run continues through elbows and couplings and ends at a size change. One tag per started length, short segments are skipped, and runs that already have a tag can be skipped."]
       ],
-      tips: ["Every button is one undo step.", "Hover a button to see exactly what it moves. Align only moves the tag heads, to the outermost edge (or the centre) of the selected tags; leaders follow and pinned tags stay.", "Orphaned tags are usually tags of elements in a linked model that moved or was unloaded."],
+      tips: [
+        "Align and distribute also take text notes, other annotations and model elements. Tags move by their heads, everything else as a whole.",
+        "Every button is one undo step.", "Hover a button to see exactly what it moves. Align only moves the tag heads, to the outermost edge (or the centre) of the selected tags; leaders follow and pinned tags stay.", "Orphaned tags are usually tags of elements in a linked model that moved or was unloaded."
+      ],
       issues: [],
       shots: [{ src: "tag-tools.webp", alt: "Tag Tools after Check: 14 untagged elements, 6 overlapping and 2 empty tags in the active view" }]
     },
@@ -705,7 +760,10 @@ BB.text.en = {
         "The section opens. Next time, the same section moves to the new place."
       ],
       settings: [],
-      tips: ["Duplicate the section if you want to keep it: the next quick section moves it."],
+      tips: [
+        "Shift-click the button to pick the view template the sections get before you draw. The choice is remembered.",
+        "Duplicate the section if you want to keep it: the next quick section moves it."
+      ],
       issues: [],
       shots: []
     },
@@ -935,7 +993,10 @@ BB.text.en = {
         ["Explained, not changed", "View range, phases and closed worksets are explained with the numbers and names, but BusyBee doesn't change them."],
         ["Design options", "Revit doesn't tell add-ins which design option a view shows, so an element in a secondary option is listed as a possible cause."]
       ],
-      tips: ["If nothing explains it, the window lists what it can't read: plan regions, drawn crop shapes, family visibility settings, link display settings and the discipline."],
+      tips: [
+        "It also finds a category, filter or workset that the view's template hides, and the fix changes the template.",
+        "If nothing explains it, the window lists what it can't read: plan regions, drawn crop shapes, family visibility settings, link display settings and the discipline."
+      ],
       issues: [],
       shots: [
         { src: "why-hidden.webp", alt: "Why hidden? for a duct in a heating plan: its category is off and a view filter hides it, both set by the view template" }
@@ -1032,6 +1093,9 @@ BB.text.en = {
         ["History", "The last 40 template changes with their state before. Undo also brings deleted templates back and gives views their old template."]
       ],
       tips: [
+        "Tick a group by name in the box under the template list: edge display, solid display, halftone, or a trade code such as SAN or RLT found in the names. [[Untick halftone]] takes the halftone ones out again.",
+        "On the Filters tab, [[One colour…]] gives the selected filters one colour in every ticked template: edge templates get it on their lines, the others as surface and cut fill.",
+        "Actions → Revit links per view → [[Release link control]] unticks V/G Overrides RVT Links in the ticked templates, so every view sets its links itself.",
         "Setting names and values follow Revit's language, as in its own View Templates dialog.",
         "Put the library file in a shared folder so the whole office compares against the same standard."
       ],
@@ -1090,7 +1154,10 @@ BB.text.en = {
         ["Duplicate sheets", "Sheet only, with detailing, with views, with views and detailing, or with views as dependent."],
         ["Copy to model…", "Sheets get the same number, name, title block and annotation. Views and schedules placed on them are placed again when they are copied along. Names the other model already has are skipped and listed."]
       ],
-      tips: ["Each rename, duplicate or copy is one undo step."],
+      tips: [
+        "[[Trade views…]] makes one copy per trade and variant of the ticked coordination floor plans, named like `E00_OKFB_SAN_MOD` and given the trade's template. The preview shows which are ready, already there or missing a template; the trade table is `%APPDATA%\\BusyBee\\trade_views.json`.",
+        "Each rename, duplicate or copy is one undo step."
+      ],
       issues: [],
       shots: [
         { src: "views-sheets.webp", alt: "Views & Sheets with four floor plans ticked: the rename rule shows their new names before anything changes" }
@@ -1268,27 +1335,154 @@ BB.text.en = {
       shots: []
     },
 
-    "ai-connector": {
-      name: "AI connector",
-      tagline: "Let an AI assistant on your computer read the open model and, with your OK, change values.",
-      summary: "Starts a Model Context Protocol (MCP) server inside Revit, so an assistant on the same computer, such as Claude Code or Claude Desktop, can work with the open model: read model information, categories, elements and their parameters, the selection and the warnings, select elements, and write parameter values. Every write is shown to you in Revit first and only happens after you click Write.",
+    "model-check": {
+      name: "Model Check",
+      tagline: "Check names, parameters and the level of information (LOIN) in one place, and fix what's missing.",
+      summary: "One tool for parameter checks and the LOIN, made for a second monitor. A check set says which elements are checked (filter sets by category and parameter) and what they need (checks such as filled, pattern, range, allowed values or unique), from which LPH. Run it, and the Overview shows how much is fulfilled, laid out like the LOIN workbook or as a heatmap. Fix lists the failing elements by family type, so type values are written once for the whole type. It replaces Quality Control and LOIN Check.",
       when: [
-        "Asking questions about a model in plain language.",
-        "Letting an assistant prepare bulk parameter changes that you check before they are written."
+        "Before a model goes out at the end of a phase: is everything the client's LOIN asks for filled in?",
+        "Find the parameters a project names differently from the standard, and map them instead of renaming them.",
+        "Fill the gaps type by type, or hand them to Parameter Automation with one click.",
+        "Check that the IFC property set file really exports what the LOIN asks for."
       ],
       steps: [
-        "Click [[AI connector]] in the Inspect group on the Checks tab or on the ribbon to switch it on.",
-        "BusyBee shows the address and the command that adds it to Claude Code, and puts the command in the clipboard.",
-        "Ask the assistant about the model. When it wants to change values, Revit shows old → new and waits for [[Write]].",
-        "Click [[AI connector]] again to switch it off."
+        "Click [[Model Check]] in the Requirements group on the Checks tab or on the ribbon. The window opens full screen; drag it to your second monitor and it remembers the place.",
+        "Pick a [[Check set]] at the top and the LPH (1–9). The model remembers both. To start from the client's LOIN workbook, use [[Import]] first (see below).",
+        "Click [[Run check]]. The cards show the share fulfilled, the elements checked, elements and types with problems, hints and elements that aren't classified.",
+        "Read the LOIN view: elements across, property sets down, like the LOIN workbook. Open a property set to see its attributes, and click a cell to fix exactly that attribute on that element. [[Heatmap]] shows filter set against property set instead.",
+        "On [[Fix]], pick a family type on the left. Type values are written once for the whole type; instance values go into the table, also several rows at once with [[Fill selected rows]]. [[Write values]] is one undo step, and the check runs again.",
+        "Select one or more elements, in the list or in Revit, and the inspector at the side shows every parameter the check read on them, wrong ones first. Change a value there and write it straight away.",
+        "Parameters the model names differently, for example SWM_Gewerk instead of PP_ALG_Gewerk, show on [[Parameters]] with the likeliest names first. Pick one and the next run uses it. The check set stays as it is.",
+        "Hand the result on with [[Colour in view]], the [[Excel report]] or [[BCF]]."
       ],
       settings: [
-        ["Safety", "Listens on 127.0.0.1 only, needs a token made on this computer and refuses requests from web pages. Off when Revit starts."],
-        ["Undo", "Everything one request writes is one undo step. Declining is reported back to the assistant."]
+        ["Check sets", "JSON files in `%APPDATA%\\BusyBee\\ModelCheck\\Sets`, so they work in every project. A team folder on a share adds the team's sets. Two come with BusyBee: the LOIN set built from the bundled LOIN matrix and Model basics."],
+        ["Filter sets", "Which elements a check applies to: categories and any parameter, with AND or OR (equals, is not, contains, starts with, is empty, is filled, is one of, greater and less than). Family, Type, Category and Level work too. [[Count in model]] shows how many pass."],
+        ["Checks", "Filled, empty, pattern, range, allowed values, unique, name template, data type and the same as on the type. Each has an instance or type binding, a start phase, an optional only when, and can skip new build or existing elements. The matrix sets x (required) or z (hint) per filter set with one click; Sentences shows the set as plain text."],
+        ["x and z", "x is required and counts in the score. z is a hint: it never lowers the score, but a filled hint must still have the right data type."],
+        ["Existing elements", "Elements created in the phase Bestand (more phases can be added) are only checked for what the LOIN's Bestandsmodellierung column marks."],
+        ["Import", "Reads a LOIN Excel with the usual header (Attribut / Parameter, Datentyp, ab LPH), also the 2026 layout and workbooks with several LOIN sheets, as a new set or into the current one. Hand-made checks stay. Old Quality Control rule files import too."],
+        ["Parameter mapping", "A mapping goes into the check set file and the model, so one project can still differ. Suggestions are grey until you pick one; Map n sure suggestions takes all that are the same attribute under another prefix."],
+        ["IFC export", "Lists every LOIN attribute next to the row of the IFC property set file that exports it. Shows what isn't exported, spelt differently, in the wrong set or with a data type or parameter kind that would come out wrong (a Number parameter exported as Length comes out 304.8 times too big). [[Save fixed copy…]] writes a corrected copy and leaves the original alone."],
+        ["Colour in view", "Colours every checked element by its result (fails, only hints, passes, not in a filter set) or by its score, with counts. Click a row to select those elements; Clear colours puts the view back."],
+        ["Suggested fill rules", "After a run, the Overview lists rules learned from the values already in the model, such as a value a whole filter set shares. Open them in Parameter Automation; nothing is written until you run them there."],
+        ["Export setup / Import setup", "One file with the check set, its mappings, the Parameter Automation recipes for it, the LPH and the flags, to set up a project or a colleague in one step."]
       ],
-      tips: ["No model data leaves the computer through BusyBee. What the assistant does with what it reads is up to the assistant you connect."],
+      tips: [
+        "Write values in Parameter Automation and an open Model Check checks again by itself, for example 39 % → 52 %.",
+        "The PP_ prefix is optional: a set that asks for PP_ALG_Element also finds ALG_Element, and the other way round.",
+        "Renaming a parameter in one check offers to rename it in every check and filter condition of the set.",
+        "Nothing checked shows – instead of a misleading 100 %, and the status bar says which filter parameter no element has."
+      ],
       issues: [],
-      shots: []
+      shots: [
+        { src: "model-check.webp", alt: "Model Check Overview after a run: 93 % fulfilled, the LOIN view with property sets down and filter sets across, colours by result on the right" },
+        { src: "model-check-fix.webp", alt: "The Fix screen: failing elements by family type, type values on top, instance values in a table below" },
+        { src: "model-check-heatmap.webp", alt: "The heatmap: filter sets against property sets, each cell the share of filled values" }
+      ]
+    },
+
+    "room-list": {
+      name: "Room List",
+      tagline: "The MEP room list in Revit: room types, persons, air flows, heating and cooling loads, AHU units and the liNear export.",
+      summary: "Lists the placed MEP spaces with room type, persons, supply and extract air, heating and cooling load, AHU unit and status. Room types come from the space key schedule, by hand or suggested from the space names. Calculate fills in persons, air flows to DIN EN 16798-1, heating, cooling and smoke extract from the room type's values, and the AHU balance sums it all up per unit. Export for liNear writes the columns liNear reads.",
+      when: [
+        "Set up the room list of a new project from the architect's spaces.",
+        "Work out air flows and loads per space and per AHU unit without a separate spreadsheet.",
+        "Hand the room list to liNear."
+      ],
+      steps: [
+        "Click [[Room List]] in the Systems & spaces group on the MEP tab or on the ribbon. The spaces show by level and number; double-click one to go there.",
+        "Give spaces a room type: select rows, pick the type and click [[Assign to selected rows]]. Or click [[Suggest from names]]: the suggestions show in their own column first, and [[Apply suggestions]] sets them.",
+        "Type an AHU unit (the next free one is filled in) or pick one the model has, and [[Assign]] it to the selected rows.",
+        "Click [[Calculate]]. Only result fields are written, in one undo step, and every value is read back. The summary lists parameters the project lacks or that didn't keep their value.",
+        "Open [[AHU balance]] for each unit's spaces, area, volume, persons, supply, extract, air balance and loads. Both tables go to Excel.",
+        "Click [[Export for liNear…]] for an .xlsx or .csv in liNear's column order. Afterwards BusyBee lists spaces without a room type, ventilated spaces without a unit and spaces never calculated."
+      ],
+      settings: [
+        ["Persons", "The space's own number when set, else area ÷ persons density, rounded up."],
+        ["Air flow", "The largest of air change × volume, DIN EN 16798-1 (persons and area, filled in from the air quality category when empty) and the minimum air flow, rounded up to 10 m³/h. A surcharge is added on top. Supply and extract use the room type's factors."],
+        ["Heating and cooling", "Area × the room type's W/m², split into what the air carries and the rest for emitters. A ceiling output typed in replaces the emitter share."],
+        ["Units", "Air flows are always m³/h and loads W, whatever units the project shows."],
+        ["Rules file", "Rounding, surcharge, temperature differences, the DIN table, room type rules, status texts and parameter names are in `%APPDATA%\\BusyBee\\room_list.json`. [[Edit rules…]] opens it and [[Reload rules]] reads it again."],
+        ["Parameters → Excel", "Every parameter of the selected space with group, data type, storage, GUID and whether it can be written."]
+      ],
+      tips: [
+        "Set-up at the bottom right says how many of the room list parameters the spaces carry, and which are missing.",
+        "[[Use Revit selection]] selects the rows of the spaces selected in Revit."
+      ],
+      issues: [],
+      shots: [{ src: "room-list.webp", alt: "The Room List after Calculate: spaces with room type, persons, supply, extract, heating and cooling, AHU unit and status" }]
+    },
+
+    "align-3d": {
+      name: "Align 3D views",
+      tagline: "Turn 3D views and their section boxes to a building that isn't square to the grid.",
+      summary: "For a building turned on the site, a straight section box cuts it at a slant and an isometric view looks at a corner. Align 3D views takes the building's angle from an element, an edge, a link or a number, turns the ticked views to the nearest building angle plus n × 45° and lays a section box around the model content, turned with the building.",
+      when: [
+        "The building is turned by, say, 23°, and every 3D view looks at it askew.",
+        "Section boxes stick out far past a turned building or cut parts of it off."
+      ],
+      steps: [
+        "Click [[Align 3D views]] in the Levels & scope boxes group on the Views tab or on the ribbon. Tick the 3D views; the active one is ticked already.",
+        "Get the building angle: [[Click element]] (a wall, pipe, duct, grid, line, floor, family or CAD import), [[Click edge]], [[Click in link]], or type it in degrees. Any of the building's four sides gives the same angle.",
+        "Choose what to align: the view direction, the section box, or both, and the box margin.",
+        "Click [[Align]]. All views change in one undo step, and open views zoom to fit."
+      ],
+      settings: [
+        ["View direction", "Turns to the nearest building angle + n × 45°, so an isometric view stays isometric. Locked views keep their direction."],
+        ["Section box", "Turned with the building and fitted around the content inside the old box, with a margin (0.30 m by default). Views without a section box get one. If the old box cut the building at a slant, the new one reaches past it and BusyBee says by how much."]
+      ],
+      tips: ["Esc while picking stops cleanly and changes nothing."],
+      issues: [],
+      shots: [{ src: "align-3d.webp", alt: "Align 3D views: three 3D views ticked, building angle 23°, view direction and section box on" }]
+    },
+
+    "wrong-level": {
+      name: "Wrong level",
+      tagline: "Find elements hung from another level than the one they sit on, and give them the right one.",
+      summary: "Lists elements whose level isn't the one they're on, such as a duct on level 0 with a 9 m offset that really runs under level 2. Schedules, filters by level and Spatial-style level values all go wrong for them. Give them the right level and they stay exactly where they are: only the level and the offset change.",
+      when: [
+        "Schedules per level list ducts and pipes from the floor above.",
+        "A model copied in from elsewhere has everything on level 0 with large offsets.",
+        "Before writing storey values into parameters."
+      ],
+      steps: [
+        "Click [[Wrong level]] in the Inspect group on the Checks tab or on the ribbon.",
+        "Choose the active view, the whole model or the selection, and a tolerance. Click [[Check]].",
+        "Each row shows the level now, how far above it the element is, and the level it sits on. Double-click or [[Show]] to look at one; [[Select in Revit]] selects the ticked ones.",
+        "Click [[Give them the right level]] for the ticked rows. One undo step."
+      ],
+      settings: [
+        ["Tolerance", "How far an element may start below its level and still count as on it, for a sloped pipe or a step. 100 mm by default."],
+        ["Where an element sits", "Floors, beams, foundations and roofs count from their top, everything else from its bottom."],
+        ["Left alone", "Hosted, pinned and grouped elements are listed with a note but not changed."]
+      ],
+      tips: [],
+      issues: [],
+      shots: [{ src: "wrong-level.webp", alt: "Wrong level: ducts and fan coil units on level 0 and 1 that sit on level 2, two rows that can't be changed here" }]
+    },
+
+    "point-clouds": {
+      name: "Point clouds",
+      tagline: "All point clouds of the model in one list: show, hide, pin, colour, and a 3D view of an area.",
+      summary: "Lists the model's point clouds with whether the active view shows them, whether they're pinned and how they're coloured. Hide or show them in the view, pin or unpin them, colour them by elevation, intensity or normals, and pick an area in a plan to get a 3D view boxed around it, as high as the plan's view range.",
+      when: [
+        "A scan of the existing building is linked and you need it in some views but not others.",
+        "Look at one plant room of the scan in 3D without the rest."
+      ],
+      steps: [
+        "Click [[Point clouds]] in the Levels & scope boxes group on the Views tab or on the ribbon.",
+        "Tick point clouds, then [[Hide in view]] or [[Show in view]], [[Pin]] or [[Unpin]].",
+        "Pick a colour mode, for example [[By elevation]], and click [[Colour]].",
+        "In a plan, click [[Pick area in plan]] and drag a rectangle. A 3D view named \"PC - <your name>\" opens with a section box around it."
+      ],
+      settings: [
+        ["Pick area in plan", "As high as the plan's view range. The same view is reused each time, so each user has one."]
+      ],
+      tips: [],
+      issues: [],
+      shots: [{ src: "point-clouds.webp", alt: "Point clouds: three scans, two shown and pinned and coloured by elevation, one hidden in the view" }]
     },
 
     "select-by-id": {
@@ -1353,6 +1547,9 @@ BB.text.en = {
         ["Help", "Opens this website."]
       ],
       tips: [
+        "The active project with Open and Save sits in the panel's header, next to the title.",
+        "The sun or moon button in the header picks one of four colour schemes: BusyBee dark or light, or Revit dark or light. Open windows repaint at once.",
+        "The ⓘ button at the bottom opens About BusyBee and this guide. [[Show old tools]] there brings back the old tools.",
         "Give any tool a keyboard shortcut: in Revit, open View > User Interface > Keyboard Shortcuts and search for BusyBee.",
         "Each tool also has its own Save Config and Load Config.",
         "Settings work across Revit languages: save in English Revit, open in German Revit.",
@@ -1381,7 +1578,7 @@ BB.text.en = {
       title: "Exported reports stay in English",
       body: "CSV and HTML reports, Revit's own error texts, the names of the three default Quality Control rules and a few fixed list entries such as All Categories, Main Model and All Linked Models stay English, because the tools also store and compare them.",
       fix: "None needed. Everything else in BusyBee follows the language you pick." },
-    { id: "type-param-writes", tools: ["parameter-automation", "spatial-parameters"], roadmap: "type-writes",
+    { id: "type-param-writes", tools: ["parameter-automation-classic", "spatial-parameters"], roadmap: "type-writes",
       title: "Type parameters get the value of the last instance",
       body: "If the target is a type parameter, every instance of that type writes to the same value, so the last one wins. For example, if two doors of one type sit in different rooms, the type gets one of the two room numbers.",
       fix: "Write per-element values to instance parameters. Use type parameters only for values that are the same for every instance of the type." },

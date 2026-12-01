@@ -19,7 +19,7 @@ BB.text.de = {
       beta: "Funktioniert, aber prüf die Ergebnisse und melde, was dir auffällt.",
       experimental: "Probier es erst an einer Modellkopie aus."
     },
-    groups: { basics: "Grundlagen", automation: "Parameter- und Modell-Automatisierung", audit: "Prüfung und Qualitätskontrolle", utility: "Hilfsmittel" },
+    groups: { basics: "Grundlagen", automation: "Parameter- und Modell-Automatisierung", audit: "Prüfung und Qualitätskontrolle", utility: "Hilfsmittel", legacy: "Alte Werkzeuge (standardmäßig ausgeblendet)" },
     revit: "Revit",
     teamRelease: "Version",
     released: "Veröffentlicht",
@@ -123,19 +123,19 @@ BB.text.de = {
     lead: "Wähl, was du vorhast. Die passenden Werkzeuge stehen in der Reihenfolge, in der du sie nutzen würdest.",
     tasks: [
       { id: "coordination", h: "Vor einer Koordinationsbesprechung", p: "Sauberes Modell, aktuelle Kollisionen, Themen zum Weitergeben.",
-        tools: ["model-health", "clash-detection", "bcf-viewer", "quality-control"] },
+        tools: ["model-health", "clash-detection", "bcf-viewer", "model-check"] },
       { id: "handover", h: "Ein Modell übergeben", p: "Jedes Element trägt die Daten, die der Auftraggeber verlangt.",
-        tools: ["delivery-check", "spatial-parameters", "parameter-automation", "loin-check", "schedules-excel"] },
+        tools: ["model-check", "parameter-automation", "schedules-excel", "delivery-check"] },
       { id: "parameters", h: "Parameter ausfüllen", p: "Werte aus Regeln, Räumen, Ebenen oder einer Tabelle statt von Hand.",
-        tools: ["parameter-automation", "spatial-parameters", "schedules-excel", "parameter-manager"] },
+        tools: ["parameter-automation", "room-list", "schedules-excel", "parameter-manager"] },
       { id: "missing", h: "In meiner Ansicht fehlt etwas", p: "Ein Element, das zu sehen sein sollte, fehlt oder sieht falsch aus.",
-        tools: ["why-hidden", "reset-overrides", "select-by-id", "who-did-that"] },
+        tools: ["why-hidden", "reset-overrides", "point-clouds", "select-by-id", "who-did-that"] },
       { id: "connect", h: "Rohre und Kanäle sind nicht verbunden", p: "Kleine Lücken, offene Enden und Leitungen, die um etwas herum müssen.",
         tools: ["open-ends", "connect-elements", "connect-all", "detour"] },
       { id: "messy", h: "Das Modell ist langsam oder unaufgeräumt", p: "Warnungen, unbenutzte Familien, doppelte Materialien, verwaiste Parameter.",
-        tools: ["model-health", "parameter-manager", "material-manager", "view-templates", "scope-boxes"] },
+        tools: ["model-health", "wrong-level", "parameter-manager", "material-manager", "view-templates", "scope-boxes"] },
       { id: "drawings", h: "Ansichten, Pläne und Exporte", p: "Ansichten gesammelt anlegen und benennen, dann verschicken.",
-        tools: ["views-sheets", "quick-sections", "copy-crop", "view-templates", "batch-export"] },
+        tools: ["views-sheets", "quick-sections", "align-3d", "copy-crop", "view-templates", "batch-export"] },
       { id: "glance", h: "Das Modell auf einen Blick lesen", p: "Farben und Umrisse, die zeigen, was was ist.",
         tools: ["color-by-parameter", "room-outlines", "coloured-tabs", "inspect-categories"] }
     ],
@@ -146,14 +146,14 @@ BB.text.de = {
         steps: [
           { tool: "model-health", p: "Behebe zuerst die schlimmsten Warnungen, damit die Kollisionen aus echter Geometrie kommen." },
           { tool: "clash-detection", p: "Starte deinen gespeicherten Kollisionstest. Kollisionen sind als neu, aktiv oder seit letzter Woche gelöst markiert." },
-          { tool: "clash-detection", p: "Exportier die offenen Kollisionen als BCF für die anderen Gewerke und setz Durchbrüche für die freigegebenen." },
-          { tool: "quality-control", p: "Prüf Kennzeichen und wichtige Parameter, bevor das Modell rausgeht." }
+          { tool: "clash-detection", p: "Setz Status mit den Tasten 1 bis 4, exportier die offenen Kollisionen als BCF für die anderen Gewerke und setz Durchbrüche, wo sie hingehören." },
+          { tool: "model-check", p: "Prüf Namen und wichtige Parameter, bevor das Modell rausgeht." }
         ] },
       { id: "handover", h: "Übergabe an den Auftraggeber", p: "Bevor ein Modell am Ende einer Phase das Büro verlässt.",
         steps: [
-          { tool: "spatial-parameters", p: "Schreib Raum, Rasterposition und Ebene in jedes Element." },
-          { tool: "parameter-automation", p: "Füll die übrigen Parameter mit deinen Regeln, erst mit Vorschau." },
-          { tool: "loin-check", p: "Prüf den Informationsbedarf gegen die Matrix des Auftraggebers." },
+          { tool: "model-check", p: "Prüf den Informationsbedarf gegen die LOIN des Auftraggebers und sieh, was fehlt." },
+          { tool: "parameter-automation", p: "Füll Raum, Ebene und den Rest mit deinen Regeln, mit Vorschau und der Bewertung nach dem Schreiben." },
+          { tool: "model-check", p: "Beheb den Rest Typ für Typ und prüf die IFC-Property-Set-Datei." },
           { tool: "schedules-excel", p: "Gib die Bauteillisten in Excel weiter, oder lass andere dort Lücken füllen und lies sie zurück." },
           { tool: "delivery-check", p: "Eine letzte Prüfung: Jede Ampel sollte grün sein, bevor du es verschickst." }
         ] }
@@ -167,7 +167,7 @@ BB.text.de = {
     ctaTools: "Werkzeuge ansehen",
     current: "Aktuelle Version",
     toolsTitle: "Was BusyBee kann",
-    toolsLead: "Alle Werkzeuge und Hilfsmittel, in drei Gruppen. Du öffnest sie aus dem BusyBee-Bereich oder der Multifunktionsleiste.",
+    toolsLead: "Alle Werkzeuge und Hilfsmittel, nach Aufgabe. Du öffnest sie aus dem BusyBee-Bereich oder der Multifunktionsleiste.",
     whatsNew: "Neu in dieser Version",
     allChanges: "Alle Änderungen",
     next: "Als Nächstes",
@@ -241,7 +241,7 @@ BB.text.de = {
     filesHead: ["Ordner", "Was drin ist"],
     files: [
       ["%APPDATA%\\Autodesk\\ApplicationPlugins\\BusyBee.bundle", "Das Add-in selbst, für beide Revit-Versionen. Installieren ersetzt es, Deinstallieren entfernt es."],
-      ["%APPDATA%\\BusyBee", "Deine Einstellungen: Sprache, Anordnung des Bereichs, Kollisionsfreigaben, LOIN-Zuordnungen und der Verlauf von ID auswählen."],
+      ["%APPDATA%\\BusyBee", "Deine Einstellungen: Sprache, Anordnung des Bereichs, Kollisionsstatus, Prüfsets der Modellprüfung (in `ModelCheck`), Rezepte, die Regeln der Raumliste und der Verlauf von ID auswählen."],
       ["%LOCALAPPDATA%\\BusyBee\\logs", "Fehlerprotokolle, eine Datei pro Tag, 14 Tage lang aufbewahrt. Schick die heutige Datei mit, wenn du einen Fehler meldest."]
     ]
   },
@@ -251,13 +251,13 @@ BB.text.de = {
     lead: "Deine ersten zehn Minuten mit BusyBee. BusyBee muss in Revit 2025 oder 2026 installiert sein; falls noch nicht, fang mit der Seite Installation an.",
     steps: [
       { h: "BusyBee-Bereich öffnen",
-        p: "Öffne in Revit die Registerkarte BusyBee und klick auf [[BusyBee Manager]]. Der Bereich dockt neben dem Projektbrowser an. Du kannst ihn wie jeden Revit-Bereich verschieben. Jedes Werkzeug hat außerdem eine eigene Schaltfläche auf der Registerkarte BusyBee, du kannst es also auch ohne den Bereich öffnen." },
+        p: "Öffne in Revit die Registerkarte BusyBee und klick auf [[BusyBee Manager]]. Der Bereich dockt neben dem Projektbrowser an. Du kannst ihn wie jeden Revit-Bereich verschieben. Seine vier Reiter TGA, Parameter, Ansichten und Prüfen haben je ein paar Gruppen für eine Aufgabe, etwa Kollisionen oder Anforderungen. Jedes Werkzeug hat außerdem eine eigene Schaltfläche auf der Registerkarte BusyBee, du kannst es also auch ohne den Bereich öffnen." },
       { h: "Sprache wählen",
         p: "Mit der Flagge unten rechts im Bereich schaltest du BusyBee zwischen Deutsch und Englisch um. Das gilt sofort und bleibt gespeichert. Deine Revit-Sprache spielt keine Rolle: BusyBee funktioniert mit beiden." },
       { h: "Eine Ansicht mit den richtigen Elementen öffnen",
         p: "Die meisten Werkzeuge arbeiten mit den Elementen der aktiven Ansicht. Öffne vorher eine 3D-Ansicht, einen Grundriss oder Schnitt, der diese Elemente zeigt. Schreibwerkzeuge ändern nichts, wenn die Ansicht keine Modellelemente zeigt." },
       { h: "Werkzeug öffnen und einrichten",
-        p: "Klick auf den Namen eines Werkzeugs, um sein Fenster zu öffnen. Der Pfeil rechts zeigt vorher eine kurze Beschreibung. Um ein Werkzeug schnell zu finden, tipp einen Teil seines Namens ins Suchfeld oben im Bereich, auf Deutsch oder Englisch. Die Fenster bleiben offen, während du in Revit weiterarbeitest." },
+        p: "Wähl einen Reiter, klapp eine Gruppe auf und klick auf den Namen eines Werkzeugs, um sein Fenster zu öffnen. Der Pfeil rechts zeigt vorher eine kurze Beschreibung. Um ein Werkzeug schnell zu finden, tipp einen Teil seines Namens ins Suchfeld oben im Bereich, auf Deutsch oder Englisch. Die Fenster bleiben offen, während du in Revit weiterarbeitest." },
       { h: "Auf Starten klicken",
         p: "Jedes Werkzeug hat unten rechts eine gelbe Schaltfläche [[Starten]]. Lange Läufe zeigen ein Fortschrittsfenster mit [[Abbrechen]]. Jede Änderung ist ein einziger Rückgängig-Schritt in Revit, Strg+Z nimmt also einen ganzen Lauf zurück." },
       { h: "Einrichtung fürs Projekt speichern",
@@ -267,7 +267,9 @@ BB.text.de = {
     notes: [
       "Mit dem Stern neben einem Werkzeug landet es oben im Bereich unter Favoriten. Darunter stehen deine drei zuletzt verwendeten Werkzeuge.",
       "Jedes Werkzeug kann ein Tastenkürzel bekommen: In Revit unter Ansicht > Benutzeroberfläche > Tastaturbefehle nach BusyBee suchen.",
-      "Revit fragt einmal, ob BusyBee geladen werden soll, weil das Add-in nicht signiert ist. Wähl [[Immer laden]].",
+      "Die Sonne oder der Mond oben im Bereich wählt ein helles, dunkles oder zu Revit passendes Design.",
+      "Manche große Fenster, etwa Kollisionsprüfung und BCF Viewer, docken mit der Schaltfläche ⇥ in Revit an.",
+      "Revit fragt einmal, ob BusyBee geladen werden soll, das Add-in nicht signiert ist. Wähl [[Immer laden]].",
       "Während ein Werkzeug läuft, ist Revit selbst beschäftigt. Das Fortschrittsfenster reagiert trotzdem, Abbrechen greift nach dem aktuellen Element.",
       "Probleme? Schick Sascha eine kurze Notiz und die heutige Protokolldatei aus `%LOCALAPPDATA%\\BusyBee\\logs`."
     ]
@@ -276,6 +278,42 @@ BB.text.de = {
   tools: {
     "parameter-automation": {
       name: "Parameter-Automatisierung",
+      tagline: "Parameter nach Regeln füllen, die sich wie Sätze lesen, mit Vorschau und der Bewertung der Modellprüfung, bevor etwas geschrieben wird.",
+      summary: "Ein Vollbild-Werkzeug zum Füllen von Parametern. Ein Rezept ist eine Liste von Regeln, die von oben nach unten laufen. Jede Regel liest sich als Satz, zum Beispiel \"Fülle ALG_Element in den Filtersets HKLS_Rohr* mit HKLS_Rohrleitung, nur wo leer oder ungültig\", und entsteht in vier Schritten: welcher Parameter, welche Elemente, woher der Wert kommt und was überschrieben werden darf. Werte kommen aus einem festen Wert, einer Tabelle, einem anderen Parameter, einer Formel, dem Raum, der Ebene, dem Raster, verbundenen Elementen, einem Zähler oder dem, was Revit misst. Die Vorschau listet jeden Wert mit jetzt → neu, und die Bewertungskarte zeigt die Bewertung der Modellprüfung jetzt und nach dem Schreiben. Sie ersetzt die klassische Parameter-Automatisierung und die Raumparameter.",
+      when: [
+        "Alles füllen, was die Modellprüfung als fehlend findet, soweit das Modell es weiß.",
+        "Raum, Geschoss oder Rasterposition in jedes Element schreiben (was früher die Raumparameter gemacht haben).",
+        "Formteile das System und die Größe der Rohre und Kanäle um sie herum übernehmen lassen.",
+        "IFC-Basismengen schreiben (Länge, Breite, Höhe, Durchmesser, Gewicht), die die LOIN verlangt."
+      ],
+      steps: [
+        "[[Parameter-Automatisierung]] in der Gruppe Parameter befüllen auf dem Reiter Parameter oder im Menüband klicken. Ein [[Rezept]], das [[Prüfset]], für das es füllt, und die LPH wählen.",
+        "[[Modell]], [[Ansicht]] oder [[Auswahl]] wählen und [[Neu lesen]] klicken. Die Bewertungskarte zeigt die Bewertung der Modellprüfung jetzt und nach dem Schreiben.",
+        "Eine Regel anklicken, um sie zu bearbeiten, oder [[Regel hinzufügen]]. Schritt 1 ist der Parameter (Exemplar oder Typ), Schritt 2 die Elemente (Filtersets, Kategorien, Bedingungen; der Editor zählt sie), Schritt 3 die Herkunft des Werts, Schritt 4, was überschrieben werden darf.",
+        "[[Vorschau]] öffnen: jeder Wert mit jetzt → neu, seinem Status (wird geschrieben, schon richtig, kein Wert gefunden, nicht erlaubt, Konflikt am Typ, schreibgeschützt) und warum. Zeilen abhaken, filtern, suchen, in Revit zeigen oder die Vorschau nach Excel geben.",
+        "[[n Werte schreiben]] klicken. Das ist ein Rückgängig-Schritt in Revit, und der Verlauf listet, was geschrieben wurde. Eine offene Modellprüfung prüft von selbst neu.",
+        "[[Vorschläge]] listet Regeln, die aus dem Modell gelernt sind: Wo die meisten gefüllten Elemente eines Filtersets übereinstimmen, schlägt BusyBee eine Regel für die leeren vor. Angewendet wird erst, wenn du sie hinzufügst."
+      ],
+      settings: [
+        ["Wertquellen", "Fester Wert; Tabelle (Wert eines anderen Parameters → Wert, mit Platzhaltern und Zeilen aus dem Modell); anderer Parameter oder ein Teil davon; Formel mit Platzhaltern wie `{Family}`, `{Level}`, `{RoomNumber}` oder `{Grid}`; Raum oder MEP-Raum, auch aus Verknüpfungen; Ebene, mit Bereichen wie \"von U02 bis U01 schreibe U02\"; Rasterposition; verbundene Elemente; Zähler; gemessen."],
+        ["Gemessen", "Länge, Breite, Höhe und Durchmesser in mm oder Gewicht in kg, wie Revit sie am Element misst. Rohre, Kanäle, Trassen und Träger entlang ihrer Achse, Familien aus ihrer Grundfläche; der Rohrdurchmesser ist der äußere; das Gewicht ist Volumen × Dichte je Material. [[+ IFC-Basismengen]] ergänzt eine Gruppe aus fünf Regeln für die Parameter, die die LOIN exportiert."],
+        ["Was überschrieben werden darf", "Leere und ungültige Werte (vorgegeben: leere und solche, die das Prüfset nicht erlaubt), nur leere Werte oder jeden Wert."],
+        ["Regelgruppen", "Regeln können in benannten Gruppen liegen, die auf- und zuklappen; das Kästchen einer Gruppe schaltet alle ihre Regeln an oder aus. Regeln lassen sich zwischen Gruppen ziehen."],
+        ["Neue Werte in der Ansicht", "Färbt die Elemente der gewählten Regel nach dem Wert, den sie schreiben würde, bevor etwas geschrieben wird. Elemente, die ihren Wert behalten, sind grau, solche, die nicht gefüllt werden können, rot."],
+        ["Rezepte", "Ein Standardrezept für die LOIN kommt mit BusyBee. Eigene anlegen, duplizieren, in einem Teamordner ablegen, exportieren oder die Einstellungen der klassischen Parameter-Automatisierung, der Raumparameter und der Ebenenzuordnung importieren."],
+        ["Aus der Modellprüfung", "[[Automatisch füllen…]] unter Beheben in der Modellprüfung öffnet die Parameter-Automatisierung mit einer Regel für Parameter und Filterset der markierten Zeilen."]
+      ],
+      tips: [
+        "Ein Zahl-Parameter, den Gemessen füllt, bekommt \"1234 mm\", damit Revit Millimeter liest, egal welche Projekteinheiten gelten.",
+        "Bringen neue Werte Elemente in Filtersets, kommen neue Prüfungen dazu, und die Bewertung kann nach dem Schreiben sinken. Die Zeile unter der Bewertung sagt, wann das passiert.",
+        "Das klassische Werkzeug gibt es noch: [[Alte Werkzeuge anzeigen]] unter Über BusyBee einschalten."
+      ],
+      issues: [],
+      shots: [{ src: "param-automation.webp", alt: "Parameter-Automatisierung: links ein Rezept mit Regeln, in der Mitte der Regeleditor, rechts die Bewertung der Modellprüfung jetzt und nach dem Schreiben" }]
+    },
+
+    "parameter-automation-classic": {
+      name: "Parameter-Automatisierung (klassisch)",
       tagline: "Parameter mit WENN- und SONST-WENN-Regeln oder Formeln füllen und jede Änderung vor dem Schreiben prüfen.",
       summary: "Liest einen Quellparameter, prüft ihn gegen eine oder mehrere Bedingungen und schreibt einen Wert in einen Zielparameter. Der Wert kann fester Text sein oder eine Formel wie `{Ebene}-{Kennzeichen}`. Die Regeln sind in Kategoriegruppen organisiert, eine Einrichtung kann also Luftkanäle, Rohre und Formteile gleichzeitig abdecken. Bevor etwas geschrieben wird, zeigt eine Vorschau jede Änderung.",
       when: [
@@ -303,6 +341,7 @@ BB.text.de = {
         ["Konfiguration speichern / laden", "Speichert die Regeln als Datei, damit du sie in einem anderen Projekt wiederverwenden kannst."]
       ],
       tips: [
+        "Das alte Werkzeug, seit 1.98.2 standardmäßig ausgeblendet: [[Alte Werkzeuge anzeigen]] unter Über BusyBee einschalten. Neue Einrichtungen gehören in die neue Parameter-Automatisierung, die die Einstellungen dieses Werkzeugs importieren kann.",
         "Mit dem Kopiersymbol duplizierst du eine Kategoriegruppe als Ausgangspunkt für ähnliche Regeln.",
         "Geschrieben wird mit den Regeln, wie sie beim Klick auf Starten waren. Änderst du sie, während die Vorschau offen ist, ändert das nichts am Ergebnis.",
         "Fährst du mit der Maus über ein Wertefeld, erscheint eine kurze Hilfe zu Formeln.",
@@ -343,6 +382,7 @@ BB.text.de = {
         ["Konfig. speichern / laden", "Eine Datei enthält alle drei Reiter, die angehakten Kategorien und den offenen Reiter. Ältere Dateien von Raum- & Achsenparametern oder vom früheren Fenster Ebenen-Zuordnung lassen sich weiter laden."]
       ],
       tips: [
+        "Ein altes Werkzeug, seit 1.98.2 standardmäßig ausgeblendet: [[Alte Werkzeuge anzeigen]] unter Über BusyBee einschalten. Raum, Ebene und Rasterposition schreibt jetzt die Parameter-Automatisierung, die diese Einstellungen importieren kann.",
         "Rohr- und Kanaldämmung bekommt denselben Wert wie ihr Rohr oder Kanal, wenn sie einen Parameter dieses Namens hat.",
         "Liegt der Mittelpunkt nicht in einem Raum, versucht BusyBee auch die Enden, die Anschlüsse und kleine Versätze.",
         "Räume werden in der Phase des Elements gesucht.",
@@ -400,7 +440,7 @@ BB.text.de = {
     "clash-detection": {
       name: "Kollisionsprüfung",
       tagline: "Harte Kollisionen und Abstandsprobleme finden, zwischen Läufen verfolgen, als BCF exportieren und Durchbrüche setzen.",
-      summary: "Prüft eine Gruppe von Kategorien gegen eine andere: im Hauptmodell, gegen ein verknüpftes Modell, gegen alle Verknüpfungen auf einmal oder eine Verknüpfung gegen eine andere. Typische Fehlmeldungen werden ignoriert: verbundene Kanal- und Rohrstrecken, Dämmung, gehostete Bauteile, verschachtelte Familien und verbundene Geometrie. Du kannst die Einrichtung als Test speichern, siehst, welche Kollisionen seit dem letzten Lauf neu oder gelöst sind, gibst Kollisionen frei, exportierst sie als BCF oder CSV und setzt Durchbrüche, wo Kanäle und Rohre Wände und Decken kreuzen.",
+      summary: "Prüft eine Gruppe von Kategorien gegen eine andere: im Hauptmodell, gegen ein verknüpftes Modell, gegen alle Verknüpfungen auf einmal oder eine Verknüpfung gegen eine andere. Typische Fehlmeldungen werden ignoriert: verbundene Kanal- und Rohrstrecken, Dämmung, gehostete Bauteile, verschachtelte Familien und verbundene Geometrie. Du kannst die Einrichtung als Test speichern, siehst, welche Kollisionen seit dem letzten Lauf neu oder gelöst sind, gibst jeder Kollision einen Status (Offen, In Bearbeitung, Behoben, Geschlossen), exportierst sie als BCF oder CSV und setzt Durchbrüche, wo Kanäle und Rohre Wände und Decken kreuzen. Verknüpfte oder importierte 3D-DWGs lassen sich auch prüfen, und das Fenster dockt wie ein Bereich in Revit an.",
       when: [
         "Kanäle und Rohre vor einer Koordinationsbesprechung gegen Decken und Wände prüfen.",
         "Das Lüftungsmodell gegen das Tragwerksmodell prüfen, ohne eines der beiden zu öffnen.",
@@ -411,12 +451,12 @@ BB.text.de = {
       steps: [
         "Willst du eine gespeicherte Einrichtung nutzen, wähl sie oben links unter [[Test]]. Sonst richtest du die Prüfung so ein:",
         "Wähl unter [[1. Primärkategorien in]], woher die Primärelemente kommen, [[Hauptmodell]] oder eine Verknüpfung, und hak ihre Kategorien an, zum Beispiel Luftkanäle und Luftkanalformteile.",
-        "Wähl unter [[2. Kollision mit]] das Modell, gegen das geprüft wird: [[Hauptmodell]], eine Verknüpfung oder [[All Linked Models]]. Hak dann die Kategorien an, zum Beispiel Geschossdecken und Wände.",
+        "Wähl unter [[2. Kollision mit]] das Modell, gegen das geprüft wird: [[Hauptmodell]], eine Verknüpfung oder [[All Linked Models]]. Hak dann die Kategorien an, zum Beispiel Geschossdecken und Wände. Verknüpfte oder importierte 3D-DWGs stehen als eigene Modelle da, \"DWG: Name\".",
         "Wähl unter [[3. Kollisionsmodus & Toleranz]] [[Harte Kollision]] oder [[Abstand (Weich)]] und trag den Abstand in mm ein.",
         "Klick auf [[Starten]]. Die Statuszeile zeigt, wie viele Kollisionen seit dem letzten Lauf mit denselben Einstellungen neu, weiterhin da und gelöst sind, und wie lange der Lauf gedauert hat.",
         "Klick auf ein Ergebnis, um beide Elemente zu sehen. Mit [[3D-Zoom]], [[Elemente isolieren]], [[3D-Schnittbereich]] oder [[Elemente einfärben]] schaust du es dir an. Neue Kollisionen haben ein blaues NEU, und [[Nur neue]] zeigt nur diese.",
         "Mit [[In Ansicht zeigen]] bekommt jede gelistete Kollision ein rotes Dreieck in der Ansicht. Ein Klick auf ein Dreieck springt zu dieser Kollision in der Liste. Die Dreiecke folgen dir in andere Grundrisse, Schnitte und 3D-Ansichten, bis du auf [[Markierungen aus]] klickst.",
-        "Drück die Leertaste oder [[Freigeben]] für Kollisionen, die in Ordnung sind. Ergänz bei Bedarf eine Notiz. [[Freigegebene ausblenden]] nimmt sie aus der Liste.",
+        "Gib Kollisionen mit der Status-Schaltfläche einen Status oder drück in der Liste 1 bis 4: Offen, In Bearbeitung, Behoben, Geschlossen. Die Leertaste schließt eine Kollision oder öffnet sie wieder. Ergänz bei Bedarf eine Notiz. [[Erledigte ausblenden]] nimmt behobene und geschlossene Kollisionen aus der Liste.",
         "Teil das Ergebnis mit [[BCF-Export]] oder [[CSV-Export]], oder sichere es mit [[Kollisionen speichern]]. Um die Einrichtung fürs nächste Mal zu behalten, gib unter [[Test]] einen Namen ein und klick auf Speichern.",
         "Für Durchbrüche filterst du die Liste auf die gewünschten Kollisionen und klickst auf [[Durchbrüche setzen]]."
       ],
@@ -426,18 +466,22 @@ BB.text.de = {
         ["All Linked Models", "In der Liste der Zielmodelle. Prüft die Primärelemente in einem Lauf gegen alle geladenen Verknüpfungen. Die Listen enthalten auch Kategorien, die nur eine Verknüpfung hat."],
         ["Test", "Benannte Einstellungen aus Kategorien, Modellen, Modus, Toleranz und Prüfbereich, gespeichert neben dem Modell in `<Modell>.BusyBeeClashTests.json`. So sieht das ganze Team dieselben Tests. Sie funktionieren in deutschem und englischem Revit."],
         ["NEU, weiterhin, gelöst", "Jeder Lauf wird mit dem vorigen Lauf mit denselben Einstellungen in derselben Ansicht verglichen. Der Link N gelöst listet die Kollisionen, die weg sind. Abgebrochene Läufe und Läufe nur auf ausgewählten Elementen werden nicht verglichen."],
-        ["BCF-Export", "Schreibt die angezeigten Kollisionen als BCF-2.1-Datei, ein Thema pro Kollision mit Kameraansicht und beiden Elementen. Suche, Kategoriefilter, Freigegebene ausblenden und Nur neue bestimmen, was hineinkommt. Freigegebene Kollisionen sind geschlossen, und ein erneuter Export aktualisiert dieselben Themen, statt Kopien anzulegen. Im [[BCF-Viewer]] kannst du die Datei prüfen."],
+        ["BCF-Export", "Schreibt die angezeigten Kollisionen als BCF-2.1-Datei, ein Thema pro Kollision mit Kameraansicht und beiden Elementen. Suche, Kategoriefilter, Erledigte ausblenden und Nur neue bestimmen, was hineinkommt. Der Status jeder Kollision wird ihr BCF-Status, und ein erneuter Export aktualisiert dieselben Themen, statt Kopien anzulegen. Im [[BCF-Viewer]] kannst du die Datei prüfen."],
         ["Bilder im BCF-Export", "In den Einstellungen (Zahnrad), standardmäßig aus. Gibt jeder Kollision im BCF eine Nahaufnahme nur der beiden Elemente, grün und rot mit dünnen Linien, sodass BIMcollab, Solibri und der BCF-Viewer sie zeigen. Etwa eine Sekunde pro Kollision, mit Abbrechen, das die bisherigen Bilder behält. Die Hilfsansichten werden wieder entfernt, und nichts landet in der Rückgängig-Liste."],
         ["In Ansicht zeigen", "Rote Warndreiecke über allem anderen, in Grundrissen, Schnitten und 3D-Ansichten (nicht perspektivisch). Fahr über eines, um beide Elemente zu sehen, ein Klick wählt die Kollision in der Liste. Beim Verschieben, Zoomen oder Drehen verschwinden sie und kommen wieder, sobald die Ansicht stillsteht. Sie werden nur auf den Bildschirm gezeichnet, im Modell entsteht nichts. Kollisionen, die der Listenfilter ausblendet, bekommen kein Dreieck."],
-        ["Durchbrüche setzen", "Setzt für jede Kollision der Liste, bei der ein Luftkanal, Rohr, eine Kabeltrasse oder ein Leerrohr eine Wand oder Decke des geöffneten Modells kreuzt, einen rechteckigen Durchbruch. Das TGA-Element darf in einer Verknüpfung liegen. Der Durchbruch ist so groß wie das Element plus Abstand auf jeder Seite. Freigegebene Kollisionen werden übersprungen, ein vorhandener Durchbruch wird nicht doppelt gesetzt, neue Durchbrüche nennen die Kollision in ihren Kommentaren, und ein Strg+Z entfernt alle Durchbrüche eines Klicks."],
+        ["Durchbrüche setzen", "Setzt für jede Kollision der Liste, bei der ein Luftkanal, Rohr, eine Kabeltrasse oder ein Leerrohr eine Wand oder Decke des geöffneten Modells kreuzt, einen rechteckigen Durchbruch. Das TGA-Element darf in einer Verknüpfung liegen. Der Durchbruch ist so groß wie das Element plus Abstand auf jeder Seite. Behobene und geschlossene Kollisionen werden übersprungen, ein vorhandener Durchbruch wird nicht doppelt gesetzt, neue Durchbrüche nennen die Kollision in ihren Kommentaren, und ein Strg+Z entfernt alle Durchbrüche eines Klicks."],
         ["Durchbruch-Abstand (mm)", "In den Einstellungen (Zahnrad). Der Abstand zwischen Element und Rand des Durchbruchs, standardmäßig 50 mm."],
-        ["Gruppierung", "Flach, nach Primärelement, nach Kategorien, nach Ebene oder nach System."],
+        ["Gruppierung", "Flach, nach Primärelement, nach Kategorien, nach Ebene, nach System oder Gemeinsam beheben."],
+        ["Gemeinsam beheben", "Fasst Kollisionen zusammen, die man am besten in einem Zug behebt: ein Rohr und seine Dämmung am selben Element, verbundene Teile (Rohr, Formteil, Rohr) am selben Element und Kollisionen, die weniger als 50 cm auseinanderliegen. Die größten Gruppen stehen oben, die Kopfzeile nennt Kategorien und Ebene."],
+        ["Status", "Offen, In Bearbeitung, Behoben und Geschlossen, wie in BCF. Die Plaketten sind je Status eingefärbt, und eine Gruppe zeigt den offensten Status ihrer Kollisionen. Freigaben aus älteren Versionen gelten als Geschlossen."],
+        ["3D-DWGs", "Geschlossene DWG-Körper werden als Volumen geprüft, offene Netze über ihre Flächen. Jede Kollision nennt die getroffenen DWG-Layer, und Zoomen geht zum Kollisionspunkt. 2D-DWGs und DWGs, die nur in eine Ansicht importiert sind, werden nicht angeboten."],
+        ["In Revit andocken", "Die Schaltfläche ⇥ in der Titelleiste macht das Fenster zu einem Revit-Bereich: an einen Rand oder als Reiter neben die Eigenschaften. ⇤ macht wieder ein Fenster daraus. Die Einstellungsspalte lässt sich breiter ziehen."],
         ["Nur sichtbare Objekte prüfen", "In den Einstellungen. Beschränkt beide Seiten auf das, was die aktive Ansicht zeigt."],
         ["Nur ausgewählte Elemente", "In den Einstellungen. Prüft nur die Revit-Auswahl."]
       ],
       tips: [
         "Die Primärelemente kommen immer aus der aktiven Ansicht. Ein Lauf in einer 3D-Ansicht und einer im Grundriss prüfen also unterschiedliche Elemente, und jede Ansicht hat ihren eigenen Verlauf für neu und gelöst.",
-        "Freigaben, Tests und Verlauf liegen neben dem Modell, bei Cloud-Modellen in deinem AppData-Ordner. Bei einem späteren Lauf sind sie noch da.",
+        "Status, Tests und Verlauf liegen neben dem Modell, bei Cloud-Modellen in deinem AppData-Ordner. Bei einem späteren Lauf sind sie noch da.",
         "Große Modelle laufen deutlich schneller als früher: Die Geometrie jedes Elements wird nur einmal pro Lauf gelesen.",
         "Jede Rücksetz-Schaltfläche macht ihre eigene Aktion rückgängig: Isolierung aufheben, Schnittbereich zurücksetzen, Farben zurücksetzen. Beim Schließen des Fensters wird die Isolierung ebenfalls aufgehoben."
       ],
@@ -524,6 +568,7 @@ BB.text.de = {
         ["Excel…", "Speichert die letzte Prüfung als .xlsx: ein Blatt Übersicht mit einer Zeile pro Regel (Mängel, Elemente und Summe) und ein Blatt Befunde mit einer Zeile pro Befund (Kategorie, Element-ID, Element, Regel, Parameter, Wert, Problem), mit Filtern und fixierter Kopfzeile. Keine Excel-Lizenz nötig."]
       ],
       tips: [
+        "Ein altes Werkzeug, seit 1.98.2 standardmäßig ausgeblendet: [[Alte Werkzeuge anzeigen]] unter Über BusyBee einschalten. Die Modellprüfung ersetzt es und kann seine Regeldateien importieren.",
         "Wähl gezielt Kategorien. Mit „Alle Kategorien“ werden Elemente ohne den Parameter, etwa Modelllinien, als fehlend gemeldet.",
         "Eindeutiger Wert, Zahl im Bereich und Nur erlaubte Werte überspringen leere Werte. Für die nimmst du zusätzlich eine Regel „Wert erforderlich“.",
         "Zurücksetzen stellt die vorherigen Farben wieder her, auch deine eigenen."
@@ -554,6 +599,7 @@ BB.text.de = {
         ["Zuordnungen importieren / exportieren", "Speichert die Parameterzuordnung als Datei für andere Projekte."]
       ],
       tips: [
+        "Ein altes Werkzeug, seit 1.98.2 standardmäßig ausgeblendet: [[Alte Werkzeuge anzeigen]] unter Über BusyBee einschalten. Die Modellprüfung ersetzt es und liest dieselben LOIN-Arbeitsmappen.",
         "Lad unten die Beispielmatrix herunter, um das Format zu sehen, und ersetz die Elementspalten durch deine eigenen.",
         "Ja/Nein-Prüfungen verstehen Ja und Nein, Zahlen im deutschen Format werden erkannt."
       ],
@@ -567,27 +613,32 @@ BB.text.de = {
 
     "bcf-viewer": {
       name: "BCF-Viewer",
-      tagline: "BCF-Themen aus jedem Programm öffnen und ihre Elemente im Modell finden.",
-      summary: "Öffnet BCF-Dateien aus BusyBee, Solibri, BIMcollab, Navisworks und anderen Programmen (BCF 2.0, 2.1 und 3.0). Die Elemente jedes Themas werden über ihre IFC-GUID in diesem Modell und in jeder geladenen Verknüpfung gefunden, auch wenn die Basispunkte des anderen Büros abweichen. Du kannst sie auswählen, hinzoomen, isolieren oder in einen 3D-Bereich setzen oder zum Ansichtspunkt des Themas springen: Die Kameras werden automatisch an dein Modell angeglichen.",
+      tagline: "BCF-Themen aus jedem Programm öffnen, ihre Elemente im Modell finden, sie ändern und speichern.",
+      summary: "Öffnet BCF-Dateien aus BusyBee, Solibri, BIMcollab, Navisworks und anderen Programmen (BCF 2.0, 2.1 und 3.0). Die Elemente jedes Themas werden über ihre IFC-GUID in diesem Modell und in jeder geladenen Verknüpfung gefunden, auch wenn die Basispunkte des anderen Büros abweichen. Du kannst sie auswählen, hinzoomen, isolieren oder in einen 3D-Bereich setzen oder zum Ansichtspunkt des Themas springen: Die Kameras werden automatisch an dein Modell angeglichen. Status, Priorität, Zuständige, Typ, Phase oder Fälligkeit eines Themas ändern, Kommentare schreiben und alles zurück in die Datei speichern, für BIMcollab, Solibri oder Navisworks.",
       when: [
         "Die Koordination schickt dir Themen aus Solibri oder BIMcollab, und du willst sie in Revit beheben.",
         "Du prüfst ein Kollisions-BCF aus der Kollisionsprüfung, bevor du es weitergibst.",
-        "Du gehst die offenen Themen einer Koordinationsbesprechung nacheinander durch."
+        "Du gehst die offenen Themen einer Koordinationsbesprechung nacheinander durch und setzt dabei ihren Status."
       ],
       steps: [
         "Öffne den [[BCF-Viewer]] in der Gruppe Kollisionen auf dem Reiter TGA des Panels oder in der Multifunktionsleiste.",
-        "Klick auf [[BCF öffnen...]] oder zieh eine `.bcf`- oder `.bcfzip`-Datei auf das Fenster. Die letzte Datei öffnet sich beim nächsten Mal wieder.",
-        "Die Liste zeigt Nummer, Titel, Status, Priorität, Autor und Datum jedes Themas und wie viele seiner Elemente gefunden wurden: grün alle, orange einige, grau keine. Suche und der Filter [[Alle]] / [[Offen]] / [[Geschlossen]] grenzen sie ein.",
-        "Klick auf ein Thema. Rechts erscheinen Bild, Felder, Beschreibung, Elemente und Kommentare, und seine Elemente werden ausgewählt und herangezoomt. Ein Klick auf das Bild zeigt es groß.",
+        "Klick auf [[BCF öffnen...]] oder zieh eine `.bcf`- oder `.bcfzip`-Datei auf das Fenster.",
+        "Die Liste zeigt Nummer, Titel, Status, Priorität, Autor und Datum jedes Themas und wie viele seiner Elemente gefunden wurden: grün alle, orange einige, grau keine. Suche, der Filter [[Alle]] / [[Offen]] / [[Geschlossen]] und der Filter nach Zuständigen grenzen sie ein; sortiert wird nach Nummer, Status, Zuständigen, Priorität, Fälligkeit oder letzter Änderung.",
+        "Klick auf ein Thema. Rechts erscheinen Bild, Felder, Beschreibung, Elemente und Kommentare, und seine Elemente werden herangezoomt. Ein Klick auf das Bild zeigt es groß. Verknüpfte Elemente haben einen farbigen Punkt je Modell.",
         "Nutz [[Auswählen]], [[Zoomen]], [[Isolieren]] oder [[3D-Bereich]]. Sie wirken auf die Elemente, die du in der Elementliste gewählt hast, sonst auf alle Elemente der gewählten Themen. [[Ansicht zurücksetzen]] hebt die Isolierung auf und gibt der Ansicht ihren vorherigen Schnittbereich zurück.",
-        "Klick auf [[Zum Ansichtspunkt]] oder doppelklick auf das Thema, um es aus der Kamera des Themas in deiner eigenen 3D-Ansicht `BusyBee BCF - <dein Name>` zu sehen.",
-        "Liegt ein Ansichtspunkt noch daneben, wähl in Revit das richtige Element und klick auf [[Kalibrieren]]. Alle Ansichtspunkte der Datei verschieben sich mit."
+        "Ein Doppelklick auf ein Thema zoomt in der aktuellen Ansicht hin, in 3D oder im Grundriss. [[Zum Ansichtspunkt]] zeigt es aus der Kamera des Themas in deiner eigenen 3D-Ansicht `BusyBee BCF - <dein Name>`.",
+        "Liegt ein Ansichtspunkt noch daneben, wähl in Revit das richtige Element und klick auf [[Kalibrieren]]. Alle Ansichtspunkte der Datei verschieben sich mit.",
+        "Zum Ändern nutzt du die Karte [[Änderung]]: Status, Priorität, Zuständig, Typ, Phase und Fälligkeit, aus den Listen der Datei oder neu eingetippt. Sind mehrere Themen gewählt, bekommen alle den Wert. Schreib einen Kommentar für die gewählten Themen. Geänderte Themen bekommen ein •.",
+        "Klick auf [[Speichern]], um die geänderten Themen in die Datei zu schreiben, oder [[Speichern unter…]] für eine Kopie. Beim Schließen mit ungespeicherten Änderungen wird vorher gefragt."
       ],
       settings: [
         ["Elemente", "Werden über die IFC-GUID im geöffneten Modell und in jeder geladenen Verknüpfung gefunden, auch in IFC-Verknüpfungen. Ein verknüpftes Element steht mit dem Namen seiner Verknüpfung da, wird in der Verknüpfung ausgewählt, und Isolieren isoliert die Verknüpfung."],
         ["Koordinaten", "Automatisch probiert internen Ursprung, Projektbasispunkt, Vermessungspunkt und gemeinsame Koordinaten, mit und ohne geografischen Norden, und gleicht die restliche Verschiebung an den Themen an, deren Elemente gefunden wurden. Die Zeile darunter nennt das gewählte System und wie gut es passt, und wird orange, wenn es nur grob passt. Du kannst das System auch selbst wählen."],
         ["Kalibrieren / Kalibrierung zurücksetzen", "Richtet die Kamera des gewählten Themas auf das ausgewählte Element aus und verschiebt alle Ansichtspunkte der Datei mit. Pro BCF-Datei gemerkt, bis du sie zurücksetzt."],
         ["Beim Klick auf ein Thema zu den Elementen zoomen", "Standardmäßig an. Nimm den Haken weg, um durch die Themen zu blättern, ohne dass sich die Ansicht bewegt."],
+        ["Elemente auch auswählen", "Standardmäßig aus, weil Revit für die Auswahl tausender Elemente lange braucht. Mit Haken werden die Elemente beim Zoomen wie früher ausgewählt."],
+        ["Speichern", "Schreibt nur die geänderten Themen; Ansichtspunkte, Bilder und alles andere bleiben, wie sie sind. BCF 2.1 und 3.0 behalten jeweils ihre eigene Feldreihenfolge und ihren Platz für Kommentare. Neue Kommentare tragen deinen Revit-Benutzernamen und das Datum."],
+        ["In Revit andocken", "Die Schaltfläche ⇥ in der Titelleiste macht das Fenster zu einem Revit-Bereich, ⇤ wieder zu einem Fenster."],
         ["Suche", "Durchsucht Titel, Beschreibung, Status, Labels, Personen und Kommentare. Statusnamen zählen auf Deutsch und Englisch."]
       ],
       tips: [
@@ -626,6 +677,7 @@ BB.text.de = {
         ["Typparameter", "Werden einmal pro Typ geschrieben, wenn alle Zeilen des Typs übereinstimmen. Sonst nennt die Vorschau den Typ als Konflikt und lässt ihn unverändert."]
       ],
       tips: [
+        "Mit [[Eine Arbeitsmappe, ein Blatt je Bauteilliste]] kommen alle angehakten Bauteillisten in `<Modell> - Schedules.xlsx`. Bearbeitbare Arbeitsmappen lassen sich wie einzelne Dateien zurücklesen.",
         "Eine Datei aus einem anderen Modell wird beim Einlesen übersprungen, damit ihre IDs keine falschen Elemente treffen. Lokale Kopien eines Zentralmodells zählen als dasselbe Modell.",
         "Zeilen ohne Revit-ID werden übersprungen: Neue Elemente lassen sich aus Excel nicht anlegen.",
         "Spalten und Zeilen dürfen in Excel verschoben werden. Gelöschte Blätter und Spalten werden gemeldet und nicht angefasst.",
@@ -686,7 +738,10 @@ BB.text.de = {
         ["Unbeschriftete beschriften", "Nimmt die Beschriftung der jeweiligen Kategorie und setzt sie dorthin, wo sie keine andere überlappt. [[Führungslinie, wenn verschoben]] ergänzt eine Führungslinie, wenn eine Beschriftung ausweichen musste."],
         ["Stränge beschriften", "Ein Strang läuft durch Bögen und Muffen weiter und endet bei einem Größenwechsel. Eine Beschriftung pro angefangener Länge, kurze Stücke werden übersprungen, und Stränge mit Beschriftung lassen sich überspringen."]
       ],
-      tips: ["Jede Schaltfläche ist ein Rückgängig-Schritt.", "Fahr über eine Schaltfläche, um zu sehen, was genau sie verschiebt. Ausrichten bewegt nur die Beschriftungsköpfe, an die äußerste Kante (oder die Mitte) der ausgewählten Beschriftungen; Führungslinien folgen, fixierte Beschriftungen bleiben.","Verwaiste Beschriftungen gehören meist zu Elementen eines verknüpften Modells, das verschoben oder entladen wurde."],
+      tips: [
+        "Ausrichten und Verteilen nehmen auch Textnotizen, andere Beschriftungen und Modellelemente. Beschriftungen bewegen sich an ihrem Kopf, alles andere als Ganzes.",
+        "Jede Schaltfläche ist ein Rückgängig-Schritt.", "Fahr über eine Schaltfläche, um zu sehen, was genau sie verschiebt. Ausrichten bewegt nur die Beschriftungsköpfe, an die äußerste Kante (oder die Mitte) der ausgewählten Beschriftungen; Führungslinien folgen, fixierte Beschriftungen bleiben.","Verwaiste Beschriftungen gehören meist zu Elementen eines verknüpften Modells, das verschoben oder entladen wurde."
+      ],
       issues: [],
       shots: [{ src: "tag-tools.webp", alt: "Beschriftungen nach Prüfen: 14 unbeschriftete Elemente, 6 überlappende und 2 leere Beschriftungen in der aktiven Ansicht" }]
     },
@@ -706,7 +761,10 @@ BB.text.de = {
         "Der Schnitt öffnet sich. Beim nächsten Mal wandert derselbe Schnitt an die neue Stelle."
       ],
       settings: [],
-      tips: ["Dupliziere den Schnitt, wenn du ihn behalten willst: Der nächste Schnellschnitt verschiebt ihn."],
+      tips: [
+        "Shift-Klick auf die Schaltfläche wählt vor dem Zeichnen die Ansichtsvorlage der Schnitte. Die Wahl bleibt gespeichert.",
+        "Dupliziere den Schnitt, wenn du ihn behalten willst: Der nächste Schnellschnitt verschiebt ihn."
+      ],
       issues: [],
       shots: []
     },
@@ -936,7 +994,10 @@ BB.text.de = {
         ["Erklärt, nicht geändert", "Ansichtsbereich, Phasen und geschlossene Bearbeitungsbereiche werden mit Zahlen und Namen erklärt, aber BusyBee ändert sie nicht."],
         ["Entwurfsoptionen", "Revit verrät Add-ins nicht, welche Entwurfsoption eine Ansicht zeigt. Ein Element in einer Nebenoption steht deshalb als mögliche Ursache da."]
       ],
-      tips: ["Erklärt nichts das Fehlen, listet das Fenster, was es nicht lesen kann: Planbereiche, gezeichnete Zuschnittformen, Sichtbarkeitseinstellungen von Familien, Anzeigeeinstellungen von Verknüpfungen und die Disziplin."],
+      tips: [
+        "Es findet auch eine Kategorie, einen Filter oder einen Bearbeitungsbereich, den die Ansichtsvorlage ausblendet, und die Behebung ändert die Vorlage.",
+        "Erklärt nichts das Fehlen, listet das Fenster, was es nicht lesen kann: Planbereiche, gezeichnete Zuschnittformen, Sichtbarkeitseinstellungen von Familien, Anzeigeeinstellungen von Verknüpfungen und die Disziplin."
+      ],
       issues: [],
       shots: [
         { src: "why-hidden.webp", alt: "Warum unsichtbar für einen Luftkanal im Heizungsplan: Kategorie aus und ein Ansichtsfilter blendet ihn aus, beides aus der Ansichtsvorlage" }
@@ -1033,6 +1094,9 @@ BB.text.de = {
         ["Verlauf", "Die letzten 40 Vorlagenänderungen mit ihrem Zustand davor. Rückgängig holt auch gelöschte Vorlagen zurück und gibt Ansichten ihre alte Vorlage."]
       ],
       tips: [
+        "Hak im Feld unter der Vorlagenliste eine Gruppe nach Namen an: Kantendarstellung, Soliddarstellung, Halbton oder einen Gewerkecode wie SAN oder RLT aus den Namen. [[Halbton abhaken]] nimmt die Halbton-Vorlagen wieder heraus.",
+        "Auf dem Reiter Filter gibt [[Eine Farbe…]] den gewählten Filtern in allen angehakten Vorlagen eine Farbe: Kantenvorlagen bekommen sie auf die Linien, die anderen als Oberflächen- und Schnittfüllung.",
+        "Aktionen → Revit-Verknüpfungen je Ansicht → [[Verknüpfungen freigeben]] nimmt in den angehakten Vorlagen den Haken bei V/G-Überschreibungen RVT-Verknüpfungen weg, sodass jede Ansicht ihre Verknüpfungen selbst einstellt.",
         "Namen und Werte der Einstellungen folgen der Sprache von Revit, wie in seinem eigenen Dialog Ansichtsvorlagen.",
         "Leg die Bibliotheksdatei in einen gemeinsamen Ordner, damit das ganze Büro mit demselben Standard vergleicht."
       ],
@@ -1091,7 +1155,10 @@ BB.text.de = {
         ["Pläne duplizieren", "Nur Plan, mit Detaillierung, mit Ansichten, mit Ansichten und Detaillierung oder mit abhängigen Ansichten."],
         ["In Modell kopieren…", "Pläne bekommen dieselbe Nummer, denselben Namen, Plankopf und Beschriftung. Ansichten und Bauteillisten darauf werden wieder platziert, wenn sie mitkopiert werden. Namen, die das andere Modell schon hat, werden übersprungen und genannt."]
       ],
-      tips: ["Jedes Umbenennen, Duplizieren oder Kopieren ist ein Rückgängig-Schritt."],
+      tips: [
+        "[[Gewerkeansichten…]] macht aus den angehakten Koordinationsgrundrissen je Gewerk und Variante eine Kopie, benannt wie `E00_OKFB_SAN_MOD` und mit der Vorlage des Gewerks. Die Vorschau zeigt, welche bereit sind, schon existieren oder keine Vorlage haben; die Gewerketabelle ist `%APPDATA%\\BusyBee\\trade_views.json`.",
+        "Jedes Umbenennen, Duplizieren oder Kopieren ist ein Rückgängig-Schritt."
+      ],
       issues: [],
       shots: [
         { src: "views-sheets.webp", alt: "Ansichten & Pläne mit vier angehakten Grundrissen: die Umbenennungsregel zeigt die neuen Namen, bevor etwas geändert wird" }
@@ -1269,27 +1336,154 @@ BB.text.de = {
       shots: []
     },
 
-    "ai-connector": {
-      name: "KI-Anbindung",
-      tagline: "Einen KI-Assistenten auf deinem Rechner das offene Modell lesen und, mit deinem OK, Werte ändern lassen.",
-      summary: "Startet einen Model-Context-Protocol-Server (MCP) in Revit, damit ein Assistent auf demselben Rechner, etwa Claude Code oder Claude Desktop, mit dem offenen Modell arbeiten kann: Modellinformationen, Kategorien, Elemente und ihre Parameter, die Auswahl und die Warnungen lesen, Elemente auswählen und Parameterwerte schreiben. Jedes Schreiben wird dir vorher in Revit gezeigt und passiert erst nach Schreiben.",
+    "model-check": {
+      name: "Modellprüfung",
+      tagline: "Namen, Parameter und den Informationsgrad (LOIN) an einer Stelle prüfen und Fehlendes ergänzen.",
+      summary: "Ein Werkzeug für Parameterprüfungen und die LOIN, gemacht für einen zweiten Bildschirm. Ein Prüfset sagt, welche Elemente geprüft werden (Filtersets nach Kategorie und Parameter) und was sie brauchen (Prüfungen wie gefüllt, Muster, Bereich, erlaubte Werte oder eindeutig), ab welcher LPH. Nach dem Prüfen zeigt die Übersicht, wie viel erfüllt ist, aufgebaut wie die LOIN-Arbeitsmappe oder als Heatmap. Beheben listet die fehlerhaften Elemente nach Familientyp, sodass Typwerte einmal für den ganzen Typ geschrieben werden. Sie ersetzt Qualitätskontrolle und LOIN-Check.",
       when: [
-        "Fragen zu einem Modell in normaler Sprache stellen.",
-        "Einen Assistenten Parameteränderungen in Mengen vorbereiten lassen, die du vor dem Schreiben prüfst."
+        "Bevor ein Modell am Ende einer Phase rausgeht: Ist alles ausgefüllt, was die LOIN des Auftraggebers verlangt?",
+        "Parameter finden, die ein Projekt anders nennt als der Standard, und sie zuordnen statt umzubenennen.",
+        "Lücken Typ für Typ füllen oder mit einem Klick an die Parameter-Automatisierung übergeben.",
+        "Prüfen, ob die IFC-Property-Set-Datei wirklich exportiert, was die LOIN verlangt."
       ],
       steps: [
-        "[[KI-Anbindung]] in der Gruppe Untersuchen auf dem Reiter Prüfen oder im Menüband klicken, um sie einzuschalten.",
-        "BusyBee zeigt die Adresse und den Befehl, der sie zu Claude Code hinzufügt, und legt den Befehl in die Zwischenablage.",
-        "Den Assistenten zum Modell fragen. Will er Werte ändern, zeigt Revit alt → neu und wartet auf [[Schreiben]].",
-        "[[KI-Anbindung]] noch einmal klicken, um sie auszuschalten."
+        "[[Modellprüfung]] in der Gruppe Anforderungen auf dem Reiter Prüfen oder im Menüband klicken. Das Fenster öffnet im Vollbild; zieh es auf den zweiten Bildschirm, es merkt sich den Platz.",
+        "Oben ein [[Prüfset]] und die LPH (1–9) wählen. Das Modell merkt sich beides. Um mit der LOIN-Arbeitsmappe des Auftraggebers zu starten, zuerst [[Import]] nutzen (siehe unten).",
+        "[[Prüfen]] klicken. Die Karten zeigen den erfüllten Anteil, die geprüften Elemente, Elemente und Typen mit Problemen, Hinweise und nicht zugeordnete Elemente.",
+        "Die LOIN-Ansicht lesen: Elemente nebeneinander, Property Sets untereinander, wie in der LOIN-Arbeitsmappe. Ein Property Set aufklappen, um seine Merkmale zu sehen, und auf eine Zelle klicken, um genau dieses Merkmal an diesem Element zu beheben. [[Heatmap]] zeigt stattdessen Filterset gegen Property Set.",
+        "Unter [[Beheben]] links einen Familientyp wählen. Typwerte werden einmal für den ganzen Typ geschrieben; Exemplarwerte kommen in die Tabelle, auch mehrere Zeilen auf einmal mit [[Ausgewählte Zeilen füllen]]. [[Werte schreiben]] ist ein Rückgängig-Schritt, danach wird erneut geprüft.",
+        "Ein oder mehrere Elemente auswählen, in der Liste oder in Revit, und der Inspektor an der Seite zeigt jeden geprüften Parameter mit Wert, fehlerhafte zuerst. Dort einen Wert ändern und gleich schreiben.",
+        "Parameter, die das Modell anders nennt, etwa SWM_Gewerk statt PP_ALG_Gewerk, stehen unter [[Parameter]] mit den wahrscheinlichsten Namen zuerst. Einen wählen, und die nächste Prüfung nutzt ihn. Das Prüfset bleibt, wie es ist.",
+        "Das Ergebnis mit [[In Ansicht einfärben]], dem Excel-Bericht oder [[BCF]] weitergeben."
       ],
       settings: [
-        ["Sicherheit", "Lauscht nur auf 127.0.0.1, braucht ein auf diesem Rechner erzeugtes Token und lehnt Anfragen von Webseiten ab. Beim Start von Revit aus."],
-        ["Rückgängig", "Alles, was eine Anfrage schreibt, ist ein Rückgängig-Schritt. Ablehnen wird dem Assistenten gemeldet."]
+        ["Prüfsets", "JSON-Dateien in `%APPDATA%\\BusyBee\\ModelCheck\\Sets`, damit sie in jedem Projekt funktionieren. Ein Teamordner auf einem Laufwerk ergänzt die Sets des Teams. Zwei kommen mit BusyBee: das LOIN-Set aus der mitgelieferten LOIN-Matrix und Model basics."],
+        ["Filtersets", "Für welche Elemente eine Prüfung gilt: Kategorien und beliebige Parameter, mit UND oder ODER (gleich, ungleich, enthält, beginnt mit, ist leer, ist gefüllt, ist eines von, größer und kleiner). Familie, Typ, Kategorie und Ebene gehen auch. [[Im Modell zählen]] zeigt, wie viele passen."],
+        ["Prüfungen", "Gefüllt, leer, Muster, Bereich, erlaubte Werte, eindeutig, Namensvorlage, Datentyp und gleich wie am Typ. Jede hat eine Exemplar- oder Typbindung, eine Start-LPH, ein optionales Nur wenn und kann Neubau oder Bestand auslassen. Die Matrix setzt x (erforderlich) oder z (Hinweis) je Filterset mit einem Klick; Sätze zeigt das Set als Klartext."],
+        ["x und z", "x ist erforderlich und zählt in die Bewertung. z ist ein Hinweis: Er senkt die Bewertung nie, aber ein gefüllter Hinweis muss trotzdem den richtigen Datentyp haben."],
+        ["Bestandselemente", "Elemente aus der Phase Bestand (weitere Phasen lassen sich ergänzen) werden nur auf das geprüft, was die Spalte Bestandsmodellierung der LOIN ankreuzt."],
+        ["Import", "Liest eine LOIN-Excel mit der üblichen Kopfzeile (Attribut / Parameter, Datentyp, ab LPH), auch das Format von 2026 und Arbeitsmappen mit mehreren LOIN-Blättern, als neues Set oder ins aktuelle. Selbst angelegte Prüfungen bleiben. Alte Regeldateien der Qualitätskontrolle lassen sich auch importieren."],
+        ["Parameterzuordnung", "Eine Zuordnung kommt in die Prüfset-Datei und ins Modell, sodass ein Projekt trotzdem abweichen kann. Vorschläge sind grau, bis du einen wählst; n sichere Vorschläge zuordnen übernimmt alle, die dasselbe Merkmal mit anderem Präfix sind."],
+        ["IFC-Export", "Listet jedes LOIN-Merkmal neben der Zeile der IFC-Property-Set-Datei, die es exportiert. Zeigt, was nicht exportiert wird, anders geschrieben ist, im falschen Set steht oder einen Datentyp oder Parametertyp hat, der falsch herauskäme (ein Zahl-Parameter, als Länge exportiert, kommt 304,8-mal zu groß heraus). [[Korrigierte Kopie speichern…]] schreibt eine korrigierte Kopie und lässt das Original in Ruhe."],
+        ["In Ansicht einfärben", "Färbt jedes geprüfte Element nach Ergebnis (fehlerhaft, nur Hinweise, bestanden, in keinem Filterset) oder nach Bewertung, mit Anzahlen. Ein Klick auf eine Zeile wählt diese Elemente aus; Farben entfernen stellt die Ansicht wieder her."],
+        ["Vorgeschlagene Füllregeln", "Nach dem Prüfen listet die Übersicht Regeln, die aus den Werten im Modell gelernt sind, etwa ein Wert, den ein ganzes Filterset teilt. In der Parameter-Automatisierung öffnen; geschrieben wird erst, wenn du sie dort ausführst."],
+        ["Setup exportieren / importieren", "Eine Datei mit Prüfset, Zuordnungen, den passenden Rezepten der Parameter-Automatisierung, LPH und Merkmalen, um ein Projekt oder eine Kollegin in einem Schritt einzurichten."]
       ],
-      tips: ["Über BusyBee verlassen keine Modelldaten den Rechner. Was der Assistent mit dem Gelesenen macht, liegt beim Assistenten, den du verbindest."],
+      tips: [
+        "Schreibt die Parameter-Automatisierung Werte, prüft eine offene Modellprüfung von selbst neu, zum Beispiel 39 % → 52 %.",
+        "Das Präfix PP_ ist optional: Ein Set, das PP_ALG_Element verlangt, findet auch ALG_Element, und umgekehrt.",
+        "Wer einen Parameter in einer Prüfung umbenennt, bekommt das Angebot, ihn in allen Prüfungen und Filterbedingungen des Sets umzubenennen.",
+        "Wurde nichts geprüft, steht – statt irreführender 100 %, und die Statusleiste sagt, welchen Filterparameter kein Element hat."
+      ],
       issues: [],
-      shots: []
+      shots: [
+        { src: "model-check.webp", alt: "Übersicht der Modellprüfung nach dem Prüfen: 93 % erfüllt, die LOIN-Ansicht mit Property Sets untereinander und Filtersets nebeneinander, rechts Einfärben nach Ergebnis" },
+        { src: "model-check-fix.webp", alt: "Beheben: fehlerhafte Elemente nach Familientyp, oben Typwerte, darunter Exemplarwerte in einer Tabelle" },
+        { src: "model-check-heatmap.webp", alt: "Die Heatmap: Filtersets gegen Property Sets, jede Zelle der Anteil gefüllter Werte" }
+      ]
+    },
+
+    "room-list": {
+      name: "Raumliste",
+      tagline: "Die TGA-Raumliste in Revit: Raumarten, Personen, Luftmengen, Heiz- und Kühllast, RLT-Anlagen und der liNear-Export.",
+      summary: "Listet die platzierten MEP-Räume mit Raumart, Personen, Zu- und Abluft, Heiz- und Kühllast, RLT-Anlage und Status. Raumarten kommen aus der Schlüsselbauteilliste der MEP-Räume, von Hand oder aus den Raumnamen vorgeschlagen. Berechnen ermittelt Personen, Luftmengen nach DIN EN 16798-1, Heiz- und Kühllast und Entrauchung aus den Werten der Raumart, und die RLT-Bilanz fasst alles je Anlage zusammen. Für liNear exportieren schreibt die Spalten, die liNear liest.",
+      when: [
+        "Die Raumliste eines neuen Projekts aus den MEP-Räumen aufbauen.",
+        "Luftmengen und Lasten je Raum und je RLT-Anlage ohne eigene Tabelle ermitteln.",
+        "Die Raumliste an liNear übergeben."
+      ],
+      steps: [
+        "[[Raumliste]] in der Gruppe Systeme & Räume auf dem Reiter TGA oder im Menüband klicken. Die MEP-Räume stehen nach Ebene und Nummer; ein Doppelklick führt hin.",
+        "Räumen eine Raumart geben: Zeilen markieren, die Art wählen und [[Markierten Zeilen zuweisen]] klicken. Oder [[Aus Namen vorschlagen]]: Die Vorschläge stehen zuerst in einer eigenen Spalte, [[Vorschläge übernehmen]] setzt sie.",
+        "Eine RLT-Anlage eintippen (die nächste freie ist schon eingetragen) oder eine aus dem Modell wählen und den markierten Zeilen [[Zuweisen]].",
+        "[[Berechnen]] klicken. Es werden nur Ergebnisfelder geschrieben, in einem Rückgängig-Schritt, und jeder Wert wird zurückgelesen. Die Zusammenfassung listet Parameter, die dem Projekt fehlen oder ihren Wert nicht behalten haben.",
+        "[[RLT-Bilanz]] öffnen: je Anlage Räume, Fläche, Volumen, Personen, Zuluft, Abluft, Luftbilanz und Lasten. Beide Tabellen gehen nach Excel.",
+        "[[Für liNear exportieren…]] klicken für eine .xlsx oder .csv in der Spaltenfolge von liNear. Danach listet BusyBee Räume ohne Raumart, belüftete Räume ohne Anlage und nie berechnete Räume."
+      ],
+      settings: [
+        ["Personen", "Die eigene Zahl des Raums, wenn gesetzt, sonst Fläche ÷ Personendichte, aufgerundet."],
+        ["Luftmenge", "Die größte aus Luftwechsel × Volumen, DIN EN 16798-1 (Personen und Fläche, bei leeren Feldern aus der Luftqualitätskategorie) und der Mindestluftmenge, aufgerundet auf 10 m³/h. Ein Aufschlag kommt obendrauf. Zu- und Abluft nutzen die Faktoren der Raumart."],
+        ["Heizen und Kühlen", "Fläche × W/m² der Raumart, aufgeteilt in den Anteil, den die Luft trägt, und den Rest für Heizflächen. Eine eingetragene Deckenleistung ersetzt den Heizflächenanteil."],
+        ["Einheiten", "Luftmengen immer in m³/h und Lasten in W, egal welche Einheiten das Projekt zeigt."],
+        ["Regeldatei", "Rundung, Aufschlag, Temperaturdifferenzen, die DIN-Tabelle, Raumart-Regeln, Statustexte und Parameternamen stehen in `%APPDATA%\\BusyBee\\room_list.json`. [[Regeln bearbeiten…]] öffnet sie, [[Regeln neu laden]] liest sie neu."],
+        ["Parameter → Excel", "Jeder Parameter des markierten Raums mit Gruppe, Datentyp, Speicherart, GUID und ob er beschreibbar ist."]
+      ],
+      tips: [
+        "Unten rechts sagt die Einrichtung, wie viele der Raumlisten-Parameter die Räume haben und welche fehlen.",
+        "[[Revit-Auswahl übernehmen]] markiert die Zeilen der in Revit ausgewählten Räume."
+      ],
+      issues: [],
+      shots: [{ src: "room-list.webp", alt: "Die Raumliste nach Berechnen: Räume mit Raumart, Personen, Zuluft, Abluft, Heizen und Kühlen, RLT-Anlage und Status" }]
+    },
+
+    "align-3d": {
+      name: "3D-Ansichten ausrichten",
+      tagline: "3D-Ansichten und ihre Schnittbereiche nach einem Gebäude drehen, das schräg zum Raster steht.",
+      summary: "Bei einem gedrehten Gebäude schneidet ein gerader Schnittbereich es schräg an, und eine isometrische Ansicht schaut auf eine Ecke. 3D-Ansichten ausrichten holt den Gebäudewinkel von einem Bauteil, einer Kante, einer Verknüpfung oder als Zahl, dreht die angehakten Ansichten auf den nächsten Gebäudewinkel plus n × 45° und legt einen mitgedrehten Schnittbereich um den Modellinhalt.",
+      when: [
+        "Das Gebäude ist um, sagen wir, 23° gedreht, und jede 3D-Ansicht schaut schief darauf.",
+        "Schnittbereiche ragen weit über ein gedrehtes Gebäude hinaus oder schneiden Teile ab."
+      ],
+      steps: [
+        "[[3D-Ansichten ausrichten]] in der Gruppe Ebenen & Bereichsboxen auf dem Reiter Ansichten oder im Menüband klicken. 3D-Ansichten anhaken; die aktive ist schon angehakt.",
+        "Den Gebäudewinkel holen: [[Bauteil anklicken]] (Wand, Rohr, Kanal, Raster, Linie, Decke, Familie oder CAD-Import), [[Kante anklicken]], [[In Verknüpfung anklicken]] oder in Grad eintippen. Jede der vier Gebäudeseiten ergibt denselben Winkel.",
+        "Wählen, was ausgerichtet wird: Blickrichtung, Schnittbereich oder beides, und den Abstand des Schnittbereichs.",
+        "[[Ausrichten]] klicken. Alle Ansichten ändern sich in einem Rückgängig-Schritt, offene Ansichten zoomen auf alles."
+      ],
+      settings: [
+        ["Blickrichtung", "Dreht auf den nächsten Gebäudewinkel + n × 45°, damit eine isometrische Ansicht isometrisch bleibt. Gesperrte Ansichten behalten ihre Richtung."],
+        ["Schnittbereich", "Mit dem Gebäude gedreht und um den Inhalt im alten Bereich gelegt, mit Abstand (0,30 m vorgegeben). Ansichten ohne Schnittbereich bekommen einen. Hat der alte Bereich das Gebäude schräg angeschnitten, reicht der neue darüber hinaus, und BusyBee sagt, um wie viel."]
+      ],
+      tips: ["Esc beim Anklicken bricht sauber ab und ändert nichts."],
+      issues: [],
+      shots: [{ src: "align-3d.webp", alt: "3D-Ansichten ausrichten: drei 3D-Ansichten angehakt, Gebäudewinkel 23°, Blickrichtung und Schnittbereich an" }]
+    },
+
+    "wrong-level": {
+      name: "Falsche Ebene",
+      tagline: "Elemente finden, die an einer anderen Ebene hängen als der, auf der sie sitzen, und ihnen die richtige geben.",
+      summary: "Listet Elemente, deren Ebene nicht die ist, auf der sie stehen, etwa einen Kanal auf Ebene 0 mit 9 m Versatz, der eigentlich unter Ebene 2 läuft. Bauteillisten, Filter nach Ebene und Geschosswerte gehen für sie schief. Richtige Ebene geben, und sie bleiben genau, wo sie sind: Nur Ebene und Versatz ändern sich.",
+      when: [
+        "Bauteillisten je Ebene zeigen Kanäle und Rohre aus dem Geschoss darüber.",
+        "Ein übernommenes Modell hat alles auf Ebene 0 mit großen Versätzen.",
+        "Bevor Geschosswerte in Parameter geschrieben werden."
+      ],
+      steps: [
+        "[[Falsche Ebene]] in der Gruppe Untersuchen auf dem Reiter Prüfen oder im Menüband klicken.",
+        "Aktive Ansicht, ganzes Modell oder Auswahl und eine Toleranz wählen. [[Prüfen]] klicken.",
+        "Jede Zeile zeigt die Ebene jetzt, wie weit darüber das Element liegt und die Ebene, auf der es sitzt. Doppelklick oder [[Zeigen]] führt hin; [[In Revit wählen]] wählt die angehakten aus.",
+        "[[Richtige Ebene geben]] für die angehakten Zeilen klicken. Ein Rückgängig-Schritt."
+      ],
+      settings: [
+        ["Toleranz", "Wie weit ein Element unter seiner Ebene beginnen darf und trotzdem auf ihr zählt, für ein geneigtes Rohr oder eine Stufe. 100 mm vorgegeben."],
+        ["Wo ein Element sitzt", "Decken, Träger, Fundamente und Dächer zählen von ihrer Oberkante, alles andere von seiner Unterkante."],
+        ["Bleibt unverändert", "Gehostete, fixierte und gruppierte Elemente stehen mit Hinweis in der Liste, werden aber nicht geändert."]
+      ],
+      tips: [],
+      issues: [],
+      shots: [{ src: "wrong-level.webp", alt: "Falsche Ebene: Kanäle und Gebläsekonvektoren auf Ebene 0 und 1, die auf Ebene 2 sitzen, zwei Zeilen, die hier nicht geändert werden können" }]
+    },
+
+    "point-clouds": {
+      name: "Punktwolken",
+      tagline: "Alle Punktwolken des Modells in einer Liste: zeigen, ausblenden, fixieren, einfärben und eine 3D-Ansicht eines Bereichs.",
+      summary: "Listet die Punktwolken des Modells, ob die aktive Ansicht sie zeigt, ob sie fixiert sind und wie sie eingefärbt sind. In der Ansicht aus- oder einblenden, fixieren oder lösen, nach Höhe, Intensität oder Normalen einfärben, und einen Bereich im Grundriss wählen, um eine 3D-Ansicht mit Schnittbereich darum zu bekommen, so hoch wie der Ansichtsbereich des Grundrisses.",
+      when: [
+        "Ein Scan des Bestands ist verknüpft, und du brauchst ihn in manchen Ansichten, in anderen nicht.",
+        "Einen Technikraum aus dem Scan in 3D ansehen, ohne den Rest."
+      ],
+      steps: [
+        "[[Punktwolken]] in der Gruppe Ebenen & Bereichsboxen auf dem Reiter Ansichten oder im Menüband klicken.",
+        "Punktwolken anhaken, dann [[In Ansicht ausblenden]] oder einblenden, [[Fixieren]] oder [[Lösen]].",
+        "Eine Farbe wählen, zum Beispiel [[Nach Höhe]], und [[Einfärben]] klicken.",
+        "Im Grundriss [[Bereich im Grundriss wählen]] klicken und ein Rechteck aufziehen. Eine 3D-Ansicht \"PC - <dein Name>\" öffnet mit Schnittbereich darum."
+      ],
+      settings: [
+        ["Bereich im Grundriss wählen", "So hoch wie der Ansichtsbereich des Grundrisses. Dieselbe Ansicht wird jedes Mal wiederverwendet, jeder Nutzer hat also eine."]
+      ],
+      tips: [],
+      issues: [],
+      shots: [{ src: "point-clouds.webp", alt: "Punktwolken: drei Scans, zwei sichtbar, fixiert und nach Höhe eingefärbt, einer in der Ansicht ausgeblendet" }]
     },
 
     "select-by-id": {
@@ -1354,6 +1548,9 @@ BB.text.de = {
         ["Hilfe", "Öffnet diese Website."]
       ],
       tips: [
+        "Das aktive Projekt mit Öffnen und Speichern steht in der Kopfzeile des Bereichs, neben dem Titel.",
+        "Die Sonne oder der Mond in der Kopfzeile wählt eins von vier Farbschemata: BusyBee dunkel oder hell, oder Revit dunkel oder hell. Offene Fenster wechseln sofort.",
+        "Die Schaltfläche ⓘ unten öffnet Über BusyBee und diese Anleitung. [[Alte Werkzeuge anzeigen]] holt dort die alten Werkzeuge zurück.",
         "Jedes Werkzeug kann ein Tastenkürzel bekommen: In Revit unter Ansicht > Benutzeroberfläche > Tastaturbefehle nach BusyBee suchen.",
         "Jedes Werkzeug hat zusätzlich eigene Schaltflächen zum Speichern und Laden der Konfiguration.",
         "Einstellungen funktionieren sprachübergreifend: in englischem Revit speichern, in deutschem öffnen.",
