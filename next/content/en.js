@@ -1113,7 +1113,11 @@ BB.text.en = {
         "Put the library file in a shared folder so the whole office compares against the same standard."
       ],
       issues: [],
-      shots: []
+      shots: [
+        { src: "view-templates.webp", alt: "View Template Manager: plan templates side by side on the Filters tab" },
+        { src: "view-templates-views.webp", alt: "Views mode: views as columns, filtered by name, with what their template controls hidden" },
+        { src: "view-templates-cad.webp", alt: "The CAD tab: each linked DWG per column, its visibility and look" }
+      ]
     },
 
     "material-manager": {
@@ -1300,7 +1304,9 @@ BB.text.en = {
       ],
       tips: ["Ctrl+Z undoes one press at a time."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "rotate-fitting.webp", alt: "Rotate fitting: turn buttons, the axis and the total turn of the selection" }
+      ]
     },
 
     "align-elements": {
@@ -1344,7 +1350,9 @@ BB.text.en = {
       settings: [["Deleting used ones", "BusyBee says first how many views and datums lose it. Pinned scope boxes are unpinned."]],
       tips: ["Each action is one undo step. CAD imports are cleaned up in Model Health."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "scope-boxes.webp", alt: "Scope boxes: every scope box with the views that use it" }
+      ]
     },
 
     "combine-systems": {
@@ -1369,7 +1377,9 @@ BB.text.en = {
       ],
       tips: ["The target keeps its system type and settings. Give it the new name in the same step to keep schedules tidy."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "combine-systems.webp", alt: "Combine systems: piping systems picked to be merged into one" }
+      ]
     },
 
     "insulation": {
@@ -1399,7 +1409,10 @@ BB.text.en = {
       ],
       tips: ["The defaults are suggestions until the HVAC planners confirm them: change them on Setup, they are saved for every model.", "Thicker than needed is shown but never made thinner."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "insulation.webp", alt: "Insulation after a check: missing and too thin insulation per system, ticked for Fix" },
+        { src: "insulation-setup.webp", alt: "Insulation Setup: the rule of each piping and duct system" }
+      ]
     },
 
     "model-check": {

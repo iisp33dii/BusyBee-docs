@@ -8,7 +8,7 @@ BB.text = BB.text || {};
 BB.text.de = {
   ui: {
     skip: "Zum Inhalt springen",
-    nav: { home: "Übersicht", install: "Installation", start: "Schnellstart", tools: "Werkzeuge", issues: "Bekannte Probleme", changes: "Änderungen", roadmap: "Roadmap" },
+    nav: { home: "Übersicht", install: "Installation", start: "Schnellstart", tools: "Werkzeuge", issues: "Probleme", changes: "Änderungen", roadmap: "Roadmap" },
     theme: { toDark: "Dunkles Design", toLight: "Helles Design" },
     langName: "English",
     langSwitch: "Read in English",
@@ -1114,7 +1114,11 @@ BB.text.de = {
         "Leg die Bibliotheksdatei in einen gemeinsamen Ordner, damit das ganze Büro mit demselben Standard vergleicht."
       ],
       issues: [],
-      shots: []
+      shots: [
+        { src: "view-templates.webp", alt: "Ansichtsvorlagen: Grundrissvorlagen nebeneinander auf dem Reiter Filter" },
+        { src: "view-templates-views.webp", alt: "Ansichten-Modus: Ansichten als Spalten, nach Name gefiltert, ohne das, was ihre Vorlage steuert" },
+        { src: "view-templates-cad.webp", alt: "Der Reiter CAD: jede verknüpfte DWG als Spalte, mit Sichtbarkeit und Darstellung" }
+      ]
     },
 
     "material-manager": {
@@ -1301,7 +1305,9 @@ BB.text.de = {
       ],
       tips: ["Strg+Z macht einen Klick nach dem anderen rückgängig."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "rotate-fitting.webp", alt: "Formteil drehen: Drehknöpfe, Drehachse und Gesamtdrehung der Auswahl" }
+      ]
     },
 
     "align-elements": {
@@ -1345,7 +1351,9 @@ BB.text.de = {
       settings: [["Benutzte löschen", "BusyBee sagt vorher, wie viele Ansichten und Bezugselemente ihn verlieren. Fixierte Bereichsrahmen werden gelöst."]],
       tips: ["Jede Aktion ist ein Rückgängig-Schritt. CAD-Importe räumt man im Modellzustand auf."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "scope-boxes.webp", alt: "Bereichsrahmen: jeder Bereichsrahmen mit den Ansichten, die ihn nutzen" }
+      ]
     },
 
     "combine-systems": {
@@ -1370,7 +1378,9 @@ BB.text.de = {
       ],
       tips: ["Das Zielsystem behält Systemtyp und Einstellungen. Den neuen Namen gleich im selben Schritt geben, dann bleiben die Bauteillisten ordentlich."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "combine-systems.webp", alt: "Systeme zusammenführen: Rohrsysteme, die zu einem werden sollen" }
+      ]
     },
 
     "insulation": {
@@ -1400,7 +1410,10 @@ BB.text.de = {
       ],
       tips: ["Die Vorgaben sind Vorschläge, bis die HLS-Planer sie bestätigen: unter Einstellungen ändern, sie gelten für alle Modelle.", "Dicker als nötig wird angezeigt, aber nie dünner gemacht."],
       issues: [],
-      shots: []
+      shots: [
+        { src: "insulation.webp", alt: "Dämmung nach der Prüfung: fehlende und zu dünne Dämmung je System, zum Korrigieren angehakt" },
+        { src: "insulation-setup.webp", alt: "Dämmung, Einrichtung: die Regel jedes Rohr- und Kanalsystems" }
+      ]
     },
 
     "model-check": {

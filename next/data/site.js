@@ -62,7 +62,7 @@ BB.tools = [
   { slug: "why-hidden",           group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: "why-hidden.webp" },
   { slug: "detour",               group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: null },
   { slug: "transition",           group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: null },
-  { slug: "rotate-fitting",       group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: null },
+  { slug: "rotate-fitting",       group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: "rotate-fitting.webp" },
   { slug: "align-elements",       group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: null },
   { slug: "scope-boxes",          group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: "scope-boxes.webp" },
   { slug: "combine-systems",      group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: "combine-systems.webp" },
@@ -70,9 +70,9 @@ BB.tools = [
   { slug: "align-3d",             group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: "align-3d.webp" },
   { slug: "wrong-level",          group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: "wrong-level.webp" },
   { slug: "point-clouds",         group: "utility",    status: "beta",   revit: ["2025", "2026"], shot: "point-clouds.webp" },
-  // Old tools: hidden in the panel unless About > Show old tools is on. Model Check and Parameter Automation replace them.
-  { slug: "parameter-automation-classic", group: "legacy", status: "beta", revit: ["2025", "2026"], shot: "param-rules.webp" },
-  { slug: "spatial-parameters",   group: "legacy",     status: "stable", revit: ["2025", "2026"], shot: "spatial-room.webp" },
-  { slug: "quality-control",      group: "legacy",     status: "beta",   revit: ["2025", "2026"], shot: "qc-excel.webp" },
-  { slug: "loin-check",           group: "legacy",     status: "beta",   revit: ["2025", "2026"], shot: "loin-dashboard.webp" }
+  // Old tools: hidden in the panel unless About > Show old tools is on, and left out of the site (replacedBy: where links to them go).
+  { slug: "parameter-automation-classic", group: "legacy", replacedBy: "parameter-automation", status: "beta", revit: ["2025", "2026"], shot: "param-rules.webp" },
+  { slug: "spatial-parameters",   group: "legacy",     replacedBy: "parameter-automation", status: "stable", revit: ["2025", "2026"], shot: "spatial-room.webp" },
+  { slug: "quality-control",      group: "legacy",     replacedBy: "model-check", status: "beta",   revit: ["2025", "2026"], shot: "qc-excel.webp" },
+  { slug: "loin-check",           group: "legacy",     replacedBy: "model-check", status: "beta",   revit: ["2025", "2026"], shot: "loin-dashboard.webp" }
 ];

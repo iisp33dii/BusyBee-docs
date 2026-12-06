@@ -32,7 +32,7 @@
   function route() { return "#/" + state.lang + "/" + state.page + (state.slug ? "/" + state.slug : ""); }
   function T() { return BB.text[state.lang]; }
   function L(obj) { return obj ? (obj[state.lang] || obj.en || "") : ""; }
-  function href(page, slug) { return "#/" + state.lang + "/" + (page || "") + (slug ? "/" + slug : ""); }
+  function href(page, slug) { if (page === "tools" && slug) slug = live(slug); return "#/" + state.lang + "/" + (page || "") + (slug ? "/" + slug : ""); }
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
@@ -61,7 +61,7 @@
     } catch (e) { return iso; }
   }
   function toolMeta(slug) { for (var i = 0; i < BB.tools.length; i++) if (BB.tools[i].slug === slug) return BB.tools[i]; return null; }
-  function toolName(slug) { return slug === "core" ? T().ui.core : (T().tools[slug] ? T().tools[slug].name : slug); }
+  function toolName(slug) { slug = live(slug); return slug === "core" ? T().ui.core : (T().tools[slug] ? T().tools[slug].name : slug); }
   function pill(status) {
     return '<span class="pill ' + status + '"><i aria-hidden="true"></i>' + esc(T().ui.status[status]) + "</span>";
   }
@@ -74,6 +74,19 @@
   function unreleased(m) { var r = latest(); return !!(m && m.since && (!r || cmpVer(m.since, r.version) > 0)); }
   // The team copy never shows such tools, even when it was published from a newer site\
   if (TEAM) BB.tools = BB.tools.filter(function (m) { return !unreleased(m); });
+  // Old tools (group "legacy" in data/site.js) are hidden in BusyBee and left out of the site completely.
+  // Links to them lead to the tool that replaced them (replacedBy), and their issues are left out.
+  var RETIRED = {};
+  BB.tools = BB.tools.filter(function (m) { if (m.group !== "legacy") return true; RETIRED[m.slug] = m.replacedBy || ""; return false; });
+  function live(slug) { return slug && Object.prototype.hasOwnProperty.call(RETIRED, slug) ? RETIRED[slug] : slug; }
+  // An issue is shown while it isn't fixed in a team release and belongs to a tool the site still shows
+  function shownIssue(id) {
+    var meta = issueMeta(id), rm = meta.roadmap ? roadmapItem(meta.roadmap) : null;
+    if (rm && itemState(rm) === "released") return false;
+    var tools = meta.tools || [];
+    return !tools.length || tools.some(function (s) { return !Object.prototype.hasOwnProperty.call(RETIRED, s); });
+  }
+  function liveTools(list) { return (list || []).filter(function (s) { return !Object.prototype.hasOwnProperty.call(RETIRED, s); }); }
   // The same page in the other copy; a tool the team doesn't have yet leads to the tool list there
   function otherCopy() {
     var url = TEAM ? ED.nextUrl : ED.teamUrl;
@@ -282,12 +295,10 @@
   function heroStage() {
     var t = T(), de = state.lang === "de";
     var shots = [
-      { cls: "health", img: "health-dashboard.webp", w: 1287, h: 795, link: href("tools", "model-health"), label: toolName("model-health") },
-      // The team copy still has LOIN Check; the next copy shows its replacement, Model Check's LOIN matrix
-      TEAM ? { cls: "loin", img: "loin-dashboard.webp", w: 1278, h: 782, link: href("tools", "loin-check"), label: toolName("loin-check") }
-           : { cls: "loin", img: "model-check.webp", w: 1600, h: 900, link: href("tools", "model-check"), label: toolName("model-check") },
-      { cls: "clash", img: "clash.webp", w: 1326, h: 787, link: href("tools", "clash-detection"), label: toolName("clash-detection") },
-      { cls: "pane", img: de ? "pane-de.webp" : "pane.webp", w: 445, h: 1141, link: href("start"), label: t.home.paneLabel }
+      { cls: "health", img: "model-check.webp", w: 1600, h: 900, link: href("tools", "model-check"), label: toolName("model-check") },
+      { cls: "loin", img: "param-automation.webp", w: 1600, h: 900, link: href("tools", "parameter-automation"), label: toolName("parameter-automation") },
+      { cls: "clash", img: "clash.webp", w: 1440, h: 860, link: href("tools", "clash-detection"), label: toolName("clash-detection") },
+      { cls: "pane", img: de ? "pane-de.webp" : "pane.webp", w: 400, h: 860, link: href("start"), label: t.home.paneLabel }
     ];
     return '<div class="stage" id="stage" role="group" aria-label="' + esc(t.home.shotsLabel) + '">' + shots.map(function (s) {
       return '<a class="shot ' + s.cls + '" href="' + s.link + '"><img src="assets/img/' + s.img + '" alt="" width="' + s.w + '" height="' + s.h + '" decoding="async">' +
@@ -408,7 +419,7 @@
     var t = T();
     var open = window.matchMedia("(min-width: 901px)").matches || !state.slug ? " open" : "";
     var cur = state.slug && t.tools[state.slug] ? t.tools[state.slug].name : t.ui.nav.tools;
-    return '<aside class="sidebar" aria-label="' + esc(t.ui.nav.tools) + '"><details class="side-details"' + open + '><summary>' + esc(t.ui.nav.tools) + ": <b>" + esc(cur) + "</b></summary>" + ["basics", "automation", "audit", "utility", "legacy"].map(function (g) {
+    return '<aside class="sidebar" aria-label="' + esc(t.ui.nav.tools) + '"><details class="side-details"' + open + '><summary>' + esc(t.ui.nav.tools) + ": <b>" + esc(cur) + "</b></summary>" + ["basics", "automation", "audit", "utility"].map(function (g) {
       return "<h4>" + esc(t.ui.groups[g]) + '</h4><div class="sidebar-list">' + BB.tools.filter(function (x) { return x.group === g; }).map(function (x) {
         var cur = state.slug === x.slug ? ' aria-current="page"' : "";
         return '<a href="' + href("tools", x.slug) + '"' + cur + "><span>" + esc(t.tools[x.slug].name) + '</span><span class="dot ' + x.status + '" title="' + esc(t.ui.status[x.status]) + '"></span></a>';
@@ -430,7 +441,7 @@
       return '<a class="tool-card" href="' + href("tools", x.slug) + '">' + thumb + '<div class="tc-body"><div class="row"><h3>' + esc(d.name) + '</h3><span class="tc-pills">' + toolBadge(x.slug) + pill(x.status) + "</span></div><p>" + esc(d.tagline) + "</p></div></a>";
     };
     // One section per group, so the utilities don't get lost between the big tools
-    var cards = ["basics", "automation", "audit", "utility", "legacy"].map(function (g) {
+    var cards = ["basics", "automation", "audit", "utility"].map(function (g) {
       var list = BB.tools.filter(function (x) { return x.group === g; });
       return '<section class="tool-group" id="group-' + g + '"><h2>' + hex("released", 20) + "<span>" + esc(t.ui.groups[g]) + '</span><span class="g-count">' + list.length + "</span></h2>" +
         '<div class="tool-grid">' + list.map(card).join("") + "</div></section>";
@@ -521,7 +532,7 @@
         ' <a class="tag" href="' + href("changelog") + "#v" + esc(x.r.version) + '">' + esc(x.r.version) + "</a></span></li>";
     }).join("") + "</ul>" : "";
     // Issues fixed in a team release drop off the tool page, like on the Known issues page
-    var issues = (d.issues || []).filter(function (id) { var rm = issueMeta(id).roadmap ? roadmapItem(issueMeta(id).roadmap) : null; return !rm || itemState(rm) !== "released"; }).map(function (id) {
+    var issues = (d.issues || []).filter(shownIssue).map(function (id) {
       var it = issueText(id); if (!it) return "";
       return '<li><b>' + esc(it.title) + "</b><span>" + fmt(it.fix) + "</span></li>";
     }).join("");
@@ -549,15 +560,15 @@
   function pageIssues() {
     var t = T(), p = t.issuesPage, tool = state.filter || "all";
     var used = {};
-    BB.text.en.issues.forEach(function (i) { (i.tools || []).forEach(function (s) { used[s] = 1; }); });
+    BB.text.en.issues.filter(function (i) { return shownIssue(i.id); }).forEach(function (i) { liveTools(i.tools).forEach(function (s) { used[s] = 1; }); });
     var chips = ['<button class="chip" type="button" data-f="all" aria-pressed="' + (tool === "all") + '">' + esc(t.ui.rm.filterAll) + "</button>"]
       .concat(Object.keys(used).map(function (s) { return '<button class="chip" type="button" data-f="' + s + '" aria-pressed="' + (tool === s) + '">' + esc(toolName(s)) + "</button>"; })).join("");
     // An issue disappears once the team release that fixes it is out; until then people on the older version still see it
-    var open = t.issues.filter(function (i) { var rm = issueMeta(i.id).roadmap ? roadmapItem(issueMeta(i.id).roadmap) : null; return !rm || itemState(rm) !== "released"; });
+    var open = t.issues.filter(function (i) { return shownIssue(i.id); });
     var rows = open.filter(function (i) { return tool === "all" || (issueMeta(i.id).tools || []).indexOf(tool) > -1; }).map(function (i) {
       var meta = issueMeta(i.id), rm = meta.roadmap ? roadmapItem(meta.roadmap) : null;
       var plan = rm ? '<p class="plan">' + esc(t.ui.planned) + ': <a href="' + href("roadmap") + "#rm-" + rm.id + '" data-rm="' + rm.id + '">' + esc(rm[state.lang] || rm.en) + "</a> " + esc(t.ui.seeRoadmap) + "</p>" : "";
-      return '<div class="issue" id="issue-' + i.id + '"><div class="tags">' + (meta.tools || []).map(function (s) {
+      return '<div class="issue" id="issue-' + i.id + '"><div class="tags">' + liveTools(meta.tools).map(function (s) {
         return s === "core" ? '<span class="tag">' + esc(toolName(s)) + "</span>" : '<a class="tag" href="' + href("tools", s) + '">' + esc(toolName(s)) + "</a>";
       }).join("") + "</div><h3>" + esc(i.title) + "</h3><p>" + fmt(i.body) + '</p><p class="fix"><b>' + esc(t.ui.workaround) + "</b>" + fmt(i.fix) + "</p>" + plan + "</div>";
     }).join("");
@@ -608,14 +619,14 @@
       return '<button class="chip" type="button" data-s="' + s + '" aria-pressed="' + (filt === s) + '">' + esc(s === "all" ? u.filterAll : u[s]) + "</button>";
     }).join("");
     var toolsUsed = {};
-    BB.roadmap.forEach(function (it) { toolsUsed[it.tool] = 1; });
+    BB.roadmap.forEach(function (it) { toolsUsed[live(it.tool)] = 1; });
     var opts = '<option value="all">' + esc(u.allTools) + "</option>" + Object.keys(toolsUsed).map(function (s) {
       return '<option value="' + s + '"' + (tool === s ? " selected" : "") + ">" + esc(toolName(s)) + "</option>";
     }).join("");
 
     var lists = BB.phases.map(function (ph) {
       var items = BB.roadmap.filter(function (it) {
-        return it.phase === ph.id && (filt === "all" || itemState(it) === filt) && (tool === "all" || it.tool === tool);
+        return it.phase === ph.id && (filt === "all" || itemState(it) === filt) && (tool === "all" || live(it.tool) === tool);
       });
       if (!items.length) return "";
       return '<section class="rm-phase"><h3>' + esc(L(ph)) + (/^\d+$/.test(ph.id) ? " <small>Phase " + ph.id + "</small>" : "") + "</h3>" + items.map(function (it) {
@@ -624,7 +635,7 @@
         else if (s === "ready") stateHtml = "<b>" + esc(u.ready) + "</b>" + esc(u.doneIn) + " " + esc(it.build || "");
         else stateHtml = "<b>" + esc(u[s]) + "</b>";
         return '<div class="rm-item" id="rm-' + it.id + '">' + hex(s, 22) + "<div><h4>" + esc(it[state.lang] || it.en) + "</h4>" + (it.note ? "<p>" + esc(L(it.note)) + "</p>" : "") +
-          '<div class="tags">' + (it.tool === "core" ? '<span class="tag">' + esc(toolName("core")) + "</span>" : '<a class="tag" href="' + href("tools", it.tool) + '">' + esc(toolName(it.tool)) + "</a>") + "</div></div>" +
+          '<div class="tags">' + (live(it.tool) === "core" ? '<span class="tag">' + esc(toolName("core")) + "</span>" : '<a class="tag" href="' + href("tools", it.tool) + '">' + esc(toolName(it.tool)) + "</a>") + "</div></div>" +
           '<div class="rm-state">' + stateHtml + "</div></div>";
       }).join("") + "</section>";
     }).join("") || '<p class="empty">—</p>';
@@ -650,7 +661,7 @@
   function buildIndex(lang) {
     var t = BB.text[lang], out = [];
     var H = function (page, slug, anchor) { return "#/" + lang + "/" + (page || "") + (slug ? "/" + slug : "") + (anchor ? "#" + anchor : ""); };
-    var tn = function (s) { return s === "core" ? t.ui.core : (t.tools[s] ? t.tools[s].name : s); };
+    var tn = function (s) { s = live(s); return s === "core" ? t.ui.core : (t.tools[s] ? t.tools[s].name : s); };
     var add = function (key, kind, title, sub, url, body) {
       title = plain(title); body = plain(body || "");
       out.push({ key: key, kind: kind, title: title, sub: plain(sub || ""), url: url, body: body, t: title.toLowerCase(), x: (title + " " + plain(sub || "") + " " + body).toLowerCase() });
@@ -666,7 +677,7 @@
     (t.finder ? t.finder.tasks : []).forEach(function (k) {
       add("task:" + k.id, "task", k.h, t.finder.title, H("tools", null, "task-" + k.id), k.p + " " + k.tools.map(tn).join(", "));
     });
-    t.issues.forEach(function (i) {
+    t.issues.filter(function (i) { return shownIssue(i.id); }).forEach(function (i) {
       add("issue:" + i.id, "issue", i.title, t.ui.nav.issues, H("issues", null, "issue-" + i.id), i.body + " " + i.fix);
     });
     t.start.steps.forEach(function (s, i) { add("start:" + i, "start", s.h, t.ui.nav.start, H("start"), s.p); });
@@ -913,8 +924,8 @@
   function parse() {
     var parts = location.hash.replace(/^#\/?/, "").split("#")[0].split("/");
     var lang = parts[0], page = parts[1] || "", slug = parts[2] || "";
-    // Level Mapping became a tab of Spatial Parameters in 1.38; old links still lead there
-    if (slug === "level-mapping") slug = "spatial-parameters";
+    // Level Mapping became a tab of Spatial Parameters in 1.38, which Parameter Automation replaced in 2.0
+    if (slug === "level-mapping") slug = "parameter-automation";
     if (LANGS.indexOf(lang) < 0) {
       // Old-style or empty hash: pick a language and keep the rest
       page = lang && PAGES.indexOf(lang) > -1 ? lang : "";
@@ -996,6 +1007,7 @@
 
   function render(keepScroll) {
     var r = parse();
+    if (r.page === "tools" && r.slug && Object.prototype.hasOwnProperty.call(RETIRED, r.slug)) { location.replace("#/" + r.lang + "/tools" + (RETIRED[r.slug] ? "/" + RETIRED[r.slug] : "")); return; }
     // A tool page the team copy doesn't have yet (a ⓘ button in a newer BusyBee) is on the next copy
     if (TEAM && ED.nextUrl && r.page === "tools" && r.slug && !toolMeta(r.slug)) { location.replace(ED.nextUrl + location.search + location.hash); return; }
     var anchor = location.hash.split("#")[2] || "";

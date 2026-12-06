@@ -121,7 +121,7 @@ p { margin: 0 0 1em; }
 .nav { display: flex; gap: 4px; flex: 1; }
 .nav a {
   color: var(--text-2); text-decoration: none; font-size: 0.95rem; font-weight: 500;
-  padding: 8px 11px; border-radius: 8px;
+  padding: 8px 11px; border-radius: 8px; white-space: nowrap;
 }
 .nav a:hover { color: var(--text); background: var(--bg-3); }
 .nav a[aria-current="page"] { color: var(--text); background: var(--honey-wash); }
@@ -137,6 +137,13 @@ p { margin: 0 0 1em; }
 .lang-btn b { font-weight: 600; color: var(--text); }
 .menu-btn { display: none; }
 
+/* Between the phone menu and a wide window the labels stay on one line, so the bar gets a little tighter */
+@media (max-width: 1180px) {
+  .top .wrap { gap: 14px; }
+  .nav { gap: 2px; }
+  .nav a { padding: 8px 8px; }
+}
+@media (max-width: 1000px) { .nav a { padding: 8px 6px; font-size: 0.9rem; } }
 @media (max-width: 920px) {
   .menu-btn { display: inline-flex; }
   .nav {
@@ -412,6 +419,7 @@ p { margin: 0 0 1em; }
 .dot.stable { background: var(--stable); } .dot.beta { background: var(--beta); } .dot.experimental { background: var(--experimental); }
 @media (max-width: 900px) {
   .docs { grid-template-columns: 1fr; padding-top: 20px; }
+  .docs .page-pills::before { left: calc(50% - 50vw); }
   .sidebar { position: static; max-height: none; border: 1px solid var(--line); border-radius: var(--radius); padding: 0; }
   .side-details > summary { display: block; cursor: pointer; padding: 14px 16px; color: var(--text-2); }
   .side-details > summary b { color: var(--text); font-weight: 600; }
@@ -494,9 +502,13 @@ p { margin: 0 0 1em; }
 /* Clips: a small "clip" badge on the corner so people know it moves */
 .figure.clip a { position: relative; }
 .figure.clip a::after {
-  content: "\25B6\00A0clip"; position: absolute; top: 10px; left: 10px; pointer-events: none;
+  content: "clip"; position: absolute; top: 10px; left: 10px; z-index: 1; pointer-events: none;
   font: 600 0.72rem/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: #1a1300;
-  background: var(--honey); padding: 5px 8px 5px 7px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  background: var(--honey); padding: 5px 9px 5px 21px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.figure.clip a::before {
+  content: ""; position: absolute; top: 15px; left: 19px; z-index: 2; pointer-events: none;
+  border-style: solid; border-width: 4px 0 4px 7px; border-color: transparent transparent transparent #1a1300;
 }
 .figure.clip picture { display: block; }
 /* Screen recordings: the same frame and hover as screenshots */
@@ -810,11 +822,13 @@ details.builds li b { color: var(--text); font-weight: 600; font-variant-numeric
 /* ---------- Sticky page pills (Install) ---------- */
 .page-pills { position: sticky; top: 64px; z-index: 15; margin-top: 18px; padding: 10px 0; }
 .page-pills::before {
-  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); pointer-events: none;
   background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: saturate(1.2) blur(8px);
   border-bottom: 1px solid var(--line); opacity: 0; transition: opacity 0.25s;
 }
 .page-pills.stuck::before { opacity: 1; }
+/* Beside the tools sidebar the strip stays in the content column, so it doesn't blur the sidebar either */
+.docs .page-pills::before { left: -14px; }
 .pp-track { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
 .pp-track::-webkit-scrollbar { display: none; }
 .pp-track a {
