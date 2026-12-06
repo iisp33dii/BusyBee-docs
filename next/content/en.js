@@ -453,13 +453,14 @@ BB.text.en = {
         "Under [[2. Clashing Categories In]], choose the model to check against: [[Main Model]], one link or [[All Linked Models]]. Then tick the categories, for example Floors and Walls. Linked or imported 3D DWGs are listed as their own models, \"DWG: name\".",
         "Under [[3. Clash Mode & Tolerance]], pick [[Hard Clash]] or [[Clearance (Soft)]] and set the distance in mm.",
         "Click [[Start]]. The status bar shows how many clashes are new, still there and resolved since the last run with the same settings, and how long the run took.",
-        "Click a result to see both elements. Use [[Zoom 3D]], [[Isolate Elements]], [[3D Bounding Box]] or [[Color Elements]] to look at it. New clashes have a blue NEW badge, and [[New only]] shows just those.",
+        "Click a result to see both elements. Use [[Zoom 3D]], [[Isolate Elements]], [[3D Bounding Box]] or [[Color Elements]] to look at it. New clashes have a blue NEW badge, and [[Filter]] → [[New only]] shows just those.",
         "Click [[Show in view]] to put a red triangle at every listed clash in the view. Click a triangle to jump to that clash in the list. The triangles follow you into other plans, sections and 3D views until you click [[Hide markers]].",
-        "Give clashes a status with the status button, or press 1 to 4 in the list: Open, In Progress, Resolved, Closed. Space closes a clash or opens it again. Add a note if it helps. [[Hide done]] takes resolved and closed clashes out of the list.",
-        "Share the result with [[Export BCF]] or [[Export CSV]], or keep it with [[Save Clashes]]. To keep the setup for next time, type a name in [[Test]] and click Save.",
+        "Give clashes a status with the status button, or press 1 to 4 in the list: Open, In Progress, Resolved, Closed. Space closes a clash or opens it again. Add a note if it helps. [[Filter]] → [[Hide done]] takes resolved and closed clashes out of the list.",
+        "Share the result with [[Export BCF]] or [[Export CSV]], or keep it with [[File]] → [[Save clashes]]. To keep the setup for next time, type a name in [[Test]] and click Save.",
         "To cut openings, filter the list to the clashes you want and click [[Place Openings]]."
       ],
       settings: [
+        ["The clash list", "Each row shows a status dot (amber open, blue in progress, honey resolved, green closed), a short category tag, the type name, the element ID and how deep the clash goes: red from 50 mm, amber from 10 mm. Sort it by depth, name or ID. Hover a row for its full family and type."],
         ["Hard Clash", "Elements overlap by at least the tolerance."],
         ["Clearance (Soft)", "Elements come closer than the distance, even without touching."],
         ["All Linked Models", "In the clashing model list. Checks the primary elements against every loaded link in one run. The lists include categories that only a link has."],
@@ -694,7 +695,7 @@ BB.text.en = {
     "batch-export": {
       name: "Batch Export",
       tagline: "Sheets to PDF and DWG, 3D views to IFC, in one go.",
-      summary: "Exports the ticked sheets to PDF (one per sheet or all in one) and DWG, and the ticked 3D views to IFC. File names come from a pattern such as `{SheetNumber}_{SheetName}`, so the files are named the same way every time.",
+      summary: "Exports the ticked sheets to PDF (one per sheet or all in one) and DWG, and the ticked 3D views to IFC. File names come from a naming: the office standard that ships with BusyBee, or your own pattern such as `{SheetNumber}_{SheetName}`, so the files are named the same way every time.",
       when: [
         "Sending a plan set to a client or contractor.",
         "Sending only the sheets of the latest revision.",
@@ -703,11 +704,14 @@ BB.text.en = {
       steps: [
         "Open [[Batch Export]] and tick sheets, or pick a Revit sheet set or a revision to tick its sheets.",
         "Choose the formats: [[One PDF per sheet]] or [[All sheets in one PDF]], DWG with a [[Setup]], [[IFC (3D views)]].",
-        "Check the file name patterns and choose a folder.",
+        "Pick the naming above the pattern, for example [[Office standard (PP_ALG)]], and check the preview of three sheets; it warns about empty values. Choose a folder.",
         "Click [[Export … files]]. Files that already exist are listed before they are replaced."
       ],
       settings: [
-        ["File names", "`{SheetNumber}` `{SheetName}` `{Revision}` `{RevisionDate}` `{Project}` `{ProjectNumber}` `{Date}` `{Model}` `{ViewName}`, or any sheet, view or project parameter in braces. Characters Windows doesn't allow are removed."],
+        ["Office standard", "`{PP_ALG_Planausgabedatum}_{PP_ALG_Projektnummer}_{PP_ALG_Leistungsphase}_{Plannummer}-{PP_ALG_Index}_{PP_ALG_Planart}_{PP_ALG_Planebene}_{Planname}`, plus `_VZ` when `PP_ALG_Vorabzug` is Yes. Values come from the sheet first, then from its title block."],
+        ["Your own namings", "Duplicate (⧉), rename (✎) and delete (✕) them. [[Suffixes…]] sets Yes/No parameters that add text to the end of the name. ↓ imports the naming rule of a PDF export setup in the model."],
+        ["IFC setup", "One of the model's IFC export setups (Export → IFC → Modify setup), or BusyBee's own version and base quantities."],
+        ["Patterns", "`{SheetNumber}` `{SheetName}` `{Revision}` `{RevisionDate}` `{Project}` `{ProjectNumber}` `{Date}` `{Model}` `{ViewName}`, or any sheet, view or project parameter in braces. Characters Windows doesn't allow are removed."],
         ["Setup", "The DWG export setup saved in the project, with layers, colours and units."],
         ["A subfolder per format", "Puts PDF, DWG and IFC files in their own subfolders."]
       ],
@@ -747,11 +751,12 @@ BB.text.en = {
 
     "quick-sections": {
       name: "Quick sections",
-      tagline: "Drag a rectangle in a plan and get a section.",
-      summary: "Drag a rectangle in a plan and you get a section along the edge where you started, looking the way you dragged, as deep as the rectangle and as high as the plan's view range. [[Section ↔]] runs left to right, [[Section ↕]] up and down. Each user has one of each, named `HS - <your name>` and `VS - <your name>`, and it is moved every time.",
+      tagline: "Drag a rectangle in a plan and get a section, straight or at an angle.",
+      summary: "Drag a rectangle in a plan and you get a section along the edge where you started, looking the way you dragged, as deep as the rectangle and as high as the plan's view range. [[Section ↔]] runs left to right, [[Section ↕]] up and down. [[Section ∠]] takes two clicks and runs along that line, turned to the nearest 45°. Each user has one of each, named `HS - <your name>`, `VS - <your name>` and `AS - <your name>`, and it is moved every time.",
       when: [
         "A quick look through a shaft or a ceiling void.",
-        "Checking heights at one spot without setting up a new view."
+        "Checking heights at one spot without setting up a new view.",
+        "A section along a run that isn't parallel to the grid."
       ],
       steps: [
         "Open a floor, ceiling or structural plan.",
@@ -759,7 +764,10 @@ BB.text.en = {
         "Click the first corner where the section line should be, then drag towards where the section should look.",
         "The section opens. Next time, the same section moves to the new place."
       ],
-      settings: [],
+      settings: [
+        ["Section ∠", "Click two points in a plan. The section looks to the left of the direction you clicked, like Revit's own; flip it with Revit's arrow. 3 m deep, as high as the plan's view range."],
+        ["Ctrl-click Section ∠", "Sets the angle step (45°, 30°, 15°, 5° or any angle) and the depth."]
+      ],
       tips: [
         "Shift-click the button to pick the view template the sections get before you draw. The choice is remembered.",
         "Duplicate the section if you want to keep it: the next quick section moves it."
@@ -1081,10 +1089,15 @@ BB.text.en = {
         "[[Settings]], [[Visibility]], [[Filters]] and [[Links]] show one template per column. Change cells, or select rows and set them in all columns at once. Click a square to set colours, patterns, line weight, halftone and transparency.",
         "Check the waiting bar at the bottom (hover for the list) and click [[Apply changes]]. It is one undo step.",
         "[[Health]] finds what needs tidying and has a fix button on every line. [[Apply]] picks views, shows what they get and assigns, finds drift or resets.",
-        "[[Standards]] saves templates into a shared library file, compares a project with it and brings templates in line. [[History]] undoes any earlier change."
+        "[[Standards]] saves templates into a shared library file, compares a project with it and brings templates in line. [[History]] undoes any earlier change.",
+        "Switch to [[Views]] at the top left to work on views instead: the same tabs show views as columns, for everything their template leaves free."
       ],
       settings: [
         ["Compare", "Any number of templates side by side, only the rows that differ."],
+        ["Views mode", "Filter views by name first (contains, starts with or regex; `-word` leaves out), then type, level, template, sheet, phase and discipline. What a view's template sets is hidden; [[Show controlled]] shows it greyed."],
+        ["From a view", "[[New template]] makes a template from the highlighted view. [[Into template…]] puts the view's values into a template as waiting changes, to check before applying. [[Release…]] stops the view's template controlling chosen settings."],
+        ["Saved filters", "Type a name and [[Save]] to keep the view filters; pick it later to fill them again."],
+        ["CAD", "Each imported or linked DWG, DXF or DGN per column, its visibility and look. [[Layers]] adds its layers as rows; [[Only these]] shows the selected files and hides the others."],
         ["Copy from", "Copies selected settings from one template to the others straight away, including what the V/G settings stand for and the view range."],
         ["Filters", "Add a filter row to put a filter into many templates; Order… sets the filter order in all of them."],
         ["Actions", "Show me (open a view that uses the template, or try it on the current view), create from the current view, rename with preview, duplicate with swapped filters, merge into another template, copy to another model, delete."],
@@ -1266,6 +1279,30 @@ BB.text.en = {
       shots: []
     },
 
+    "rotate-fitting": {
+      name: "Rotate fitting",
+      tagline: "Turn tees, elbows and valves around their run or branch, in plan or 3D.",
+      summary: "Turns the selected fittings and accessories (tees, elbows, valves; on pipes, ducts, cable trays and conduits) by any angle around their main run or their branch, without drawing a section. Connectors on the axis stay connected. Each press is one undo step, and the footer shows the total turn.",
+      when: [
+        "A tee's branch points down but should go up or to the side.",
+        "An elbow at the end of a run should swing to another direction.",
+        "A valve's handle is on the wrong side."
+      ],
+      steps: [
+        "Select fittings or accessories in Revit.",
+        "Click [[Rotate fitting]] in the Routing group on the MEP tab, or in the Routing pull-down on the ribbon.",
+        "Click −90° … +90°, or type an angle and click ↺ or ↻. Each press turns the selection once.",
+        "[[Back to 0°]] turns the same selection back to where it started."
+      ],
+      settings: [
+        ["Around", "Main run: the line through the two opposite connectors (a tee's run, a valve's pipe); an elbow turns around the pipe it hangs on. Branch: the axis of the connector beside the run."],
+        ["Turn the branch pipe with it", "On: pipes or ducts on the swinging connectors turn with it; their far ends come loose. Off: they stay, and the fitting's end is left open."]
+      ],
+      tips: ["Ctrl+Z undoes one press at a time."],
+      issues: [],
+      shots: []
+    },
+
     "align-elements": {
       name: "Align",
       tagline: "Align, distribute and space the selected elements by their outlines in the view.",
@@ -1331,6 +1368,36 @@ BB.text.en = {
         ["Undo", "One undo step for Combine, one for Divide."]
       ],
       tips: ["The target keeps its system type and settings. Give it the new name in the same step to keep schedules tidy."],
+      issues: [],
+      shots: []
+    },
+
+    "insulation": {
+      name: "Insulation",
+      tagline: "Check every pipe and duct for the insulation its system needs, and fix it.",
+      summary: "Reads every pipe, duct, fitting, accessory and flex part, works out whether it is in a heated room, an unheated room or a shaft (from spaces, rooms or rooms of a linked model) and compares its insulation with the rule of its system: the GEG table (Anlage 8) times a percentage, one fixed thickness, or a thickness by room. Missing, too thin and wrong insulation is added or corrected in one undo step.",
+      when: [
+        "Before handing over a model: are all heating, hot water and chilled water pipes insulated, and thick enough?",
+        "Cold drinking water needs 4, 9 or 13 mm depending on where the pipe runs.",
+        "Outdoor and exhaust air ducts need insulation everywhere, supply and extract air only in unheated rooms."
+      ],
+      steps: [
+        "Click [[Insulation]] in the Systems & spaces group on the MEP tab or on the ribbon.",
+        "On [[Setup]], check the rule of each system. New systems get defaults from the office template; [[Save]] keeps them for every model.",
+        "On [[Check]], click [[Check model]]. The list shows the problems; [[All elements]] shows every element.",
+        "Fixable rows are ticked. Click [[Fix ticked]] and confirm. [[Select in Revit]] or a double-click shows an element; [[Excel]] saves the list.",
+        "[[Colour in view]] colours the listed elements by status (green fine, amber more than needed, orange wrong type, red missing or too thin); [[Clear colours]] puts the old look back. [[BCF]] saves the problems as one topic per system and status."
+      ],
+      settings: [
+        ["Action", "Fix: problems can be fixed. Check only: shown, never changed. Ignore: the system isn't checked (waste water, sprinkler, smoke extraction)."],
+        ["Rule", "GEG: thickness from the table by inner diameter × %. Fixed: one thickness. By room: heated, unheated and shaft thickness; 0 = none needed."],
+        ["λ", "For GEG rules: the insulation type's thermal conductivity. The table is for 0.035; another value converts the thickness to the same heat loss from the pipe's outer diameter. 0 = 0.035."],
+        ["Remove where none is needed", "Off: insulation where the rule asks for none is only listed. On: Fix deletes it."],
+        ["Open… / Save as…", "The settings as a file, e.g. in the project folder, so the team checks with the same rules."],
+        ["Rooms", "Room or space names with the shaft words are shafts, with the unheated words unheated. Unconditioned spaces count as unheated. Pipes in ceiling voids are checked lower down."],
+        ["Undo", "One undo step for every fix."]
+      ],
+      tips: ["The defaults are suggestions until the HVAC planners confirm them: change them on Setup, they are saved for every model.", "Thicker than needed is shown but never made thinner."],
       issues: [],
       shots: []
     },
@@ -1440,27 +1507,34 @@ BB.text.en = {
 
     "wrong-level": {
       name: "Wrong level",
-      tagline: "Find elements hung from another level than the one they sit on, and give them the right one.",
-      summary: "Lists elements whose level isn't the one they're on, such as a duct on level 0 with a 9 m offset that really runs under level 2. Schedules, filters by level and Spatial-style level values all go wrong for them. Give them the right level and they stay exactly where they are: only the level and the offset change.",
+      tagline: "Move MEP elements on the wrong level to the levels you pick, in checked steps, without moving anything.",
+      summary: "Finds pipes, ducts, cable trays, fittings, accessories and equipment whose level isn't the one they hang under, e.g. a duct on level 0 with a 9 m offset that really runs under level 2. You pick the target levels; each element goes to the highest ticked level at or below it. The changes run in steps: the level and the height above it change together, so nothing moves, and connected runs change together, so nothing disconnects. After each try the tool checks positions, connections, new warnings and errors, rolls back the elements that caused one and lists them.",
       when: [
+        "A big MEP model has thousands of elements on the wrong level and fixing them all at once is too risky.",
         "Schedules per level list ducts and pipes from the floor above.",
-        "A model copied in from elsewhere has everything on level 0 with large offsets.",
+        "Elements sit on helper levels (e.g. finished floor levels) that should go.",
         "Before writing storey values into parameters."
       ],
       steps: [
-        "Click [[Wrong level]] in the Inspect group on the Checks tab or on the ribbon.",
-        "Choose the active view, the whole model or the selection, and a tolerance. Click [[Check]].",
-        "Each row shows the level now, how far above it the element is, and the level it sits on. Double-click or [[Show]] to look at one; [[Select in Revit]] selects the ticked ones.",
-        "Click [[Give them the right level]] for the ticked rows. One undo step."
+        "Click [[Wrong level]] in the Inspect group on the Checks tab or on the ribbon. The window opens full size.",
+        "On [[Levels]], tick the target levels, choose the disciplines, tolerance and elements per step. Click [[Find elements]].",
+        "[[Steps]] shows the plan: single elements first, by category and level, then connected runs. Colour your own 3D view by the new level to check it.",
+        "Select a step to see its groups: each connected run is one group, single elements of one category and level change another. Pick a [[New level]] per group if the proposal is wrong, or untick a group to leave it where it is.",
+        "Click [[Run step 1]]. Check the result in the list and in the view, then run the next step. [[Undo selected step]] puts a step back, also after saving.",
+        "[[Problems]] lists every element that kept its level, with the reason. Fix them by hand and find the elements again."
       ],
       settings: [
-        ["Tolerance", "How far an element may start below its level and still count as on it, for a sloped pipe or a step. 100 mm by default."],
-        ["Where an element sits", "Floors, beams, foundations and roofs count from their top, everything else from its bottom."],
-        ["Left alone", "Hosted, pinned and grouped elements are listed with a note but not changed."]
+        ["Target levels", "The levels elements may end up on. Remembered per model."],
+        ["Elements per step", "500 by default. A connected run bigger than that gets a step of its own."],
+        ["New level", "Per group: Proposed (what the check found) or any level of the model. The height after the change shows at once, in yellow when it differs from the proposal. [[Back to proposed]] resets the step."],
+        ["Skip groups", "Untick a group and the step leaves its elements on their level (\"Skipped\"). [[Check All]] and [[Uncheck All]] sit above the groups. Groups that already moved are greyed."],
+        ["Tolerance", "How far an element may reach below a level and still count as on it, e.g. a pipe in the slab. 100 mm by default. The bottom of the element counts."],
+        ["Left alone", "Hosted, pinned, grouped, nested and design option elements, fabrication parts and elements owned by someone else are listed, never changed."],
+        ["Log", "Every change goes into a CSV file per model and day in %APPDATA%\\BusyBee\\WrongLevel."]
       ],
-      tips: [],
+      tips: ["Save or sync first and ask everyone else to stop working in the model while you run the steps.", "Each step is one Revit undo step. After Ctrl+Z, click Find elements again so the list matches the model."],
       issues: [],
-      shots: [{ src: "wrong-level.webp", alt: "Wrong level: ducts and fan coil units on level 0 and 1 that sit on level 2, two rows that can't be changed here" }]
+      shots: [{ src: "wrong-level.webp", alt: "Wrong level: the plan in four steps, the first one done with one element rolled back, and the view coloured by the new level" }]
     },
 
     "point-clouds": {
@@ -1589,7 +1663,7 @@ BB.text.en = {
     { id: "clash-one-link", tools: ["clash-detection"], roadmap: "clash-links",
       title: "One linked model per clash run",
       body: "You can check the main model against itself or against one linked model. Link against link, or all links at once, isn't possible yet.",
-      fix: "Run once per link and save each result with Save Clashes." },
+      fix: "Run once per link and save each result with File → Save clashes." },
     { id: "clash-no-bcf", tools: ["clash-detection"], roadmap: "clash-bcf",
       title: "No BCF export yet",
       body: "Clash results can be exported as CSV or saved as a BusyBee file, not as BCF.",

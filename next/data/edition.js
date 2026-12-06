@@ -3,7 +3,7 @@ window.BB = window.BB || {};
 
 BB.edition = {
   kind: "next",
-  build: "1.99.0",
+  build: "2.0.0",
   teamUrl: "../",
   nextUrl: "./"
 };

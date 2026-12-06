@@ -6,6 +6,8 @@
   var PAGES = ["", "install", "start", "tools", "issues", "changelog", "roadmap"];
   var main = document.getElementById("main");
   var state = { lang: "en", page: "", slug: "" };
+  // The router decides where to scroll (top, or the section in the link), also after a reload
+  try { history.scrollRestoration = "manual"; } catch (e) {}
 
   // ---------- helpers ----------
   function esc(s) {
@@ -13,13 +15,21 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  // {version} -> the newest team release, so examples in the text never go stale
+  function ver() { var r = latest(); return r ? r.version : "x.y.z"; }
   // [[Label]] -> UI label, `code` -> code
   function fmt(s) {
-    return esc(s)
+    return esc(s).replace(/\{version\}/g, ver())
       .replace(/\[\[(.+?)\]\]/g, '<span class="ui">$1</span>')
       .replace(/`([^`]+)`/g, "<code>$1</code>");
   }
-  function plain(s) { return String(s || "").replace(/\[\[(.+?)\]\]/g, "$1").replace(/`/g, ""); }
+  function plain(s) { return String(s || "").replace(/\{version\}/g, ver()).replace(/\[\[(.+?)\]\]/g, "$1").replace(/`/g, ""); }
+  // Heading text -> a readable, stable anchor ("Options explained" -> options-explained, "Größe" -> grosse)
+  function slugify(s) {
+    return String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+  }
+  function route() { return "#/" + state.lang + "/" + state.page + (state.slug ? "/" + state.slug : ""); }
   function T() { return BB.text[state.lang]; }
   function L(obj) { return obj ? (obj[state.lang] || obj.en || "") : ""; }
   function href(page, slug) { return "#/" + state.lang + "/" + (page || "") + (slug ? "/" + slug : ""); }
@@ -54,6 +64,22 @@
   function toolName(slug) { return slug === "core" ? T().ui.core : (T().tools[slug] ? T().tools[slug].name : slug); }
   function pill(status) {
     return '<span class="pill ' + status + '"><i aria-hidden="true"></i>' + esc(T().ui.status[status]) + "</span>";
+  }
+
+  // ---------- team version / next version ----------
+  // The site is published twice (see data/edition.js): the team copy at the root and the next copy under next/.
+  var ED = BB.edition || { kind: "next" };
+  var TEAM = ED.kind === "team";
+  // A tool whose `since` is newer than the newest team release isn't in the team's BusyBee yet
+  function unreleased(m) { var r = latest(); return !!(m && m.since && (!r || cmpVer(m.since, r.version) > 0)); }
+  // The team copy never shows such tools, even when it was published from a newer site\
+  if (TEAM) BB.tools = BB.tools.filter(function (m) { return !unreleased(m); });
+  // The same page in the other copy; a tool the team doesn't have yet leads to the tool list there
+  function otherCopy() {
+    var url = TEAM ? ED.nextUrl : ED.teamUrl;
+    var hash = location.hash || route();
+    if (!TEAM && state.page === "tools" && state.slug && unreleased(toolMeta(state.slug))) hash = href("tools");
+    return (url || "") + hash;
   }
   // ---------- honeycomb cells ----------
   // One cell is a unit hexagon scaled to r. Released cells are solid honey, ready ones glow,
@@ -126,8 +152,30 @@
     sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
-    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>',
+    flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
   };
+
+  // ---------- tool history ----------
+  // Every release highlight that names a tool, newest first
+  function toolHistory(slug) {
+    var out = [];
+    releasesSorted().forEach(function (r) { r.highlights.forEach(function (h) { if (h.tool === slug) out.push({ r: r, h: h }); }); });
+    return out;
+  }
+  // "New" when the latest release introduced the tool, "Updated" when it changed it
+  function toolBadge(slug) {
+    if (!TEAM && unreleased(toolMeta(slug))) {
+      return '<span class="badge next" title="' + esc(T().ui.edition.badgeTip) + '">' + esc(T().ui.edition.badge) + "</span>";
+    }
+    var r = latest(); if (!r) return "";
+    var mine = r.highlights.filter(function (h) { return h.tool === slug; });
+    if (!mine.length) return "";
+    var isNew = mine.some(function (h) { return h.type === "new"; }) && toolHistory(slug).every(function (x) { return x.r === r; });
+    return '<span class="badge ' + (isNew ? "new" : "upd") + '">' + esc(isNew ? T().ui.newBadge : T().ui.changedBadge) + "</span>";
+  }
 
   // ---------- chrome ----------
   function renderChrome() {
@@ -149,16 +197,42 @@
     lang.innerHTML = '<b>' + other.toUpperCase() + '</b><span class="visually-hidden"> ' + esc(t.langSwitch) + "</span>";
 
     var light = document.documentElement.dataset.theme === "light";
+    var fb = document.getElementById("find-btn");
+    var mac = /Mac|iPhone|iPad/.test(navigator.platform || "");
+    fb.innerHTML = icons.search + '<span class="fb-label">' + esc(t.find.button) + '</span><kbd aria-hidden="true">' + (mac ? "⌘" : "Ctrl") + " K</kbd>";
+    fb.setAttribute("aria-label", t.find.label);
+    fb.setAttribute("title", t.find.label + " (" + (mac ? "⌘" : "Ctrl") + "+K)");
+    var fbk = document.getElementById("fb-open");
+    fbk.innerHTML = icons.flag + esc(t.feedback.button);
+
     var th = document.getElementById("theme");
     th.innerHTML = (light ? icons.moon : icons.sun) + '<span class="visually-hidden">' + esc(light ? t.theme.toDark : t.theme.toLight) + "</span>";
     th.setAttribute("title", light ? t.theme.toDark : t.theme.toLight);
 
     document.getElementById("menu-label").textContent = t.menu;
     document.getElementById("foot-note").textContent = t.footer;
-    var r = latest();
-    document.getElementById("foot-ver").innerHTML = r ? '<a class="ver-pill" href="' + href("changelog") + '">' + hex("released", 14) + esc(t.teamRelease + " " + r.version) + "</a>" +
-      '<span class="foot-date">' + esc(t.updated + " " + r.version + ", " + fmtDate(r.date)) + "</span>" : "";
+    var r = latest(), e = t.edition;
+    var team = r ? '<a class="ver-pill" href="' + (TEAM ? href("changelog") : esc(otherCopy())) + '">' + hex("released", 14) + esc(t.teamRelease + " " + r.version) + "</a>" : "";
+    document.getElementById("foot-ver").innerHTML = TEAM
+      ? team + (r ? '<span class="foot-date">' + esc(t.updated + " " + r.version + ", " + fmtDate(r.date)) + "</span>" : "") +
+        '<a class="foot-next" href="' + esc(otherCopy()) + '">' + hex("in-progress", 14) + esc(e.footerNext) + icons.arrow + "</a>"
+      : '<span class="ver-pill dev">' + hex("in-progress", 14) + esc(e.devBuild + (ED.build ? " " + ED.build : "")) + "</span>" + team;
     document.getElementById("foot-brand").setAttribute("href", href(""));
+    renderEdition();
+  }
+
+  // The bar above the header on the next copy: what this is, and a switch to the team copy
+  function renderEdition() {
+    var bar = document.getElementById("edition"), e = T().ui.edition;
+    if (TEAM) { bar.hidden = true; bar.innerHTML = ""; return; }
+    bar.hidden = false;
+    bar.innerHTML = '<div class="wrap"><p class="ed-note">' + hex("in-progress", 18) + "<b>" + esc(e.next) + "</b>" +
+      (ED.build ? '<span class="ed-build">' + esc(e.build + " " + ED.build) + "</span>" : "") +
+      "<span>" + esc(e.note) + "</span></p>" +
+      '<nav class="ed-switch" aria-label="' + esc(e.switchLabel) + '">' +
+        '<a href="' + esc(otherCopy()) + '">' + esc(plain(e.toTeam)) + "</a>" +
+        '<a href="' + href(state.page, state.slug) + '" aria-current="page">' + esc(e.nextShort) + "</a>" +
+      "</nav></div>";
   }
 
   // ---------- pages ----------
@@ -167,7 +241,7 @@
     var groups = ["automation", "audit", "utility"].map(function (g) {
       var rows = BB.tools.filter(function (x) { return x.group === g; }).map(function (x) {
         var d = t.tools[x.slug];
-        return '<a class="tool-row" href="' + href("tools", x.slug) + '"><span class="tool-name"><span>' + esc(d.name) + "</span>" + pill(x.status) + '</span><span class="tool-tag">' + esc(d.tagline) + "</span></a>";
+        return '<a class="tool-row" href="' + href("tools", x.slug) + '"><span class="tool-name"><span>' + esc(d.name) + "</span>" + toolBadge(x.slug) + pill(x.status) + '</span><span class="tool-tag">' + esc(d.tagline) + "</span></a>";
       }).join("");
       var count = BB.tools.filter(function (x) { return x.group === g; }).length;
       return '<div class="group"><h3>' + hex("released", 18) + "<span>" + esc(t.ui.groups[g]) + '</span><span class="g-count">' + count + "</span></h3>" + rows + "</div>";
@@ -209,7 +283,9 @@
     var t = T(), de = state.lang === "de";
     var shots = [
       { cls: "health", img: "health-dashboard.webp", w: 1287, h: 795, link: href("tools", "model-health"), label: toolName("model-health") },
-      { cls: "loin", img: "loin-dashboard.webp", w: 1278, h: 782, link: href("tools", "loin-check"), label: toolName("loin-check") },
+      // The team copy still has LOIN Check; the next copy shows its replacement, Model Check's LOIN matrix
+      TEAM ? { cls: "loin", img: "loin-dashboard.webp", w: 1278, h: 782, link: href("tools", "loin-check"), label: toolName("loin-check") }
+           : { cls: "loin", img: "model-check.webp", w: 1600, h: 900, link: href("tools", "model-check"), label: toolName("model-check") },
       { cls: "clash", img: "clash.webp", w: 1326, h: 787, link: href("tools", "clash-detection"), label: toolName("clash-detection") },
       { cls: "pane", img: de ? "pane-de.webp" : "pane.webp", w: 445, h: 1141, link: href("start"), label: t.home.paneLabel }
     ];
@@ -332,7 +408,7 @@
     var t = T();
     var open = window.matchMedia("(min-width: 901px)").matches || !state.slug ? " open" : "";
     var cur = state.slug && t.tools[state.slug] ? t.tools[state.slug].name : t.ui.nav.tools;
-    return '<aside class="sidebar" aria-label="' + esc(t.ui.nav.tools) + '"><details class="side-details"' + open + '><summary>' + esc(t.ui.nav.tools) + ": <b>" + esc(cur) + "</b></summary>" + ["basics", "automation", "audit", "utility"].map(function (g) {
+    return '<aside class="sidebar" aria-label="' + esc(t.ui.nav.tools) + '"><details class="side-details"' + open + '><summary>' + esc(t.ui.nav.tools) + ": <b>" + esc(cur) + "</b></summary>" + ["basics", "automation", "audit", "utility", "legacy"].map(function (g) {
       return "<h4>" + esc(t.ui.groups[g]) + '</h4><div class="sidebar-list">' + BB.tools.filter(function (x) { return x.group === g; }).map(function (x) {
         var cur = state.slug === x.slug ? ' aria-current="page"' : "";
         return '<a href="' + href("tools", x.slug) + '"' + cur + "><span>" + esc(t.tools[x.slug].name) + '</span><span class="dot ' + x.status + '" title="' + esc(t.ui.status[x.status]) + '"></span></a>';
@@ -351,10 +427,10 @@
       var thumb = x.clip ? '<div class="tc-shot"><video src="assets/clip/' + x.clip + '" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>'
         : shot ? '<div class="tc-shot"><img src="assets/img/' + shot + '" alt="" loading="lazy" decoding="async"></div>'
         : '<div class="tc-shot empty" aria-hidden="true">' + hex("released", 44) + "</div>";
-      return '<a class="tool-card" href="' + href("tools", x.slug) + '">' + thumb + '<div class="tc-body"><div class="row"><h3>' + esc(d.name) + "</h3>" + pill(x.status) + "</div><p>" + esc(d.tagline) + "</p></div></a>";
+      return '<a class="tool-card" href="' + href("tools", x.slug) + '">' + thumb + '<div class="tc-body"><div class="row"><h3>' + esc(d.name) + '</h3><span class="tc-pills">' + toolBadge(x.slug) + pill(x.status) + "</span></div><p>" + esc(d.tagline) + "</p></div></a>";
     };
     // One section per group, so the utilities don't get lost between the big tools
-    var cards = ["basics", "automation", "audit", "utility"].map(function (g) {
+    var cards = ["basics", "automation", "audit", "utility", "legacy"].map(function (g) {
       var list = BB.tools.filter(function (x) { return x.group === g; });
       return '<section class="tool-group" id="group-' + g + '"><h2>' + hex("released", 20) + "<span>" + esc(t.ui.groups[g]) + '</span><span class="g-count">' + list.length + "</span></h2>" +
         '<div class="tool-grid">' + list.map(card).join("") + "</div></section>";
@@ -364,12 +440,57 @@
       '<div class="search" role="search"><label class="visually-hidden" for="q">' + esc(t.ui.search) + "</label>" + icons.search +
       '<input id="q" type="search" autocomplete="off" placeholder="' + esc(t.ui.searchPlaceholder) + '"></div>' +
       '<ul class="results" id="results" aria-live="polite"></ul>' +
-      statusLegend() + '<div id="tool-grid">' + cards + "</div></div></div>";
+      '<div id="tool-grid">' + finder() + statusLegend() + cards + recipes() + "</div></div></div>";
+  }
+
+  // "Which tool do I need?": one button per job; the panel lists the tools for the picked one
+  function finder() {
+    var f = T().finder;
+    if (!f) return "";
+    var cur = state.task || f.tasks[0].id;
+    var tabs = f.tasks.map(function (k) {
+      return '<button class="task" type="button" id="task-' + k.id + '" data-task="' + k.id + '" aria-pressed="' + (k.id === cur) + '">' + hex(k.id === cur ? "released" : "planned", 18) + "<span>" + esc(k.h) + "</span></button>";
+    }).join("");
+    return '<section class="finder" aria-labelledby="finder-h"><span class="eyebrow">' + esc(f.eyebrow) + '</span><h2 id="finder-h">' + esc(f.title) + "</h2>" +
+      '<p class="muted">' + esc(f.lead) + '</p><div class="finder-grid"><div class="tasks" role="group" aria-label="' + esc(f.title) + '">' + tabs + "</div>" +
+      '<div class="task-panel" id="task-panel" aria-live="polite">' + taskPanel(cur) + "</div></div></section>";
+  }
+  function taskPanel(id) {
+    var f = T().finder, k = f.tasks.filter(function (x) { return x.id === id; })[0] || f.tasks[0];
+    return '<p class="task-lead">' + esc(k.p) + '</p><ol class="task-tools">' + k.tools.filter(toolMeta).map(function (s, i) {
+      var m = toolMeta(s), d = T().tools[s];
+      return '<li style="--i:' + i + '"><a href="' + href("tools", s) + '"><span class="tt-num" aria-hidden="true">' + (i + 1) + '</span><span class="tt-body"><b>' + esc(d.name) + "</b>" + pill(m.status) +
+        "<span>" + esc(d.tagline) + "</span></span>" + icons.arrow + "</a></li>";
+    }).join("") + "</ol>";
+  }
+  function recipes() {
+    var f = T().finder;
+    if (!f || !f.recipes) return "";
+    return '<section class="recipes" aria-labelledby="recipes-h"><h2 id="recipes-h">' + hex("released", 20) + "<span>" + esc(f.recipesTitle) + '</span></h2><p class="muted">' + esc(f.recipesLead) + '</p><div class="recipe-grid">' +
+      f.recipes.map(function (r) {
+        return '<article class="recipe" id="recipe-' + r.id + '"><h3>' + esc(r.h) + '</h3><p class="muted">' + esc(r.p) + '</p><ol>' + r.steps.map(function (s) {
+          return '<li><a href="' + href("tools", s.tool) + '">' + esc(toolName(s.tool)) + "</a><p>" + fmt(s.p) + "</p></li>";
+        }).join("") + "</ol></article>";
+      }).join("") + "</div></section>";
+  }
+
+  // ---------- page not found ----------
+  function pageLost() {
+    var l = T().ui.lost;
+    return '<section class="lost"><div class="wrap"><div class="lost-hex" aria-hidden="true">' + hex("planned", 120) + "<b>404</b></div>" +
+      "<h1>" + esc(l.title) + '</h1><p class="lead">' + esc(l.lead) + "</p>" +
+      '<button class="btn btn-primary" type="button" data-find="' + esc(lostQuery()) + '">' + icons.search + esc(T().ui.find.button) + "</button>" +
+      '<div class="lost-links"><a href="' + href("") + '">' + esc(l.home) + '</a><a href="' + href("tools") + '">' + esc(l.tools) + '</a><a href="' + href("issues") + '">' + esc(l.issues) + "</a></div></div></section>";
+  }
+  // The words of a broken address make a fair first search: #/en/clash-detecton -> "clash detecton"
+  function lostQuery() {
+    var parts = location.hash.replace(/^#\/?/, "").split("#")[0].split("/").slice(1);
+    return parts.filter(function (p) { return p && p !== "tools"; }).join(" ").replace(/[-_]+/g, " ").trim();
   }
 
   function pageTool(slug) {
     var t = T(), d = t.tools[slug], m = toolMeta(slug);
-    if (!d || !m) return '<div class="wrap docs">' + sidebar() + '<div class="article"><p class="empty">' + esc(t.ui.notFound) + "</p></div></div>";
+    if (!d || !m) return pageLost();
     var idx = BB.tools.indexOf(m), prev = BB.tools[idx - 1], next = BB.tools[idx + 1];
     var shots = (d.shots || []).map(function (s, i) {
       // A screen recording (mp4 in assets/clip): loops silently; with reduced motion it stands on its
@@ -391,7 +512,14 @@
     });
     var list = function (arr) { return arr && arr.length ? "<ul>" + arr.map(function (x) { return "<li>" + fmt(x) + "</li>"; }).join("") + "</ul>" : ""; };
     var steps = '<ol class="steps">' + d.steps.map(function (x) { return "<li><p style=\"color:var(--text)\">" + fmt(x) + "</p></li>"; }).join("") + "</ol>";
-    var defs = d.settings && d.settings.length ? '<dl class="defs">' + d.settings.map(function (x) { return "<div><dt>" + fmt(x[0]) + "</dt><dd>" + fmt(x[1]) + "</dd></div>"; }).join("") + "</dl>" : "";
+    // Each option gets its own anchor, so search results and colleagues can point straight at it
+    var defs = d.settings && d.settings.length ? '<dl class="defs">' + d.settings.map(function (x) { return '<div id="opt-' + slugify(plain(x[0])) + '"><dt>' + fmt(x[0]) + "</dt><dd>" + fmt(x[1]) + "</dd></div>"; }).join("") + "</dl>" : "";
+    var hist = toolHistory(slug);
+    var updated = hist.length ? '<span class="updated-in">' + esc(t.ui.updatedIn) + ' <a href="' + href("changelog") + "#v" + esc(hist[0].r.version) + '">' + esc(hist[0].r.version) + "</a></span>" : "";
+    var history = hist.length ? "<h2>" + esc(t.ui.history) + '</h2><p class="muted">' + esc(t.ui.historyLead) + '</p><ul class="hl-list tool-history">' + hist.map(function (x) {
+      return '<li><span class="hl-type ' + x.h.type + '">' + esc(t.ui.highlightType[x.h.type]) + "</span><span>" + fmt(x.h[state.lang] || x.h.en) +
+        ' <a class="tag" href="' + href("changelog") + "#v" + esc(x.r.version) + '">' + esc(x.r.version) + "</a></span></li>";
+    }).join("") + "</ul>" : "";
     // Issues fixed in a team release drop off the tool page, like on the Known issues page
     var issues = (d.issues || []).filter(function (id) { var rm = issueMeta(id).roadmap ? roadmapItem(issueMeta(id).roadmap) : null; return !rm || itemState(rm) !== "released"; }).map(function (id) {
       var it = issueText(id); if (!it) return "";
@@ -402,7 +530,7 @@
     return '<div class="wrap docs">' + sidebar() + '<article class="article">' +
       "<h1>" + esc(d.name) + '</h1><p class="tagline">' + esc(d.tagline) + "</p>" +
       '<div class="meta">' + pill(m.status) + m.revit.map(function (v) { return '<span class="tag">Revit ' + v + "</span>"; }).join("") +
-        '<span class="status-help">' + esc(t.ui.statusHelp[m.status]) + "</span></div>" +
+        '<span class="status-help">' + esc(t.ui.statusHelp[m.status]) + "</span>" + updated + "</div>" +
       "<p>" + fmt(d.summary) + "</p>" +
       (shots[0] || "") +
       "<h2>" + esc(t.ui.whenToUse) + "</h2>" + list(d.when) +
@@ -411,6 +539,7 @@
       (defs ? "<h2>" + esc(t.ui.settings) + "</h2>" + defs : "") +
       (d.tips && d.tips.length ? "<h2>" + esc(t.ui.tips) + "</h2>" + list(d.tips) : "") +
       (issues ? "<h2>" + esc(t.ui.limits) + '</h2><ul class="issue-mini">' + issues + '</ul><p style="margin-top:12px"><a href="' + href("issues") + '">' + esc(t.ui.allIssues) + "</a></p>" : "") +
+      history +
       '<nav class="pager" aria-label="' + esc(t.ui.nav.tools) + '">' +
         (prev ? '<a href="' + href("tools", prev.slug) + '"><span>' + esc(t.ui.prev) + "</span><b>" + esc(t.tools[prev.slug].name) + "</b></a>" : "") +
         (next ? '<a class="next" href="' + href("tools", next.slug) + '"><span>' + esc(t.ui.next) + "</span><b>" + esc(t.tools[next.slug].name) + "</b></a>" : "") +
@@ -438,12 +567,17 @@
 
   function pageChangelog() {
     var t = T(), c = t.changes;
-    var rel = releasesSorted().map(function (r, ri) {
+    // The next copy starts with the builds the team doesn't have yet (data/releases.js, BB.upcoming)
+    var list = releasesSorted();
+    if (!TEAM && BB.upcoming) list.unshift({ upcoming: true, version: ED.build || (BB.upcoming.builds[0] || ["next"])[0], title: BB.upcoming.title,
+      summary: BB.upcoming.summary, highlights: BB.upcoming.highlights, builds: BB.upcoming.builds });
+    var rel = list.map(function (r, ri) {
       var groups = ["new", "improved", "fixed"].map(function (type) {
         return r.highlights.filter(function (h) { return h.type === type; }).map(hlItem).join("");
       }).join("");
       var builds = (r.builds || []).map(function (b) { return "<li><b>" + esc(b[0]) + "</b>" + esc(b[1]) + "</li>"; }).join("");
-      return '<article class="release' + (ri ? "" : " latest") + '" id="v' + esc(r.version) + '"><div class="release-side"><span class="node">' + hex(ri ? "ready" : "released", ri ? 20 : 26) + '</span><div class="ver">' + esc(r.version) + "</div><time datetime=\"" + esc(r.date) + '">' + esc(fmtDate(r.date)) + "</time></div>" +
+      return '<article class="release' + (ri ? "" : " latest") + '" id="v' + esc(r.version) + '"><div class="release-side"><span class="node">' + hex(ri || r.upcoming ? "ready" : "released", ri ? 20 : 26) + '</span><div class="ver">' + esc(r.version) + "</div>" +
+        (r.upcoming ? "<time>" + esc(t.ui.nextRelease) + "</time></div>" : "<time datetime=\"" + esc(r.date) + '">' + esc(fmtDate(r.date)) + "</time></div>") +
         "<div><h2>" + esc(L(r.title)) + '</h2><p class="muted">' + esc(L(r.summary)) + '</p><ul class="hl-list">' + groups + "</ul>" +
         (builds ? '<details class="builds"><summary>' + esc(t.ui.builds) + " (" + r.builds.length + ")</summary><ul>" + builds + "</ul></details>" : "") +
         "</div></article>";
@@ -510,51 +644,201 @@
   }
 
   // ---------- search ----------
-  var index = null, indexLang = null;
-  function buildIndex() {
-    var t = T(), out = [];
+  // One index per language over every page. Each entry has a key that is the same in both languages,
+  // so a German word finds the English page (and the other way round), like the search in the add-in panel.
+  var indexes = {};
+  function buildIndex(lang) {
+    var t = BB.text[lang], out = [];
+    var H = function (page, slug, anchor) { return "#/" + lang + "/" + (page || "") + (slug ? "/" + slug : "") + (anchor ? "#" + anchor : ""); };
+    var tn = function (s) { return s === "core" ? t.ui.core : (t.tools[s] ? t.tools[s].name : s); };
+    var add = function (key, kind, title, sub, url, body) {
+      title = plain(title); body = plain(body || "");
+      out.push({ key: key, kind: kind, title: title, sub: plain(sub || ""), url: url, body: body, t: title.toLowerCase(), x: (title + " " + plain(sub || "") + " " + body).toLowerCase() });
+    };
     BB.tools.forEach(function (m) {
-      var d = t.tools[m.slug];
-      var body = [d.tagline, d.summary].concat(d.when || [], d.steps || [], (d.settings || []).map(function (s) { return s.join(" "); }), d.tips || []).map(plain).join(" ");
-      out.push({ title: d.name, sub: d.tagline, url: href("tools", m.slug), text: (d.name + " " + body).toLowerCase(), body: body });
-    });
-    t.issues.forEach(function (i) {
-      var body = plain(i.body + " " + i.fix);
-      out.push({ title: i.title, sub: t.ui.nav.issues, url: href("issues") + "#issue-" + i.id, text: (i.title + " " + body).toLowerCase(), body: body });
-    });
-    t.start.steps.forEach(function (s) {
-      out.push({ title: s.h, sub: t.ui.nav.start, url: href("start"), text: (s.h + " " + plain(s.p)).toLowerCase(), body: plain(s.p) });
-    });
-    t.install.sections.forEach(function (sec) {
-      sec.steps.forEach(function (s) {
-        out.push({ title: s.h, sub: t.ui.nav.install, url: href("install") + "#install-" + sec.id, text: (sec.h + " " + s.h + " " + plain(s.p)).toLowerCase(), body: plain(s.p) });
+      var d = t.tools[m.slug]; if (!d) return;
+      add("tool:" + m.slug, "tool", d.name, d.tagline, H("tools", m.slug),
+        [d.summary].concat(d.when || [], d.steps || [], d.tips || []).join(" "));
+      (d.settings || []).forEach(function (s, i) {
+        add("opt:" + m.slug + ":" + i, "option", s[0], d.name, H("tools", m.slug, "opt-" + slugify(plain(s[0]))), s[1]);
       });
     });
-    t.install.help.forEach(function (h) {
-      out.push({ title: h.q, sub: t.ui.nav.install, url: href("install") + "#install-help", text: (h.q + " " + plain(h.a)).toLowerCase(), body: plain(h.a) });
+    (t.finder ? t.finder.tasks : []).forEach(function (k) {
+      add("task:" + k.id, "task", k.h, t.finder.title, H("tools", null, "task-" + k.id), k.p + " " + k.tools.map(tn).join(", "));
     });
-    index = out; indexLang = state.lang;
+    t.issues.forEach(function (i) {
+      add("issue:" + i.id, "issue", i.title, t.ui.nav.issues, H("issues", null, "issue-" + i.id), i.body + " " + i.fix);
+    });
+    t.start.steps.forEach(function (s, i) { add("start:" + i, "start", s.h, t.ui.nav.start, H("start"), s.p); });
+    t.install.sections.forEach(function (sec) {
+      sec.steps.forEach(function (s, i) { add("inst:" + sec.id + ":" + i, "install", s.h, sec.h, H("install", null, "install-" + sec.id), s.p); });
+    });
+    t.install.help.forEach(function (h, i) { add("help:" + i, "install", h.q, t.install.helpTitle, H("install", null, "install-help"), h.a); });
+    BB.releases.forEach(function (r) {
+      add("rel:" + r.version, "release", r.version + " · " + (r.title[lang] || r.title.en), fmtDateFor(r.date, lang), H("changelog", null, "v" + r.version), r.summary[lang] || r.summary.en);
+      r.highlights.forEach(function (h, i) {
+        add("relh:" + r.version + ":" + i, "release", tn(h.tool) + " · " + r.version, t.ui.highlightType[h.type], H("changelog", null, "v" + r.version), h[lang] || h.en);
+      });
+    });
+    BB.roadmap.forEach(function (it) {
+      add("rm:" + it.id, "roadmap", it[lang] || it.en, tn(it.tool), H("roadmap", null, "rm-" + it.id), it.note ? (it.note[lang] || it.note.en) : "");
+    });
+    indexes[lang] = out;
+    return out;
+  }
+  function fmtDateFor(iso, lang) {
+    try { return new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso + "T12:00:00")); } catch (e) { return iso; }
+  }
+  var KIND_WEIGHT = { tool: 6, task: 4, option: 2, issue: 2, install: 1, start: 1, roadmap: 0, release: 0 };
+  // Every word must appear; words in the title count most, the start of the title most of all
+  function score(e, terms) {
+    var s = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var w = terms[i];
+      if (e.x.indexOf(w) < 0) return 0;
+      if (e.t.indexOf(w) === 0) s += 12;
+      else if ((" " + e.t).indexOf(" " + w) > -1) s += 8;
+      else if (e.t.indexOf(w) > -1) s += 5;
+      else s += 1;
+    }
+    return s + KIND_WEIGHT[e.kind];
+  }
+  // Results in the reading language. An entry that only matched in the other language still shows,
+  // in the reading language, with a note saying where the match was.
+  function searchAll(q, limit) {
+    var terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return [];
+    var mine = indexes[state.lang] || buildIndex(state.lang);
+    var other = state.lang === "en" ? "de" : "en";
+    var theirs = indexes[other] || buildIndex(other);
+    var byKey = {}, hits = [];
+    mine.forEach(function (e) { byKey[e.key] = e; var s = score(e, terms); if (s) hits.push({ e: e, s: s }); });
+    var seen = {};
+    hits.forEach(function (h) { seen[h.e.key] = 1; });
+    theirs.forEach(function (e) {
+      if (seen[e.key] || !byKey[e.key]) return;
+      var s = score(e, terms);
+      if (s) hits.push({ e: byKey[e.key], s: s - 3, via: e });
+    });
+    hits.sort(function (a, b) { return b.s - a.s; });
+    return hits.slice(0, limit || 30).map(function (h) { h.terms = terms; return h; });
   }
   function snippet(body, term) {
-    var i = body.toLowerCase().indexOf(term);
-    if (i < 0) return esc(body.slice(0, 120)) + "…";
+    var i = term ? body.toLowerCase().indexOf(term) : -1;
+    if (i < 0) return esc(body.slice(0, 120)) + (body.length > 120 ? "…" : "");
     var s = Math.max(0, i - 50), part = body.slice(s, i + term.length + 70);
     var j = part.toLowerCase().indexOf(term);
-    return (s ? "…" : "") + esc(part.slice(0, j)) + "<mark>" + esc(part.slice(j, j + term.length)) + "</mark>" + esc(part.slice(j + term.length)) + "…";
+    return (s ? "…" : "") + esc(part.slice(0, j)) + "<mark>" + esc(part.slice(j, j + term.length)) + "</mark>" + esc(part.slice(j + term.length)) + (s + part.length < body.length ? "…" : "");
   }
+  function markTitle(title, terms) {
+    var low = title.toLowerCase(), i = -1, w = "";
+    for (var k = 0; k < terms.length && i < 0; k++) { if (terms[k]) { i = low.indexOf(terms[k]); w = terms[k]; } }
+    if (i < 0) return esc(title);
+    return esc(title.slice(0, i)) + "<mark>" + esc(title.slice(i, i + w.length)) + "</mark>" + esc(title.slice(i + w.length));
+  }
+  function hitHtml(h, i, tag) {
+    // The snippet is always in the reading language; a match found in the other language is named below it
+    var f = T().ui.find, src = h.e;
+    var term = h.terms.filter(function (w) { return src.body.toLowerCase().indexOf(w) > -1; })[0] || (h.via ? "" : h.terms[0]);
+    var tool = h.e.kind === "tool" && h.e.key.split(":")[1], m = tool && toolMeta(tool);
+    return "<" + tag + ' class="hit k-' + h.e.kind + '" role="option" id="hit-' + i + '" data-i="' + i + '"><a href="' + h.e.url + '" tabindex="-1">' +
+      '<span class="hit-kind">' + (h.e.kind === "tool" ? hex("released", 16) : "") + esc(f.kinds[h.e.kind]) + "</span>" +
+      '<span class="hit-main"><b>' + markTitle(h.e.title, h.terms) + "</b>" + (m ? pill(m.status) : "") +
+      (h.e.sub && h.e.kind !== "tool" ? '<span class="hit-sub">' + esc(h.e.sub) + "</span>" : "") +
+      '<span class="hit-body">' + snippet(src.body || h.e.sub, term) + "</span>" +
+      (h.via ? '<span class="hit-via">' + esc(f.otherLang) + ": " + esc(h.via.title) + "</span>" : "") + "</span></a></" + tag + ">";
+  }
+  // The search box on the Tools page filters in place
   function runSearch(q) {
     var box = document.getElementById("results"), grid = document.getElementById("tool-grid");
     if (!box) return;
-    q = q.trim().toLowerCase();
-    if (!q) { box.innerHTML = ""; grid.hidden = false; return; }
-    if (indexLang !== state.lang) buildIndex();
-    var terms = q.split(/\s+/);
-    var hits = index.filter(function (e) { return terms.every(function (w) { return e.text.indexOf(w) > -1; }); }).slice(0, 20);
+    if (!q.trim()) { box.innerHTML = ""; grid.hidden = false; return; }
+    var hits = searchAll(q, 20);
     grid.hidden = true;
-    box.innerHTML = hits.length ? hits.map(function (h) {
-      return '<li><a href="' + h.url + '"><b>' + esc(h.title) + '</b> <span class="tag">' + esc(h.sub) + "</span><span>" + snippet(h.body, terms[0]) + "</span></a></li>";
-    }).join("") : '<li class="empty">' + esc(T().ui.searchEmpty) + "</li>";
+    box.innerHTML = hits.length ? hits.map(function (h, i) { return hitHtml(h, i, "li"); }).join("") : '<li class="empty">' + esc(T().ui.searchEmpty) + "</li>";
   }
+
+  // ---------- search dialog (Ctrl+K, / or the header button) ----------
+  var findState = { open: false, active: 0, hits: [], last: null };
+  function findDialog() {
+    var dlg = document.getElementById("find");
+    if (dlg) return dlg;
+    dlg = document.createElement("div");
+    dlg.id = "find"; dlg.className = "find"; dlg.hidden = true;
+    dlg.innerHTML = '<div class="find-box" role="dialog" aria-modal="true" aria-labelledby="find-label">' +
+      '<div class="find-head">' + icons.search + '<label class="visually-hidden" id="find-label" for="find-q"></label>' +
+      '<input id="find-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="find-list" aria-autocomplete="list">' +
+      '<button class="find-esc" type="button" data-find-close>Esc</button></div>' +
+      '<ul class="find-list" id="find-list" role="listbox"></ul><div class="find-foot" id="find-foot"></div></div>';
+    document.body.appendChild(dlg);
+    var input = dlg.querySelector("#find-q");
+    input.addEventListener("input", function () { findState.active = 0; drawFind(); });
+    input.addEventListener("keydown", function (e) {
+      var n = findState.hits.length;
+      if (e.key === "ArrowDown" && n) { e.preventDefault(); findState.active = (findState.active + 1) % n; markActive(true); }
+      else if (e.key === "ArrowUp" && n) { e.preventDefault(); findState.active = (findState.active - 1 + n) % n; markActive(true); }
+      else if (e.key === "Enter" && n) { e.preventDefault(); go(findState.hits[findState.active].e.url); }
+    });
+    dlg.addEventListener("mousedown", function (e) { if (e.target === dlg) closeFind(); });
+    dlg.addEventListener("pointermove", function (e) {
+      var li = e.target.closest && e.target.closest(".hit");
+      if (li && +li.dataset.i !== findState.active) { findState.active = +li.dataset.i; markActive(false); }
+    });
+    return dlg;
+  }
+  function go(url) {
+    closeFind(true);
+    if (location.hash === url) render(false); else location.hash = url;
+  }
+  function drawFind() {
+    var dlg = findDialog(), f = T().ui.find, q = dlg.querySelector("#find-q").value, list = dlg.querySelector("#find-list");
+    if (!q.trim()) {
+      // Before anything is typed: the jobs from "Which tool do I need?" as a way in
+      var tasks = (T().finder ? T().finder.tasks : []).map(function (k) {
+        return { e: { key: "task:" + k.id, kind: "task", title: k.h, sub: "", body: k.p, url: href("tools") + "#task-" + k.id }, terms: [""] };
+      });
+      findState.hits = tasks;
+      list.innerHTML = '<li class="find-hint" role="presentation">' + esc(f.hint) + "</li>" + tasks.map(function (h, i) { return hitHtml(h, i, "li"); }).join("");
+    } else {
+      findState.hits = searchAll(q, 30);
+      list.innerHTML = findState.hits.length ? findState.hits.map(function (h, i) { return hitHtml(h, i, "li"); }).join("")
+        : '<li class="find-hint" role="presentation">' + esc(T().ui.searchEmpty) + "</li>";
+    }
+    markActive(false);
+  }
+  function markActive(scroll) {
+    var dlg = findDialog(), input = dlg.querySelector("#find-q");
+    dlg.querySelectorAll(".hit").forEach(function (li) {
+      var on = +li.dataset.i === findState.active;
+      li.classList.toggle("on", on); li.setAttribute("aria-selected", String(on));
+      if (on && scroll) li.scrollIntoView({ block: "nearest" });
+    });
+    if (findState.hits.length) input.setAttribute("aria-activedescendant", "hit-" + findState.active); else input.removeAttribute("aria-activedescendant");
+  }
+  function openFind(q) {
+    var dlg = findDialog(), f = T().ui.find, input = dlg.querySelector("#find-q");
+    dlg.querySelector("#find-label").textContent = f.label;
+    input.placeholder = f.placeholder;
+    dlg.querySelector("#find-foot").innerHTML = "<kbd>↑</kbd><kbd>↓</kbd> " + esc(f.keys);
+    if (typeof q === "string") input.value = q;
+    findState.last = document.activeElement; findState.open = true; findState.active = 0;
+    dlg.hidden = false; document.body.style.overflow = "hidden";
+    requestAnimationFrame(function () { dlg.classList.add("open"); });
+    drawFind();
+    input.focus(); input.select();
+  }
+  function closeFind(navigating) {
+    var dlg = document.getElementById("find");
+    if (!dlg || !findState.open) return;
+    findState.open = false; dlg.classList.remove("open"); dlg.hidden = true; document.body.style.overflow = "";
+    if (!navigating && findState.last) findState.last.focus();
+  }
+  document.addEventListener("keydown", function (e) {
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+    if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey) && !e.altKey) { e.preventDefault(); if (findState.open) closeFind(); else openFind(); return; }
+    if (e.key === "/" && !typing && !findState.open) { e.preventDefault(); openFind(); return; }
+    if (e.key === "Escape" && findState.open) { e.preventDefault(); closeFind(); }
+  });
 
   // ---------- scroll reveal ----------
   // Cards and blocks rise in as they scroll into view. The class comes off afterwards so their own hover transitions apply.
@@ -562,7 +846,7 @@
   function reveal() {
     if (revealer) revealer.disconnect();
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var els = main.querySelectorAll(".section-head, .group, .news > div, .model-grid > *, .tool-card, .phase-card, .release, .issue, .rm-phase, .figure, .steps > li, .defs, .tips > li");
+    var els = main.querySelectorAll(".section-head, .group, .news > div, .model-grid > *, .tool-card, .phase-card, .release, .issue, .rm-phase, .figure, .steps > li, .defs, .tips > li, .finder, .recipe");
     revealer = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -640,35 +924,110 @@
       lang = (LANGS.indexOf(asked) > -1 ? asked : "") || read("bb-lang") || ((navigator.language || "").toLowerCase().indexOf("de") === 0 ? "de" : "en");
       history.replaceState(null, "", "#/" + lang + "/" + page + (slug ? "/" + slug : ""));
     }
-    if (PAGES.indexOf(page) < 0) page = "";
+    // Unknown pages get a proper "not found" view instead of quietly showing the overview
+    if (PAGES.indexOf(page) < 0) page = "404";
+    // Only the tools page has sub-pages
+    if (slug && page !== "tools") page = "404";
     return { lang: lang, page: page, slug: slug };
+  }
+
+  // ---------- section links ----------
+  // Every section heading gets an id and a link icon that copies its address. A heading that opens a
+  // block with its own id (a known issue, a release, an install section) links to that block instead.
+  function anchorHeadings() {
+    var used = {};
+    main.querySelectorAll("[id]").forEach(function (el) { used[el.id] = 1; });
+    var label = T().ui.copyLink;
+    main.querySelectorAll("h2, .issue > h3, .rm-phase > h3, .recipe > h3").forEach(function (h) {
+      if (h.closest(".hero, .lost, .finder, .model-sec")) return;
+      var p = h.parentElement, id;
+      if (p.id && p.querySelector("h2, h3") === h) id = p.id;
+      else if (h.id) id = h.id;
+      else {
+        var base = slugify(h.textContent), n = 1; id = base;
+        while (used[id]) id = base + "-" + (++n);
+        used[id] = 1; h.id = id;
+      }
+      h.classList.add("has-link");
+      var a = document.createElement("a");
+      a.className = "h-link"; a.href = route() + "#" + id; a.setAttribute("aria-label", label); a.title = label;
+      a.setAttribute("data-copy", id);
+      a.innerHTML = icons.link;
+      h.appendChild(a);
+    });
+  }
+  // Long tool pages get the same sticky pills as the Install page
+  function toolToc() {
+    if (state.page !== "tools" || !state.slug) return;
+    var art = main.querySelector(".article"), meta = art && art.querySelector(".meta");
+    var hs = art ? art.querySelectorAll(":scope > h2") : [];
+    if (!meta || hs.length < 3) return;
+    var nav = document.createElement("nav");
+    nav.className = "page-pills"; nav.id = "page-pills"; nav.setAttribute("aria-label", T().ui.toc);
+    nav.innerHTML = '<div class="pp-track">' + Array.prototype.map.call(hs, function (h) {
+      return '<a href="' + route() + "#" + h.id + '" data-anchor="' + h.id + '">' + esc(h.firstChild.textContent) + "</a>";
+    }).join("") + "</div>";
+    meta.parentNode.insertBefore(nav, meta.nextSibling);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? resolve() : reject(); } catch (e) { reject(e); }
+      ta.remove();
+    });
+  }
+  var toastTimer = 0;
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    el.innerHTML = hex("released", 16) + esc(msg);
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1800);
+  }
+  // Scroll to a section and let it glow once, so the eye finds it
+  function jumpTo(el, smooth) {
+    el.scrollIntoView({ behavior: smooth && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
   }
 
   function render(keepScroll) {
     var r = parse();
+    // A tool page the team copy doesn't have yet (a ⓘ button in a newer BusyBee) is on the next copy
+    if (TEAM && ED.nextUrl && r.page === "tools" && r.slug && !toolMeta(r.slug)) { location.replace(ED.nextUrl + location.search + location.hash); return; }
+    var anchor = location.hash.split("#")[2] || "";
     var changedPage = r.page !== state.page || r.slug !== state.slug;
-    if (changedPage) { state.filter = null; state.tool = null; }
+    if (changedPage) { state.filter = null; state.tool = null; state.task = null; }
     state.lang = r.lang; state.page = r.page; state.slug = r.slug;
+    if (anchor.indexOf("task-") === 0) state.task = anchor.slice(5);
     store("bb-lang", state.lang);
     renderChrome();
-    var html = { "": pageHome, install: pageInstall, start: pageStart, tools: pageTools, issues: pageIssues, changelog: pageChangelog, roadmap: pageRoadmap }[state.page]();
+    var html = { "": pageHome, install: pageInstall, start: pageStart, tools: pageTools, issues: pageIssues, changelog: pageChangelog, roadmap: pageRoadmap, "404": pageLost }[state.page]();
     main.innerHTML = html;
+    anchorHeadings();
+    toolToc();
     bindStage();
     bindModel();
     reveal();
     bindSteps();
     bindPills();
 
-    var title = state.page === "tools" && state.slug && T().tools[state.slug] ? T().tools[state.slug].name
+    var lost = state.page === "404" || (state.page === "tools" && state.slug && (!T().tools[state.slug] || !toolMeta(state.slug)));
+    var title = lost ? T().ui.lost.title
+      : state.page === "tools" && state.slug ? T().tools[state.slug].name
       : state.page ? ({ install: T().ui.nav.install, start: T().ui.nav.start, tools: T().ui.nav.tools, issues: T().ui.nav.issues, changelog: T().ui.nav.changes, roadmap: T().ui.nav.roadmap })[state.page] : null;
-    document.title = title ? title + " · BusyBee" : "BusyBee for Revit";
+    // The next copy says so in the tab, so the two copies are easy to tell apart
+    document.title = (title ? title + " · BusyBee" : "BusyBee for Revit") + (TEAM ? "" : " (" + T().ui.edition.title + ")");
 
     document.getElementById("nav").classList.remove("open");
     document.getElementById("menu").setAttribute("aria-expanded", "false");
     if (!keepScroll) {
-      var anchor = location.hash.split("#")[2];
-      var el = anchor && document.getElementById(anchor);
-      if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+      // A task link shows the whole finder, with that task picked
+      var el = anchor && (anchor.indexOf("task-") === 0 ? main.querySelector(".finder") : document.getElementById(anchor));
+      if (el) jumpTo(el, false); else window.scrollTo(0, 0);
     }
     var q = document.getElementById("q");
     if (q) q.addEventListener("input", function () { runSearch(q.value); });
@@ -681,8 +1040,39 @@
     var z = e.target.closest("[data-zoom]");
     if (z && !e.ctrlKey && !e.metaKey) { e.preventDefault(); openZoom(z.getAttribute("data-zoom"), z.getAttribute("data-alt") || z.querySelector("img").alt); return; }
     if (e.target.closest(".lightbox")) { closeZoom(); return; }
-    var el = e.target.closest("[data-f],[data-s],[data-rm],[data-anchor],#theme,#menu");
+    var hit = e.target.closest(".find .hit a");
+    if (hit && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); go(hit.getAttribute("href")); return; }
+    if (e.target.closest("[data-find-close]")) { closeFind(); return; }
+    var el = e.target.closest("[data-f],[data-s],[data-rm],[data-anchor],[data-copy],[data-task],[data-find],[data-fb-copy],#theme,#menu,#find-btn,#fb-open");
     if (!el) return;
+    if (el.id === "find-btn") { openFind(); return; }
+    if (el.hasAttribute("data-find")) { openFind(el.getAttribute("data-find")); return; }
+    if (el.id === "fb-open") { openFeedback(); return; }
+    if (el.hasAttribute("data-fb-copy")) {
+      var ta = document.getElementById("fb-text");
+      copyText(ta.value).then(function () { document.getElementById("fb-status").textContent = T().ui.feedback.copied; }, function () { ta.select(); });
+      return;
+    }
+    if (el.dataset.copy) {
+      // Copy the full address of this section, and keep it in the address bar too
+      e.preventDefault();
+      var link = el.getAttribute("href"), sec = document.getElementById(el.dataset.copy);
+      history.replaceState(null, "", link);
+      if (sec) jumpTo(sec, true);
+      copyText(location.href.split("#")[0] + link).then(function () { toast(T().ui.linkCopied); }, function () {});
+      return;
+    }
+    if (el.dataset.task) {
+      state.task = el.dataset.task;
+      main.querySelectorAll(".task").forEach(function (b) {
+        var on = b === el;
+        b.setAttribute("aria-pressed", String(on));
+        b.querySelector(".hx").outerHTML = hex(on ? "released" : "planned", 18);
+      });
+      document.getElementById("task-panel").innerHTML = taskPanel(state.task);
+      history.replaceState(null, "", href("tools") + "#task-" + state.task);
+      return;
+    }
     if (el.dataset.anchor && !e.ctrlKey && !e.metaKey) {
       // Jump within the page without rebuilding it, and keep the address shareable
       var target = document.getElementById(el.dataset.anchor);
@@ -735,8 +1125,40 @@
     box.classList.remove("open"); document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   }
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeZoom(); });
-  window.addEventListener("hashchange", closeZoom);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeZoom(); closeFeedback(); } });
+  window.addEventListener("hashchange", function () { closeZoom(); closeFind(true); closeFeedback(); });
+
+  // ---------- "Problem with this page?" ----------
+  // A ready-made bug report with the page address, to copy into Teams or an email
+  function openFeedback() {
+    var f = T().ui.feedback, site = BB.site || {};
+    var contact = (site.feedbackContact && (site.feedbackContact[state.lang] || site.feedbackContact.en)) || site.contactName || "";
+    var box = document.getElementById("fb");
+    if (!box) {
+      box = document.createElement("div"); box.id = "fb"; box.className = "find fb";
+      box.addEventListener("mousedown", function (e) { if (e.target === box) closeFeedback(); });
+      document.body.appendChild(box);
+    }
+    var text = f.template.replace("{url}", location.href);
+    var mail = site.feedbackEmail ? '<a class="btn btn-secondary" href="mailto:' + esc(site.feedbackEmail) + "?subject=" + encodeURIComponent("BusyBee: " + document.title) + "&body=" + encodeURIComponent(text) + '">' + esc(f.email) + "</a>" : "";
+    box.innerHTML = '<div class="find-box fb-box" role="dialog" aria-modal="true" aria-labelledby="fb-h">' +
+      '<div class="fb-head"><h2 id="fb-h">' + icons.flag + esc(f.title) + '</h2><button class="find-esc" type="button" data-fb-close>Esc</button></div>' +
+      '<p class="muted">' + esc(f.lead.replace("{contact}", contact)) + "</p>" +
+      '<label class="visually-hidden" for="fb-text">' + esc(f.title) + '</label><textarea id="fb-text" rows="16" spellcheck="false">' + esc(text) + "</textarea>" +
+      '<div class="fb-actions"><button class="btn btn-primary" type="button" data-fb-copy>' + esc(f.copy) + "</button>" + mail + '<span class="fb-status" id="fb-status" role="status"></span></div></div>';
+    box.querySelector("[data-fb-close]").addEventListener("click", closeFeedback);
+    fbLast = document.activeElement;
+    box.hidden = false; document.body.style.overflow = "hidden";
+    requestAnimationFrame(function () { box.classList.add("open"); });
+    box.querySelector("[data-fb-copy]").focus();
+  }
+  var fbLast = null;
+  function closeFeedback() {
+    var box = document.getElementById("fb");
+    if (!box || box.hidden) return;
+    box.classList.remove("open"); box.hidden = true; document.body.style.overflow = "";
+    if (fbLast) fbLast.focus();
+  }
 
   function bindRoadmap() {
     var sel = document.getElementById("rm-tool");
@@ -756,7 +1178,7 @@
   }
 
   // Cursor spotlight: cards remember where the mouse is, and CSS paints a soft glow there
-  var SPOT = ".tool-card, .group, .phase-card, .issue, .news > div, .stats, .tips li";
+  var SPOT = ".tool-card, .group, .phase-card, .issue, .news > div, .stats, .tips li, .recipe";
   document.addEventListener("pointermove", function (e) {
     if (e.pointerType !== "mouse" || !e.target.closest) return;
     var c = e.target.closest(SPOT);

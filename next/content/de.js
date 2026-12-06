@@ -454,13 +454,14 @@ BB.text.de = {
         "Wähl unter [[2. Kollision mit]] das Modell, gegen das geprüft wird: [[Hauptmodell]], eine Verknüpfung oder [[All Linked Models]]. Hak dann die Kategorien an, zum Beispiel Geschossdecken und Wände. Verknüpfte oder importierte 3D-DWGs stehen als eigene Modelle da, \"DWG: Name\".",
         "Wähl unter [[3. Kollisionsmodus & Toleranz]] [[Harte Kollision]] oder [[Abstand (Weich)]] und trag den Abstand in mm ein.",
         "Klick auf [[Starten]]. Die Statuszeile zeigt, wie viele Kollisionen seit dem letzten Lauf mit denselben Einstellungen neu, weiterhin da und gelöst sind, und wie lange der Lauf gedauert hat.",
-        "Klick auf ein Ergebnis, um beide Elemente zu sehen. Mit [[3D-Zoom]], [[Elemente isolieren]], [[3D-Schnittbereich]] oder [[Elemente einfärben]] schaust du es dir an. Neue Kollisionen haben ein blaues NEU, und [[Nur neue]] zeigt nur diese.",
+        "Klick auf ein Ergebnis, um beide Elemente zu sehen. Mit [[3D-Zoom]], [[Elemente isolieren]], [[3D-Schnittbereich]] oder [[Elemente einfärben]] schaust du es dir an. Neue Kollisionen haben ein blaues NEU, und [[Filter]] → [[Nur neue]] zeigt nur diese.",
         "Mit [[In Ansicht zeigen]] bekommt jede gelistete Kollision ein rotes Dreieck in der Ansicht. Ein Klick auf ein Dreieck springt zu dieser Kollision in der Liste. Die Dreiecke folgen dir in andere Grundrisse, Schnitte und 3D-Ansichten, bis du auf [[Markierungen aus]] klickst.",
-        "Gib Kollisionen mit der Status-Schaltfläche einen Status oder drück in der Liste 1 bis 4: Offen, In Bearbeitung, Behoben, Geschlossen. Die Leertaste schließt eine Kollision oder öffnet sie wieder. Ergänz bei Bedarf eine Notiz. [[Erledigte ausblenden]] nimmt behobene und geschlossene Kollisionen aus der Liste.",
-        "Teil das Ergebnis mit [[BCF-Export]] oder [[CSV-Export]], oder sichere es mit [[Kollisionen speichern]]. Um die Einrichtung fürs nächste Mal zu behalten, gib unter [[Test]] einen Namen ein und klick auf Speichern.",
+        "Gib Kollisionen mit der Status-Schaltfläche einen Status oder drück in der Liste 1 bis 4: Offen, In Bearbeitung, Behoben, Geschlossen. Die Leertaste schließt eine Kollision oder öffnet sie wieder. Ergänz bei Bedarf eine Notiz. [[Filter]] → [[Erledigte ausblenden]] nimmt behobene und geschlossene Kollisionen aus der Liste.",
+        "Teil das Ergebnis mit [[BCF-Export]] oder [[CSV-Export]], oder sichere es mit [[Datei]] → [[Kollisionen speichern]]. Um die Einrichtung fürs nächste Mal zu behalten, gib unter [[Test]] einen Namen ein und klick auf Speichern.",
         "Für Durchbrüche filterst du die Liste auf die gewünschten Kollisionen und klickst auf [[Durchbrüche setzen]]."
       ],
       settings: [
+        ["Die Kollisionsliste", "Jede Zeile zeigt einen Statuspunkt (gelb offen, blau in Bearbeitung, honiggelb behoben, grün geschlossen), ein kurzes Kategorie-Etikett, den Typnamen, die Element-ID und wie tief die Kollision geht: rot ab 50 mm, gelb ab 10 mm. Sortier sie nach Tiefe, Name oder ID. Fahr mit der Maus über eine Zeile für Familie und Typ."],
         ["Harte Kollision", "Elemente überschneiden sich mindestens um die Toleranz."],
         ["Abstand (Weich)", "Elemente kommen sich näher als der Abstand, auch ohne Berührung."],
         ["All Linked Models", "In der Liste der Zielmodelle. Prüft die Primärelemente in einem Lauf gegen alle geladenen Verknüpfungen. Die Listen enthalten auch Kategorien, die nur eine Verknüpfung hat."],
@@ -695,7 +696,7 @@ BB.text.de = {
     "batch-export": {
       name: "Stapelexport",
       tagline: "Pläne als PDF und DWG, 3D-Ansichten als IFC, in einem Durchgang.",
-      summary: "Exportiert die angehakten Pläne als PDF (eins pro Plan oder alle in einem) und DWG und die angehakten 3D-Ansichten als IFC. Die Dateinamen kommen aus einem Muster wie `{SheetNumber}_{SheetName}`, sodass sie jedes Mal gleich heißen.",
+      summary: "Exportiert die angehakten Pläne als PDF (eins pro Plan oder alle in einem) und DWG und die angehakten 3D-Ansichten als IFC. Die Dateinamen kommen aus einer Benennung: dem Büro-Standard, der in BusyBee enthalten ist, oder einem eigenen Muster wie `{SheetNumber}_{SheetName}`, sodass sie jedes Mal gleich heißen.",
       when: [
         "Ein Plansatz geht an Bauherrn oder Firma.",
         "Nur die Pläne des letzten Index sollen raus.",
@@ -704,11 +705,14 @@ BB.text.de = {
       steps: [
         "Öffne [[Stapelexport]] und hake Pläne an, oder wähl einen Revit-Plansatz oder einen Index, um dessen Pläne anzuhaken.",
         "Wähl die Formate: [[Ein PDF pro Plan]] oder [[Alle Pläne in einem PDF]], DWG mit einer [[Einstellung]], [[IFC (3D-Ansichten)]].",
-        "Prüf die Dateinamen-Muster und wähl einen Ordner.",
+        "Wähl über dem Muster die Benennung, etwa [[Büro-Standard (PP_ALG)]], und prüf die Vorschau mit drei Plänen; sie warnt vor leeren Werten. Wähl einen Ordner.",
         "Klick auf [[… Dateien exportieren]]. Dateien, die es schon gibt, werden vor dem Ersetzen aufgelistet."
       ],
       settings: [
-        ["Dateinamen", "`{SheetNumber}` `{SheetName}` `{Revision}` `{RevisionDate}` `{Project}` `{ProjectNumber}` `{Date}` `{Model}` `{ViewName}` oder jeder Plan-, Ansichts- oder Projektparameter in geschweiften Klammern. Zeichen, die Windows nicht erlaubt, werden entfernt."],
+        ["Büro-Standard", "`{PP_ALG_Planausgabedatum}_{PP_ALG_Projektnummer}_{PP_ALG_Leistungsphase}_{Plannummer}-{PP_ALG_Index}_{PP_ALG_Planart}_{PP_ALG_Planebene}_{Planname}`, dazu `_VZ`, wenn `PP_ALG_Vorabzug` auf Ja steht. Die Werte kommen zuerst vom Plan, dann von seinem Plankopf."],
+        ["Eigene Benennungen", "Duplizieren (⧉), umbenennen (✎) und löschen (✕). [[Zusätze…]] legt Ja/Nein-Parameter fest, die Text ans Ende des Namens hängen. ↓ übernimmt die Benennungsregel einer PDF-Exporteinrichtung im Modell."],
+        ["IFC-Einrichtung", "Eine der IFC-Exporteinrichtungen des Modells (Exportieren → IFC → Einrichtung ändern) oder BusyBees eigene Version und Basismengen."],
+        ["Muster", "`{SheetNumber}` `{SheetName}` `{Revision}` `{RevisionDate}` `{Project}` `{ProjectNumber}` `{Date}` `{Model}` `{ViewName}` oder jeder Plan-, Ansichts- oder Projektparameter in geschweiften Klammern. Zeichen, die Windows nicht erlaubt, werden entfernt."],
         ["Einstellung", "Die im Projekt gespeicherte DWG-Exporteinstellung mit Layern, Farben und Einheiten."],
         ["Ein Unterordner pro Format", "Legt PDF-, DWG- und IFC-Dateien in eigene Unterordner."]
       ],
@@ -748,11 +752,12 @@ BB.text.de = {
 
     "quick-sections": {
       name: "Schnellschnitte",
-      tagline: "Rechteck im Grundriss aufziehen, Schnitt bekommen.",
-      summary: "Zieh in einem Grundriss ein Rechteck auf: Du bekommst einen Schnitt an der Kante, an der du angefangen hast, mit Blick in Zugrichtung, so tief wie das Rechteck und so hoch wie der Ansichtsbereich des Grundrisses. [[Schnitt ↔]] verläuft von links nach rechts, [[Schnitt ↕]] von oben nach unten. Jeder hat je einen, `HS - <dein Name>` und `VS - <dein Name>`, und er wird jedes Mal verschoben.",
+      tagline: "Rechteck im Grundriss aufziehen, Schnitt bekommen, gerade oder schräg.",
+      summary: "Zieh in einem Grundriss ein Rechteck auf: Du bekommst einen Schnitt an der Kante, an der du angefangen hast, mit Blick in Zugrichtung, so tief wie das Rechteck und so hoch wie der Ansichtsbereich des Grundrisses. [[Schnitt ↔]] verläuft von links nach rechts, [[Schnitt ↕]] von oben nach unten. [[Schnitt ∠]] braucht zwei Klicks und läuft entlang dieser Linie, gedreht auf die nächsten 45°. Jeder hat je einen, `HS - <dein Name>`, `VS - <dein Name>` und `AS - <dein Name>`, und er wird jedes Mal verschoben.",
       when: [
         "Ein schneller Blick durch einen Schacht oder eine Zwischendecke.",
-        "Höhen an einer Stelle prüfen, ohne eine neue Ansicht anzulegen."
+        "Höhen an einer Stelle prüfen, ohne eine neue Ansicht anzulegen.",
+        "Ein Schnitt entlang einer Leitung, die nicht parallel zum Raster läuft."
       ],
       steps: [
         "Öffne einen Grundriss, Deckenplan oder Tragwerksplan.",
@@ -760,7 +765,10 @@ BB.text.de = {
         "Klick die erste Ecke dort, wo die Schnittlinie liegen soll, und zieh in die Richtung, in die der Schnitt blicken soll.",
         "Der Schnitt öffnet sich. Beim nächsten Mal wandert derselbe Schnitt an die neue Stelle."
       ],
-      settings: [],
+      settings: [
+        ["Schnitt ∠", "Klick zwei Punkte im Grundriss. Der Schnitt blickt nach links von der Richtung, in die du geklickt hast, wie Revits eigener; umdrehen mit Revits Pfeil. 3 m tief, so hoch wie der Ansichtsbereich des Grundrisses."],
+        ["Strg-Klick auf Schnitt ∠", "Legt den Winkelschritt (45°, 30°, 15°, 5° oder beliebig) und die Tiefe fest."]
+      ],
       tips: [
         "Shift-Klick auf die Schaltfläche wählt vor dem Zeichnen die Ansichtsvorlage der Schnitte. Die Wahl bleibt gespeichert.",
         "Dupliziere den Schnitt, wenn du ihn behalten willst: Der nächste Schnellschnitt verschiebt ihn."
@@ -1082,10 +1090,15 @@ BB.text.de = {
         "[[Einstellungen]], [[Sichtbarkeit]], [[Filter]] und [[Verknüpfungen]] zeigen eine Vorlage pro Spalte. Ändere Zellen oder wähl Zeilen und setz sie in allen Spalten auf einmal. Klick ein Quadrat für Farben, Muster, Linienstärke, Halbton und Transparenz.",
         "Prüf die Leiste unten (drüberfahren zeigt die Liste) und klick [[Änderungen anwenden]]. Es ist ein Rückgängig-Schritt.",
         "[[Check]] findet, was aufgeräumt werden sollte, mit einer Schaltfläche zum Beheben in jeder Zeile. [[Zuweisen]] wählt Ansichten, zeigt, was sie bekommen, und weist zu, findet Abweichungen oder setzt zurück.",
-        "[[Standards]] speichert Vorlagen in eine gemeinsame Bibliotheksdatei, vergleicht ein Projekt damit und bringt Vorlagen auf Linie. [[Verlauf]] macht jede frühere Änderung rückgängig."
+        "[[Standards]] speichert Vorlagen in eine gemeinsame Bibliotheksdatei, vergleicht ein Projekt damit und bringt Vorlagen auf Linie. [[Verlauf]] macht jede frühere Änderung rückgängig.",
+        "Schalt oben links auf [[Ansichten]], um stattdessen Ansichten zu bearbeiten: Dieselben Reiter zeigen Ansichten als Spalten, für alles, was ihre Vorlage frei lässt."
       ],
       settings: [
         ["Vergleich", "Beliebig viele Vorlagen nebeneinander, nur die Zeilen, die sich unterscheiden."],
+        ["Ansichten-Modus", "Ansichten zuerst nach Name filtern (enthält, beginnt mit oder Regex; `-wort` lässt aus), dann nach Typ, Ebene, Vorlage, Plan, Phase und Disziplin. Was die Vorlage einer Ansicht festlegt, ist ausgeblendet; [[Gesteuerte zeigen]] zeigt es ausgegraut."],
+        ["Aus einer Ansicht", "[[Neue Vorlage]] macht aus der markierten Ansicht eine Vorlage. [[In Vorlage…]] bringt die Werte der Ansicht als wartende Änderungen in eine Vorlage, zum Prüfen vor dem Anwenden. [[Freigeben…]] nimmt der Vorlage der Ansicht gewählte Einstellungen ab."],
+        ["Gespeicherte Filter", "Namen eingeben und speichern, um die Ansichtsfilter zu behalten; später wählen, um sie wieder zu füllen."],
+        ["CAD", "Jede importierte oder verknüpfte DWG, DXF oder DGN als Spalte, mit Sichtbarkeit und Darstellung. [[Layer]] fügt ihre Layer als Zeilen hinzu; [[Nur diese]] zeigt die gewählten Dateien und blendet die anderen aus."],
         ["Kopieren von", "Kopiert gewählte Einstellungen sofort von einer Vorlage in die anderen, auch das, wofür die S/G-Einstellungen stehen, und den Ansichtsbereich."],
         ["Filter", "Eine neue Filterzeile bringt einen Filter in viele Vorlagen; Reihenfolge… setzt die Filterreihenfolge in allen."],
         ["Aktionen", "Zeig's mir (eine Ansicht öffnen, die die Vorlage nutzt, oder sie an der aktuellen Ansicht testen), aus der aktuellen Ansicht erstellen, umbenennen mit Vorschau, mit getauschten Filtern duplizieren, in eine andere Vorlage zusammenführen, in ein anderes Modell kopieren, löschen."],
@@ -1267,6 +1280,30 @@ BB.text.de = {
       shots: []
     },
 
+    "rotate-fitting": {
+      name: "Formteil drehen",
+      tagline: "T-Stücke, Bögen und Armaturen um Hauptstrang oder Abzweig drehen, im Grundriss oder 3D.",
+      summary: "Dreht die gewählten Formteile und Zubehörteile (T-Stücke, Bögen, Armaturen; an Rohren, Kanälen, Kabeltrassen und Leerrohren) um einen beliebigen Winkel um ihren Hauptstrang oder Abzweig, ohne einen Schnitt zu zeichnen. Anschlüsse auf der Achse bleiben verbunden. Jeder Klick ist ein Rückgängig-Schritt, und die Fußzeile zeigt die Gesamtdrehung.",
+      when: [
+        "Der Abzweig eines T-Stücks zeigt nach unten, soll aber nach oben oder zur Seite.",
+        "Ein Bogen am Ende eines Strangs soll in eine andere Richtung schwenken.",
+        "Der Griff einer Armatur sitzt auf der falschen Seite."
+      ],
+      steps: [
+        "Wähl in Revit Formteile oder Zubehör.",
+        "Klick [[Formteil drehen]] in der Gruppe Leitungsführung auf dem Reiter TGA oder im Aufklappmenü Leitungsführung der Multifunktionsleiste.",
+        "Klick −90° … +90°, oder gib einen Winkel ein und klick ↺ oder ↻. Jeder Klick dreht die Auswahl einmal.",
+        "[[Zurück auf 0°]] dreht dieselbe Auswahl in die Ausgangslage zurück."
+      ],
+      settings: [
+        ["Drehachse", "Hauptstrang: die Linie durch die beiden gegenüberliegenden Anschlüsse (Durchgang eines T-Stücks, Armatur); ein Bogen dreht sich um das Rohr, an dem er hängt. Abzweig: die Achse des Anschlusses neben dem Hauptstrang."],
+        ["Abzweigrohr mitdrehen", "An: Rohre oder Kanäle an den mitschwenkenden Anschlüssen drehen mit; ihre anderen Enden werden gelöst. Aus: Sie bleiben stehen, das Ende des Formteils bleibt offen."]
+      ],
+      tips: ["Strg+Z macht einen Klick nach dem anderen rückgängig."],
+      issues: [],
+      shots: []
+    },
+
     "align-elements": {
       name: "Ausrichten",
       tagline: "Die gewählten Elemente nach ihren Umrissen in der Ansicht ausrichten, verteilen und reihen.",
@@ -1332,6 +1369,36 @@ BB.text.de = {
         ["Rückgängig", "Ein Rückgängig-Schritt für Zusammenführen, einer für Teilen."]
       ],
       tips: ["Das Zielsystem behält Systemtyp und Einstellungen. Den neuen Namen gleich im selben Schritt geben, dann bleiben die Bauteillisten ordentlich."],
+      issues: [],
+      shots: []
+    },
+
+    "insulation": {
+      name: "Dämmung",
+      tagline: "Jedes Rohr und jeden Kanal auf die Dämmung prüfen, die sein System braucht, und sie korrigieren.",
+      summary: "Liest alle Rohre, Kanäle, Formteile, Zubehör und Flexteile, ermittelt, ob sie in einem beheizten Raum, einem unbeheizten Raum oder einem Schacht liegen (aus MEP-Räumen, Räumen oder Räumen eines verknüpften Modells), und vergleicht ihre Dämmung mit der Regel ihres Systems: GEG-Tabelle (Anlage 8) mal Prozent, eine feste Dicke oder eine Dicke nach Raum. Fehlende, zu dünne und falsche Dämmung wird in einem Rückgängig-Schritt ergänzt oder korrigiert.",
+      when: [
+        "Vor der Modellübergabe: Sind alle Heizungs-, Warmwasser- und Kälterohre gedämmt, und dick genug?",
+        "Trinkwasser kalt braucht 4, 9 oder 13 mm, je nachdem, wo das Rohr verläuft.",
+        "Außen- und Fortluftkanäle brauchen überall Dämmung, Zu- und Abluft nur in unbeheizten Räumen."
+      ],
+      steps: [
+        "[[Dämmung]] in der Gruppe Systeme & Räume auf dem Reiter TGA oder im Menüband klicken.",
+        "Unter [[Einstellungen]] die Regel jedes Systems prüfen. Neue Systeme bekommen Vorgaben aus der Bürovorlage; [[Speichern]] behält sie für alle Modelle.",
+        "Unter [[Prüfen]] auf [[Modell prüfen]] klicken. Die Liste zeigt die Probleme; [[Alle Elemente]] zeigt jedes Element.",
+        "Korrigierbare Zeilen sind angehakt. [[Angehakte korrigieren]] klicken und bestätigen. [[In Revit auswählen]] oder ein Doppelklick zeigt ein Element; [[Excel]] speichert die Liste.",
+        "[[In der Ansicht einfärben]] färbt die gelisteten Elemente nach Status ein (grün passt, gelb mehr als nötig, orange falscher Typ, rot fehlt oder zu dünn); [[Farben zurücksetzen]] stellt das alte Aussehen wieder her. [[BCF]] speichert die Probleme als ein Thema je System und Status."
+      ],
+      settings: [
+        ["Aktion", "Korrigieren: Probleme lassen sich korrigieren. Nur prüfen: wird angezeigt, nie geändert. Ignorieren: das System wird nicht geprüft (Abwasser, Sprinkler, Entrauchung)."],
+        ["Regel", "GEG: Dicke aus der Tabelle nach Innendurchmesser × %. Fest: eine Dicke. Nach Raum: Dicke für beheizt, unbeheizt und Schacht; 0 = nicht nötig."],
+        ["λ", "Für GEG-Regeln: die Wärmeleitfähigkeit des Dämmtyps. Die Tabelle gilt für 0,035; ein anderer Wert rechnet die Dicke über den Außendurchmesser auf den gleichen Wärmeverlust um. 0 = 0,035."],
+        ["Dämmung entfernen, wo keine nötig ist", "Aus: Dämmung, wo die Regel keine verlangt, wird nur gelistet. An: Korrigieren löscht sie."],
+        ["Öffnen… / Speichern unter…", "Die Einstellungen als Datei, z. B. im Projektordner, damit das Team mit denselben Regeln prüft."],
+        ["Räume", "Raum- oder MEP-Raumnamen mit den Schachtwörtern sind Schächte, mit den Unbeheizt-Wörtern unbeheizt. Nicht konditionierte MEP-Räume gelten als unbeheizt. Rohre im Deckenhohlraum werden weiter unten geprüft."],
+        ["Rückgängig", "Ein Rückgängig-Schritt pro Korrektur."]
+      ],
+      tips: ["Die Vorgaben sind Vorschläge, bis die HLS-Planer sie bestätigen: unter Einstellungen ändern, sie gelten für alle Modelle.", "Dicker als nötig wird angezeigt, aber nie dünner gemacht."],
       issues: [],
       shots: []
     },
@@ -1441,27 +1508,34 @@ BB.text.de = {
 
     "wrong-level": {
       name: "Falsche Ebene",
-      tagline: "Elemente finden, die an einer anderen Ebene hängen als der, auf der sie sitzen, und ihnen die richtige geben.",
-      summary: "Listet Elemente, deren Ebene nicht die ist, auf der sie stehen, etwa einen Kanal auf Ebene 0 mit 9 m Versatz, der eigentlich unter Ebene 2 läuft. Bauteillisten, Filter nach Ebene und Geschosswerte gehen für sie schief. Richtige Ebene geben, und sie bleiben genau, wo sie sind: Nur Ebene und Versatz ändern sich.",
+      tagline: "TGA-Elemente auf der falschen Ebene in geprüften Schritten auf die gewählten Ebenen setzen, ohne etwas zu verschieben.",
+      summary: "Findet Rohre, Kanäle, Kabeltrassen, Formteile, Armaturen und Geräte, deren Ebene nicht die ist, unter der sie hängen, etwa einen Kanal auf Ebene 0 mit 9 m Versatz, der eigentlich unter Ebene 2 läuft. Du wählst die Zielebenen; jedes Element kommt auf die höchste angehakte Ebene auf oder unter ihm. Die Änderungen laufen in Schritten: Ebene und Höhe darüber ändern sich zusammen, also bewegt sich nichts, und verbundene Stränge ändern sich zusammen, also trennt sich nichts. Nach jedem Versuch prüft das Tool Lage, Verbindungen, neue Warnungen und Fehler, nimmt die Elemente zurück, die eins davon auslösen, und listet sie auf.",
       when: [
+        "Ein großes TGA-Modell hat Tausende Elemente auf der falschen Ebene, und alles auf einmal zu ändern ist zu riskant.",
         "Bauteillisten je Ebene zeigen Kanäle und Rohre aus dem Geschoss darüber.",
-        "Ein übernommenes Modell hat alles auf Ebene 0 mit großen Versätzen.",
+        "Elemente hängen an Hilfsebenen (z. B. FFB), die wegsollen.",
         "Bevor Geschosswerte in Parameter geschrieben werden."
       ],
       steps: [
-        "[[Falsche Ebene]] in der Gruppe Untersuchen auf dem Reiter Prüfen oder im Menüband klicken.",
-        "Aktive Ansicht, ganzes Modell oder Auswahl und eine Toleranz wählen. [[Prüfen]] klicken.",
-        "Jede Zeile zeigt die Ebene jetzt, wie weit darüber das Element liegt und die Ebene, auf der es sitzt. Doppelklick oder [[Zeigen]] führt hin; [[In Revit wählen]] wählt die angehakten aus.",
-        "[[Richtige Ebene geben]] für die angehakten Zeilen klicken. Ein Rückgängig-Schritt."
+        "[[Falsche Ebene]] in der Gruppe Untersuchen auf dem Reiter Prüfen oder im Menüband klicken. Das Fenster öffnet groß.",
+        "Unter [[Ebenen]] die Zielebenen anhaken, Gewerke, Toleranz und Elemente pro Schritt wählen. [[Elemente suchen]] klicken.",
+        "[[Schritte]] zeigt den Plan: erst Einzelelemente nach Kategorie und Ebene, dann verbundene Stränge. Die eigene 3D-Ansicht nach neuer Ebene einfärben, um ihn zu prüfen.",
+        "Einen Schritt wählen, um seine Gruppen zu sehen: Jeder verbundene Strang ist eine Gruppe, Einzelelemente einer Kategorie mit gleichem Ebenenwechsel eine weitere. Passt der Vorschlag nicht, pro Gruppe eine [[Neue Ebene]] wählen, oder die Gruppe abhaken, damit sie bleibt, wo sie ist.",
+        "[[Schritt 1 ausführen]] klicken. Ergebnis in der Liste und in der Ansicht prüfen, dann den nächsten Schritt ausführen. [[Markierten Schritt rückgängig]] setzt einen Schritt zurück, auch nach dem Speichern.",
+        "[[Probleme]] listet jedes Element, das seine Ebene behalten hat, mit Grund. Von Hand korrigieren und erneut suchen."
       ],
       settings: [
-        ["Toleranz", "Wie weit ein Element unter seiner Ebene beginnen darf und trotzdem auf ihr zählt, für ein geneigtes Rohr oder eine Stufe. 100 mm vorgegeben."],
-        ["Wo ein Element sitzt", "Decken, Träger, Fundamente und Dächer zählen von ihrer Oberkante, alles andere von seiner Unterkante."],
-        ["Bleibt unverändert", "Gehostete, fixierte und gruppierte Elemente stehen mit Hinweis in der Liste, werden aber nicht geändert."]
+        ["Zielebenen", "Die Ebenen, auf denen Elemente landen dürfen. Pro Modell gespeichert."],
+        ["Elemente pro Schritt", "500 vorgegeben. Ein verbundener Strang, der größer ist, bekommt einen eigenen Schritt."],
+        ["Neue Ebene", "Pro Gruppe: Vorschlag (was die Prüfung gefunden hat) oder jede Ebene des Modells. Die Höhe nach dem Wechsel steht sofort da, gelb, wenn sie vom Vorschlag abweicht. [[Zurück zum Vorschlag]] setzt den Schritt zurück."],
+        ["Gruppen auslassen", "Eine abgehakte Gruppe bleibt beim Schritt auf ihrer Ebene (\"Ausgelassen\"). [[Alle auswählen]] und [[Auswahl aufheben]] stehen über den Gruppen. Schon verschobene Gruppen sind ausgegraut."],
+        ["Toleranz", "Wie weit ein Element unter eine Ebene reichen darf und trotzdem auf ihr liegt, z. B. ein Rohr in der Decke. 100 mm vorgegeben. Es zählt die Unterkante."],
+        ["Bleibt unverändert", "Gehostete, fixierte, gruppierte und verschachtelte Elemente, Entwurfsoptionen, Fertigungsteile und Elemente anderer Benutzer werden aufgeführt, nie geändert."],
+        ["Protokoll", "Jede Änderung landet in einer CSV-Datei pro Modell und Tag in %APPDATA%\\BusyBee\\WrongLevel."]
       ],
-      tips: [],
+      tips: ["Vorher speichern bzw. synchronisieren und alle anderen bitten, nicht im Modell zu arbeiten, während die Schritte laufen.", "Jeder Schritt ist ein Revit-Rückgängig-Schritt. Nach Strg+Z erneut Elemente suchen, damit die Liste zum Modell passt."],
       issues: [],
-      shots: [{ src: "wrong-level.webp", alt: "Falsche Ebene: Kanäle und Gebläsekonvektoren auf Ebene 0 und 1, die auf Ebene 2 sitzen, zwei Zeilen, die hier nicht geändert werden können" }]
+      shots: [{ src: "wrong-level.webp", alt: "Falsche Ebene: der Plan in vier Schritten, der erste erledigt mit einem zurückgenommenen Element, die Ansicht nach neuer Ebene eingefärbt" }]
     },
 
     "point-clouds": {
@@ -1587,7 +1661,7 @@ BB.text.de = {
       fix: "Verkleinere bei großen Modellen den Umfang, etwa mit einer 3D-Ansicht nur eines Geschosses. Abbrechen greift nach dem aktuellen Element." },
     { id: "clash-one-link", title: "Ein verknüpftes Modell pro Kollisionslauf",
       body: "Du kannst das Hauptmodell gegen sich selbst oder gegen ein verknüpftes Modell prüfen. Verknüpfung gegen Verknüpfung oder alle Verknüpfungen auf einmal geht noch nicht.",
-      fix: "Prüf pro Verknüpfung einmal und sichere jedes Ergebnis mit „Kollisionen speichern“." },
+      fix: "Prüf pro Verknüpfung einmal und sichere jedes Ergebnis mit „Datei → Kollisionen speichern“." },
     { id: "clash-no-bcf", title: "Noch kein BCF-Export",
       body: "Kollisionsergebnisse lassen sich als CSV exportieren oder als BusyBee-Datei speichern, aber nicht als BCF.",
       fix: "Nutz den CSV-Export und „ID auswählen“, um Kollisionen weiterzugeben und zu finden." },

@@ -11,13 +11,15 @@
     // Apply the saved theme before the page paints. Dark is the default.
     try { var t = localStorage.getItem("bb-theme"); if (t === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <!-- Fonts and three.js are served from this site: nothing loads from Google or a CDN -->
+  <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-semi-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <a class="skip" href="#main" id="skip">Skip to content</a>
+  <!-- Team version or next version: filled from data/edition.js -->
+  <div class="edition" id="edition" hidden></div>
   <!-- Shared paint for the honeycomb cells -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
@@ -36,6 +38,7 @@
       </a>
       <nav class="nav" id="nav" aria-label="Main"></nav>
       <div class="controls">
+        <button class="btn-ghost find-btn" id="find-btn" type="button" aria-haspopup="dialog"></button>
         <a class="btn-ghost lang-btn" id="lang" href="#"></a>
         <button class="btn-ghost" id="theme" type="button"></button>
         <button class="btn-ghost menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="nav">
@@ -57,12 +60,16 @@
         </a>
         <span id="foot-note"></span>
       </div>
-      <span id="foot-ver"></span>
+      <div class="foot-end">
+        <button class="foot-fb" id="fb-open" type="button" aria-haspopup="dialog"></button>
+        <span id="foot-ver"></span>
+      </div>
     </div>
   </footer>
 
   <noscript><p style="padding:24px">This site needs JavaScript to show the docs.</p></noscript>
 
+  <script src="data/edition.js"></script>
   <script src="data/site.js"></script>
   <script src="data/releases.js"></script>
   <script src="data/roadmap.js"></script>
