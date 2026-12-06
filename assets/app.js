@@ -298,7 +298,7 @@
       { cls: "health", img: "model-check.webp", w: 1600, h: 900, link: href("tools", "model-check"), label: toolName("model-check") },
       { cls: "loin", img: "param-automation.webp", w: 1600, h: 900, link: href("tools", "parameter-automation"), label: toolName("parameter-automation") },
       { cls: "clash", img: "clash.webp", w: 1440, h: 860, link: href("tools", "clash-detection"), label: toolName("clash-detection") },
-      { cls: "pane", img: de ? "pane-de.webp" : "pane.webp", w: 400, h: 860, link: href("start"), label: t.home.paneLabel }
+      { cls: "pane", img: de ? "pane-de.webp" : "pane.webp", w: 384, h: 821, link: href("start"), label: t.home.paneLabel }
     ];
     return '<div class="stage" id="stage" role="group" aria-label="' + esc(t.home.shotsLabel) + '">' + shots.map(function (s) {
       return '<a class="shot ' + s.cls + '" href="' + s.link + '"><img src="assets/img/' + s.img + '" alt="" width="' + s.w + '" height="' + s.h + '" decoding="async">' +
@@ -410,7 +410,7 @@
     return '<div class="wrap"><div class="page-head"><h1>' + esc(s.title) + '</h1><p class="lead">' + esc(s.lead) + "</p></div>" +
       '<div class="start-grid section" style="border:0">' +
         "<div>" + eb("steps") + '<ol class="steps">' + steps + "</ol></div>" +
-        '<figure class="figure start-pane"><img src="assets/img/' + (state.lang === "de" ? "pane-de.webp" : "pane.webp") + '" alt="' + esc(T().home.paneAlt) + '" loading="lazy" width="445" height="1141"></figure>' +
+        '<figure class="figure start-pane"><img src="assets/img/' + (state.lang === "de" ? "pane-de.webp" : "pane.webp") + '" alt="' + esc(T().home.paneAlt) + '" loading="lazy" width="384" height="821"></figure>' +
       "</div>" +
       '<section class="section">' + eb("good") + "<h2>" + esc(s.goodToKnow) + '</h2><ul class="tips">' + tips + "</ul></section></div>";
   }
